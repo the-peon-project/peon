@@ -1,0 +1,140 @@
+#!/bin/bash
+# Action Half-Life: Directors Cut (AHL) first-run setup.
+#
+# AHL is a GoldSrc (Half-Life 1) mod with NO Steam app of its own: Steam
+# app 90 installs the base HLDS engine + hlds_run (the entrypoint's normal
+# 01_steam/02_game_server steps do that), but app 90 has NO 'action' mod
+# depot, so the mod files are not on Steam. This script sources the mod
+# package and extracts it into the install dir as the 'action' gamedir.
+#
+# Package: ahl_dc_rc2_linux.tgz (ModDB file 106299), ~236 MB, a single
+# action/ tree (server DLL dlls/ahl_i386.so, 40 BSP maps, server.cfg).
+#
+# Source order:
+#   1. A pre-staged copy at /actions/ahl_dc_rc2_linux.tgz (operator/offline).
+#   2. Otherwise download from ModDB (browser UA + referer + cookie jar; the
+#      /downloads/start endpoint 302s via a mirror link to a signed URL).
+#
+# NOTE: this script must NOT touch /actions/.update - the entrypoint's Steam
+# step still has to run to install the HLDS base engine that AHL loads.
+set -u
+
+AHL_FILE_ID="106299"
+AHL_TGZ_NAME="ahl_dc_rc2_linux.tgz"
+AHL_TGZ_SIZE="236482965"
+AHL_TGZ_MD5="0f9d948f8af50978612745d765ae125f"
+MOD_DIR="$INSTALL_DIR/action"
+STAGED_TGZ="/actions/$AHL_TGZ_NAME"
+UA="Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0"
+REFERER="https://www.moddb.com/mods/action-half-life/downloads"
+START_URL="https://www.moddb.com/downloads/start/${AHL_FILE_ID}"
+
+echo " [i] AHL CUSTOM INIT"
+
+# Idempotent: skip when the (compatibility-fixed) mod gamedir is already in place.
+if [ -f "$MOD_DIR/dlls/ahl.so" ] && [ -f "$MOD_DIR/liblist.gam" ]; then
+    echo " [i] AHL mod files already present and fixed, skipping."
+    exit 0
+fi
+
+verify_tgz() {
+    local f="$1"
+    [ -f "$f" ] || return 1
+    local sz
+    sz=$(stat -c %s "$f" 2>/dev/null || echo 0)
+    if [ "$sz" != "$AHL_TGZ_SIZE" ]; then
+        echo " [!] size mismatch: got $sz, want $AHL_TGZ_SIZE"
+        return 1
+    fi
+    if command -v md5sum >/dev/null 2>&1; then
+        local md
+        md=$(md5sum "$f" | awk '{print $1}')
+        if [ "$md" != "$AHL_TGZ_MD5" ]; then
+            echo " [!] md5 mismatch: got $md, want $AHL_TGZ_MD5"
+            return 1
+        fi
+    fi
+    return 0
+}
+
+TMP_DL=""
+if [ -f "$STAGED_TGZ" ] && verify_tgz "$STAGED_TGZ"; then
+    echo " [i] Using pre-staged package $STAGED_TGZ"
+    TGZ="$STAGED_TGZ"
+else
+    if [ -f "$STAGED_TGZ" ]; then
+        echo " [!] pre-staged package failed verification; falling back to download"
+    fi
+    echo " [i] Downloading $AHL_TGZ_NAME from ModDB (file $AHL_FILE_ID)..."
+    TMP_DL="$(mktemp -d)"
+    JAR="$TMP_DL/cookies.txt"
+    TGZ="$TMP_DL/$AHL_TGZ_NAME"
+    ok=""
+    for attempt in 1 2 3; do
+        # Step 1: start page -> mirror link (needs UA + referer + cookie jar).
+        if ! curl -fsSL -A "$UA" -c "$JAR" -b "$JAR" -e "$REFERER" \
+                -o "$TMP_DL/start.html" "$START_URL"; then
+            echo " [!] start-page fetch failed (attempt $attempt)"; sleep 5; continue
+        fi
+        MIRROR="$(grep -oiE "https://www\.moddb\.com/downloads/mirror/${AHL_FILE_ID}/[a-z0-9/]+" "$TMP_DL/start.html" | head -n1)"
+        if [ -z "$MIRROR" ]; then
+            echo " [!] no mirror link on start page (attempt $attempt)"; sleep 5; continue
+        fi
+        # Step 2: mirror link 302s to a signed URL; download it.
+        SIGNED="$(curl -fsSL -A "$UA" -b "$JAR" -e "$START_URL" -o /dev/null -w '%{redirect_url}' "$MIRROR")"
+        if [ -z "$SIGNED" ]; then
+            echo " [!] no signed URL from mirror (attempt $attempt)"; sleep 5; continue
+        fi
+        if curl -fSL -A "$UA" --retry 2 -o "$TGZ" "$SIGNED"; then
+            if verify_tgz "$TGZ"; then ok=1; break; fi
+            echo " [!] downloaded package failed verification (attempt $attempt)"
+        else
+            echo " [!] download failed (attempt $attempt)"
+        fi
+        rm -f "$TGZ"
+        sleep 5
+    done
+    if [ -z "$ok" ]; then
+        echo " [x] failed to obtain a verified $AHL_TGZ_NAME"
+        [ -n "$TMP_DL" ] && rm -rf "$TMP_DL"
+        exit 1
+    fi
+fi
+
+echo " [i] Extracting AHL into $INSTALL_DIR ..."
+mkdir -p "$INSTALL_DIR"
+tar xzf "$TGZ" -C "$INSTALL_DIR" || {
+    echo " [x] extraction failed"
+    [ -n "$TMP_DL" ] && rm -rf "$TMP_DL"
+    exit 1
+}
+
+# Clean up the temp download dir (never the pre-staged file).
+[ -n "$TMP_DL" ] && rm -rf "$TMP_DL"
+
+if [ ! -f "$MOD_DIR/liblist.gam" ]; then
+    echo " [x] $MOD_DIR/liblist.gam missing after extraction"
+    exit 1
+fi
+
+# --- Compatibility fixes for the 2005 AHL package on a modern host ---
+# (1) The 2024 HLDS engine mis-parses the 16-char gamedll_linux value
+#     "dlls/ahl_i386.so" and ends up holding a corrupt DLL name. Rename the
+#     server DLL to a short name and repoint liblist.gam at it.
+if [ -f "$MOD_DIR/dlls/ahl_i386.so" ]; then
+    mv "$MOD_DIR/dlls/ahl_i386.so" "$MOD_DIR/dlls/ahl.so"
+    sed -i 's#dlls/ahl_i386\.so#dlls/ahl.so#' "$MOD_DIR/liblist.gam"
+    echo " [i] renamed server DLL ahl_i386.so -> ahl.so (engine name-parse workaround)"
+fi
+# (2) The DLL is linked with an executable stack (RWE GNU_STACK), which the
+#     host kernel refuses to enable ("cannot enable executable stack ...
+#     Invalid argument"). Clear the PF_X bit (equivalent to execstack -c).
+if [ -f "$MOD_DIR/dlls/ahl.so" ]; then
+    perl /actions/fixstack.pl "$MOD_DIR/dlls/ahl.so" \
+        || echo " [!] execstack patch failed (see fixstack.pl)"
+fi
+
+# The engine must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$MOD_DIR" 2>/dev/null || true
+
+echo " [i] AHL custom init complete (gamedir: $MOD_DIR)."

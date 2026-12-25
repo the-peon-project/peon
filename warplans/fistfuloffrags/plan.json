@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "fistfuloffrags",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Fistful of Frags.",
+        "version": "1.0.0",
+        "description": "Fistful of Frags dedicated server - free standalone Wild West shooter (Source engine mod, standalone title).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.fistfuloffrags",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "295230",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "20",
+        "MAP": "fof_fistful",
+        "STARTUP_COMMAND": "./srcds_run -game fof -console -toconsole +sv_lan 1 +map $$MAP +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Fistful of Frags Dedicated Server (Steam app 295230, Tool; Linux depot 295233, common depot 295231; client game app 265630, gamedir fof). Anonymous Steam login. IMPORTANT: FoF only completes startup in LAN mode (sv_lan 1) without a Game Server Login Token; with sv_lan 0 it enters a Steam 'secure Internet server' auth retry loop and never serves. PEON does not provision GSLTs, so sv_lan 1 is the working default (serves A2S locally; add sv_setsteamaccount + a GSLT for public internet listing). The 64-bit srcds_linux64 binary is used; init_custom still installs the i386 runtime libs the 32-bit steamclient.so links against, and server_start links steamclient.so into .steam/sdk32. Launches ./srcds_run -game fof from the install dir (force_install_dir lands files directly in the data volume). Game files, cfg and logs persist in fof/ (user volume). A2S_INFO requires a challenge round-trip on this server (first query returns an 'A' challenge; resend with the challenge for the full info). Default map fof_fistful, max 20 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015). Hostname is set by fof/cfg/server.cfg (the +hostname launch arg is overridden by it)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/fof"
     }
 }

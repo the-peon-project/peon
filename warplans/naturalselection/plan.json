@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "naturalselection",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Natural Selection.",
+        "version": "1.0.0",
+        "description": "A Natural Selection (NS1) dedicated server for PEON. NS1 is a GoldSrc mod for Half-Life: the HLDS engine comes from Steam app 90, but Steam does not distribute the ns mod payload anonymously (app 120 is ownersonly; app 90 has no ns mod config), so the mod content is fetched from the LinuxGSM dedicated-server archive at first run.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.naturalselection",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "90",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "ns_eclipse",
+        "MAXPLAYERS": "32",
+        "NOTES": "Natural Selection (NS1, GoldSrc mod 'ns'). Engine: HLDS via Steam app 90 (anonymous login, no GSLT). The ns mod payload is NOT on Steam anonymously: app 120 is ownersonly and app 90 has no 'ns' mod config, so init_custom installs xz-utils and fetches the LinuxGSM dedicated-server archive (ns_dedicated_server_v32.tar.xz, md5-verified) into the data dir, then touches nothing - the entrypoint still runs the app-90 engine install. server_start repairs a missing hlds_run (app_update 90 validate loop, max 3) and re-fetches the mod if the ns/liblist.gam sentinel is missing, then launches ./hlds_run -game ns. Game files and cfg persist in ns/ (user volume). Default map ns_eclipse, max 32 players. GoldSrc default port 27015 tcp/udp; on shared hosts re-base the server config.json port group if 27015 is taken (server_start honors -port $PORT)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/ns"
     }
 }

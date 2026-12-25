@@ -1,16 +1,13 @@
 # BrainBread 2
 
-This is an **untested** PEON warplan scaffold for BrainBread 2.
+PEON warplan for BrainBread 2, a Source engine zombie FPS (Reperio Studios).
 
-## Stage
+## Details
 
-- `untested`
-
-## Required before promotion to working
-
-1. Set dedicated server app id (`STEAM_ID`).
-2. Set startup command (`STARTUP_COMMAND`).
-3. Validate ports, persistence volumes, and health checks.
+- Dedicated server app: `475370` (client app `346330`), anonymous Steam login, no GSLT required.
+- Native Linux `srcds_run` at the install root; game folder `brainbread2/` (user volume: cfg/maps/logs).
+- 32-bit launcher; dependencies are covered by the base image i386 runtime plus the libs shipped in `bin/` — no `init_custom` needed.
+- Port 27015 tcp/udp (A2S_INFO + game traffic). Default map `bba_barracks`, default max players 16.
 
 ## Paths
 

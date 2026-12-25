@@ -1,0 +1,55 @@
+#!/bin/bash
+# Brainbread first-run setup.
+#
+# Brainbread is a GoldSrc (Half-Life 1) mod that is NOT distributed via
+# Steam, so the stock 02_game_server step only installs the HLDS engine
+# (Steam app 90, via the plan's STEAM_ID). This script fetches the mod
+# payload itself: the official IronOak Studios linuxserver release from
+# GitHub (brainbread v1.3.37, build 260720).
+#
+# Runs as root via the entrypoint's first-run `su -c`.
+set -e
+
+BB_URL="https://github.com/IronOak-Studios/BrainBread/releases/download/build-260720/brainbread-v1.3.37-260720-linuxserver.tar.gz"
+INSTALL_DIR="${INSTALL_DIR:-/home/steam/steamcmd/data}"
+
+echo "[i] Brainbread init_custom: preparing mod payload"
+
+# The game module dlls/bb.so is a 32-bit (i386) ELF linking libc + libgcc_s.
+# The base image carries the i386 bits steamcmd/HLDS need (see the verified
+# dayofdefeat recipe, which needs no extra libs); top up the runtime the
+# mod module links against, best-effort.
+if command -v dpkg >/dev/null 2>&1; then
+    dpkg --add-architecture i386 || true
+    apt-get update -qq || true
+    apt-get install -y --no-install-recommends \
+        libc6:i386 \
+        lib32gcc-s1 \
+        libstdc++6:i386 || \
+        echo "[!] i386 runtime top-up failed - continuing (base image may already suffice)"
+fi
+
+# Idempotent: skip the download when the mod dir is already in place.
+if [ -f "$INSTALL_DIR/brainbread/liblist.gam" ]; then
+    echo "[i] Brainbread mod files already present, skipping download."
+else
+    # NOTE: brainbread/ is the ~!/user bind mount — never rm/mv the mount
+    # point itself ("Device or resource busy"); copy contents into it.
+    mkdir -p "$INSTALL_DIR/brainbread"
+    TMP_DL="$(mktemp -d)"
+    echo "[i] Downloading Brainbread linuxserver release..."
+    if command -v curl >/dev/null 2>&1; then
+        curl -fSL --retry 3 -o "$TMP_DL/brainbread.tar.gz" "$BB_URL"
+    else
+        wget -O "$TMP_DL/brainbread.tar.gz" "$BB_URL"
+    fi
+    echo "[i] Extracting Brainbread..."
+    tar xzf "$TMP_DL/brainbread.tar.gz" -C "$TMP_DL"
+    cp -a "$TMP_DL/brainbread/." "$INSTALL_DIR/brainbread/"
+    rm -rf "$TMP_DL"
+fi
+
+# The server runs as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR/brainbread"
+
+echo "[i] Brainbread init_custom: mod payload ready"

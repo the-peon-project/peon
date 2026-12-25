@@ -1,33 +1,27 @@
 {
-    "metadata": {
-        "game_uid": "actionhalflife",
-        "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Action Half-Life.",
-        "mode": "steamcmd",
-        "hostname": "peon.warcamp.actionhalflife",
-        "image": "umlatt/steamcmd"
+    "metadata" : {
+        "game_uid"      : "actionhalflife",
+        "warcamp"       : "default",
+        "version"       : "1.0.0",
+        "description"   : "An Action Half-Life (GoldSrc mod) dedicated server for PEON.",
+        "mode"          : "steamcmd",
+        "hostname"      : "peon.warcamp.actionhalflife",
+        "image"         : "umlatt/steamcmd"
     },
     "ports": [
-        [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
-        ]
+            [ { "PORT" : ["27015", "tcp/udp"] } ]
     ],
     "environment": {
-        "STEAM_ID": null,
-        "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STEAM_ID"       : "90",
+        "SERVER_NAME"    : null,
+        "MAP"            : "c0a0e",
+        "MAXPLAYERS"     : "12",
+        "NOTES"          : "Action Half-Life: Directors Cut (GoldSrc/Half-Life 1 mod). The engine + base HLDS come from Steam app 90 (anonymous, no GSLT); the action/ gamedir is NOT on Steam (app 90 has no 'action' depot), so init_custom sources the ModDB package ahl_dc_rc2_linux.tgz (file 106299) and extracts it into the install dir. server_start runs an app-90 repair loop for the flaky first install, then launches hlds_run -game action. Game files and cfg persist in action/ (user volume). Default map c0a0e (liblist startmap), max 12 players. Default port 27015 tcp/udp; on shared hosts re-base the port group if 27015 is taken (server_start honors -port $PORT)."
     },
     "volumes": {
-        "~!/actions": "/actions",
-        "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/actions"       : "/actions",
+        "~!/data"          : "/home/steam/steamcmd/data",
+        "~!/config"        : "/home/steam/config",
+        "~!/user"          : "/home/steam/steamcmd/data/action"
     }
 }

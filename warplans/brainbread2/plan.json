@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "brainbread2",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for BrainBread 2.",
+        "version": "1.0.0",
+        "description": "BrainBread 2 dedicated server - Source engine zombie FPS (Reperio Studios), app 475370.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.brainbread2",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "475370",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "bba_barracks",
+        "STARTUP_COMMAND": "./srcds_run -game brainbread2 -console -toconsole +sv_lan 0 +map $$MAP +maxplayers $$MAX_PLAYERS -port $$PORT +hostname \"$$SERVER_NAME\"",
+        "NOTES": "BrainBread 2 Dedicated Server (Steam app 475370, client app 346330). Anonymous Steam login, no GSLT required. Native Linux srcds: srcds_run at the install root, game folder brainbread2/ (user volume). 32-bit launcher; the base image i386 runtime plus the bin/ libs it ships cover all dependencies (verified: no missing ldd deps), no init_custom needed. Default map bba_barracks. Game port 27015 tcp/udp (A2S + game traffic)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/brainbread2"
     }
 }

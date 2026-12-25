@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "halflifedeathmatchsource",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Half-Life Deathmatch: Source.",
+        "version": "1.0.0",
+        "description": "Half-Life Deathmatch: Source dedicated server - the classic HL1 deathmatch rebuilt on Source (TF2 engine branch), free-for-all up to 16 players.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.halflifedeathmatchsource",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "255470",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "crossfire",
+        "MAX_PLAYERS": "16",
+        "NOTES": "Half-Life Deathmatch: Source Dedicated Server (Steam app 255470, Linux depot). Anonymous Steam login, no GSLT required. The game module is hl1mp/ (user volume); launcher is ./srcds_run (32-bit srcds - init_custom installs the i386 runtime libs the base image lacks). Fresh installs need the hl1mp/bin/server_srv.so -> server.so symlink or the engine segfaults at init; server_start creates it idempotently. Game port 27015 tcp/udp (game traffic + A2S query; RCON shares TCP). Default map crossfire, max 16 players. Config in hl1mp/cfg/, logs in hl1mp/logs/."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/hl1mp"
     }
 }

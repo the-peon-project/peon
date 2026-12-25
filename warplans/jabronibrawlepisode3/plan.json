@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "jabronibrawlepisode3",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Jabroni Brawl: Episode 3.",
+        "version": "1.0.0",
+        "description": "Jabroni Brawl: Episode 3 dedicated server - free Source engine multiplayer brawl (deathmatch, gungame, battle royale and more).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.jabronibrawlepisode3",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "869800",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "crossfire",
+        "STARTUP_COMMAND": "./srcds_run.sh -game jbep3 -console -toconsole +sv_lan 0 +map $$MAP +maxplayers $$MAX_PLAYERS -port $$PORT",
+        "NOTES": "Jabroni Brawl: Episode 3 Dedicated Server (Steam app 869800, standalone DS tool app; client app 869480). Anonymous Steam login; GSLT optional (only needed for default server-browser filtering). Launches srcds_run.sh -game jbep3 from the install dir. Game port is UDP/TCP 27015 (A2S + game traffic). Mod files, cfg and logs persist in jbep3/ (user volume). Default map crossfire (from the official DS guide); jb_ prefixed maps also available. KNOWN ISSUE (validated 2026-12-25, DS patch 179): the Linux dedicated server binary deterministically aborts (SIGABRT/int3 assert in libtier0.so) shortly after map load / Steam-SDR init, on every map tested (crossfire, jb_airship, jb_killbox, boot_camp), master and upcoming branches, with and without server.cfg. Install, binary launch, map load and anonymous Steam login all succeed; the crash is game-side, not a recipe defect. Re-test after a game patch."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/jbep3"
     }
 }

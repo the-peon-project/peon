@@ -1,0 +1,43 @@
+#!/bin/bash
+# Natural Selection (NS1) first-run setup.
+#
+# NS1 is a GoldSrc mod ('ns' gamedir) but its content is NOT distributed
+# anonymously on Steam: app 120 (the old NS store app) is ownersonly with
+# no depots, and HLDS app 90 has no 'ns' mod config. So this script
+# fetches the mod payload directly, the same way LinuxGSM does:
+#   1. xz-utils (the umlatt/steamcmd base image has no xz binary).
+#   2. The LinuxGSM dedicated-server archive ns_dedicated_server_v32.tar.xz
+#      (NS 3.2 'ns' gamedir: liblist.gam, dlls/ns.so, maps, server.cfg),
+#      md5-verified against the hash LinuxGSM publishes.
+# The entrypoint still runs the app-90 HLDS engine install afterwards;
+# server_start launches hlds_run -game ns.
+set -e
+
+NS_ARCHIVE_URL="http://linuxgsm.download/NaturalSelection/ns_dedicated_server_v32.tar.xz"
+NS_ARCHIVE_MD5="23ec3cadd93d8bb1c475bad5b9cce370"
+NS_DIR="$INSTALL_DIR/ns"
+
+echo " [i] Natural Selection init_custom: installing xz-utils"
+if ! command -v xz >/dev/null 2>&1; then
+    apt-get update
+    apt-get install -y --no-install-recommends xz-utils
+fi
+
+# Idempotent: skip the download when the mod sentinel is already in place.
+if [ ! -f "$NS_DIR/liblist.gam" ]; then
+    mkdir -p "$INSTALL_DIR"
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading NS dedicated-server archive..."
+    curl -fSL --retry 3 -o "$TMP_DL/ns.tar.xz" "$NS_ARCHIVE_URL"
+    echo "$NS_ARCHIVE_MD5  $TMP_DL/ns.tar.xz" | md5sum -c -
+    echo " [i] Extracting ns gamedir..."
+    tar xJf "$TMP_DL/ns.tar.xz" -C "$INSTALL_DIR"
+    rm -rf "$TMP_DL"
+else
+    echo " [i] NS mod payload already present, skipping download."
+fi
+
+# The server must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR"
+
+echo " [i] Natural Selection init_custom: complete."

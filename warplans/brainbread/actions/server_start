@@ -1,15 +1,39 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### Server Brainbread.${SERVER_NAME:-BrainBread} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
-echo "$SERVER_NAME" > /home/steam/config/server_name
+echo "${SERVER_NAME:-BrainBread}" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
+# Brainbread is a GoldSrc mod NOT distributed via Steam: the engine comes
+# from HLDS (app 90) and the mod payload (brainbread/ gamedir) is fetched
+# by init_custom from the official IronOak linuxserver release.
+if [ ! -f "$INSTALL_DIR/brainbread/liblist.gam" ]; then
+    echo "[x] brainbread mod payload missing (init_custom did not run?) - cannot start"
     exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+if [ ! -f "$INSTALL_DIR/hlds_run" ]; then
+    echo "[x] hlds_run missing after HLDS install - cannot start"
+    exit 1
+fi
+chmod +x "$INSTALL_DIR/hlds_run" 2>/dev/null
+
+# The shipped server.cfg hardcodes a default hostname; point it at the
+# configured server name (server.cfg is re-executed on every map change).
+# Upstream ships file logging off — enable it so server logs persist in the
+# user volume (brainbread/logs/), same trick as the dystopia recipe.
+if [ -f "$INSTALL_DIR/brainbread/server.cfg" ]; then
+    sed -i "s/^hostname .*/hostname \"${SERVER_NAME:-BrainBread Server}\"/" \
+        "$INSTALL_DIR/brainbread/server.cfg"
+    grep -q "^log " "$INSTALL_DIR/brainbread/server.cfg" || \
+        echo "log on" >> "$INSTALL_DIR/brainbread/server.cfg"
+    mkdir -p "$INSTALL_DIR/brainbread/logs"
+fi
+
+# GoldSrc: game traffic, A2S queries and RCON all share UDP $PORT (27015
+# default). hlds_run supervises the engine process and restarts on crash.
+echo "[i] Command: ./hlds_run -game brainbread -port ${PORT:-27015} +maxplayers ${MAX_PLAYERS:-12} +map ${MAP:-bb_chp1_heavensgate}"
+./hlds_run -game brainbread -port "${PORT:-27015}" +maxplayers "${MAX_PLAYERS:-12}" +map "${MAP:-bb_chp1_heavensgate}"

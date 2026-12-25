@@ -1,33 +1,26 @@
 {
-    "metadata": {
-        "game_uid": "humanitz",
-        "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Humanitz.",
-        "mode": "steamcmd",
-        "hostname": "peon.warcamp.humanitz",
-        "image": "umlatt/steamcmd"
+    "metadata" : {
+        "game_uid"      : "humanitz",
+        "warcamp"       : "default",
+        "version"       : "1.0.0",
+        "description"   : "A HumanitZ (Unreal Engine) dedicated server for PEON.",
+        "mode"          : "steamcmd",
+        "hostname"      : "peon.warcamp.humanitz",
+        "image"         : "umlatt/steamcmd"
     },
-    "ports": [
-        [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
-        ]
+    "ports" : [
+            [ { "PORT" : ["7777", "udp"] } ,
+              { "QUERYPORT" : ["27015", "udp"] } ]
     ],
     "environment": {
-        "STEAM_ID": null,
-        "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STEAM_ID"       : "2728330",
+        "SERVER_NAME"    : null,
+        "NOTES"          : "HumanitZ (Unreal Engine, Yodubzz Studios) dedicated server. Steam app 2728330 (HZ_SERVER, free, anonymous login, no GSLT). Native Linux build; the Linux server files ship on the 'linuxbranch' beta of the app, so server_start re-runs steamcmd with '-beta linuxbranch' if the launcher script is missing after the entrypoint's plain app_update. Launches HumanitZServer.sh (or TSSGameServer.sh) with -log and the PORT/QUERYPORT env vars. Game port 7777/udp, Steam query port 27015/udp (canonical; shift the runtime port group if 27015 is held). Serving marker: 'Session created!' in HumanitZServer/Saved/Logs/HumanitZServer.log. Settings live in HumanitZServer/GameServerSettings.ini (created from REF_GameServerSettings.ini on first start); saves in HumanitZServer/Saved (user volume)."
     },
     "volumes": {
-        "~!/actions": "/actions",
-        "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/actions"       : "/actions",
+        "~!/data"          : "/home/steam/steamcmd/data",
+        "~!/config"        : "/home/steam/config",
+        "~!/user"          : "/home/steam/steamcmd/data/HumanitZServer/Saved"
     }
 }

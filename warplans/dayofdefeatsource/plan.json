@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "dayofdefeatsource",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Day of Defeat: Source.",
+        "version": "1.0.0",
+        "description": "Day of Defeat: Source dedicated server - WW2 team FPS (Source engine mod).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.dayofdefeatsource",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "232290",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "dod_anzio",
+        "STARTUP_COMMAND": "./srcds_run -game dod -console -toconsole +maxplayers $$MAX_PLAYERS +map $$MAP -port $$PORT",
+        "NOTES": "Day of Defeat: Source Dedicated Server (Steam app 232290, Tool; Linux depot 232296). Anonymous Steam login; public internet listing wants a GSLT (+sv_setsteamaccount) but LAN/A2S serving works without one. 32-bit (i386) srcds: init_custom installs the i386 runtime libs and links steamclient.so into .steam/sdk32 (prevents srcds_run errors). Launches ./srcds_run -game dod from the install dir; game files and cfg persist in dod/ (user volume). Default map dod_anzio, max 16 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/dod"
     }
 }

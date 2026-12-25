@@ -3,8 +3,8 @@
 PEON supports self-hostable game servers only. Each plan is tracked at an
 explicit rollout stage.
 
-- Working: **29**
-- Untested: **71**
+- Working: **30**
+- Untested: **70**
 - Planned: **0**
 - Total listed: **100**
 
@@ -30,7 +30,7 @@ explicit rollout stage.
 | Battlefield: Vietnam | `battlefieldvietnam` | `untested` | `/create battlefieldvietnam` |
 | Black Mesa: Deathmatch | `blackmesadeathmatch` | `untested` | `/create blackmesadeathmatch` |
 | Blade Symphony | `bladesymphony` | `untested` | `/create bladesymphony` |
-| Brainbread | `brainbread` | `untested` | `/create brainbread` |
+| Brainbread | `brainbread` | `working` | `/create brainbread` |
 | BrainBread 2 | `brainbread2` | `untested` | `/create brainbread2` |
 | Call of Duty 2 | `callofduty2` | `untested` | `/create callofduty2` |
 | Call of Duty 4 | `callofduty4` | `untested` | `/create callofduty4` |

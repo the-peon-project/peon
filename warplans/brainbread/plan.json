@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "brainbread",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Brainbread.",
+        "version": "1.0.0",
+        "description": "Brainbread dedicated server - cooperative zombie survival mod for Half-Life (GoldSrc engine), by IronOak Studios.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.brainbread",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "90",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "12",
+        "MAP": "bb_chp1_heavensgate",
+        "NOTES": "Brainbread Dedicated Server - GoldSrc (Half-Life 1) mod, NOT distributed via Steam. Engine: HLDS from Steam app 90 (anonymous login, no GSLT). Mod payload: init_custom fetches the official IronOak linuxserver release (brainbread v1.3.37) from GitHub into the install dir. bb.so is a 32-bit i386 game module; init_custom ensures the i386 runtime is present. Launches ./hlds_run -game brainbread from the install dir. Game port 27015 tcp/udp (GoldSrc A2S queries + game traffic share UDP). Mod files, server.cfg, player exp DB (players.sqlite) and logs persist in brainbread/ (user volume). Default map bb_chp1_heavensgate (first in mapcycle), max 12 players (mod default per server.cfg)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/brainbread"
     }
 }
