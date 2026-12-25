@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timezone
 
 from core.database import get_db, dict_from_row, init_db
-from core.security import get_password_hash, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
+from core.security import get_current_admin_user, get_password_hash, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
 from models.system import SystemStatus, AdminWizardComplete, FeatureFlags
 from services.features import FeatureService
 from services.audit import AuditService
@@ -115,8 +115,9 @@ async def get_features():
     return FeatureService.get_features()
 
 @router.put("/features")
-async def update_features(features: FeatureFlags):
+async def update_features(
+    features: FeatureFlags,
+    current_user: dict = Depends(get_current_admin_user)
+):
     """Update feature flags (admin only)"""
-    from core.security import get_current_admin_user
-    # Note: In production, add Depends(get_current_admin_user)
     return FeatureService.update_features(features.model_dump())

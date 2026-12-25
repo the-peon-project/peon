@@ -16,11 +16,23 @@ def _is_enabled(value: str) -> bool:
 def ensure_test_users() -> None:
     """Ensure expected test users exist for integration/API test runs.
 
-    This is disabled by default and is intended for controlled test deployments
-    (for example, dockerized local stacks).
+    This is disabled by default and is intended for controlled test
+    deployments (for example, dockerized local stacks).
+
+    In production (PEON_ENV=production) seeding is CREATE-ONLY: it never
+    overwrites an existing user's password/email/role, so enabling the
+    flag accidentally can not reset live admin credentials.
     """
     if not _is_enabled(os.environ.get("PEON_ENABLE_TEST_SEED", "false")):
         return
+
+    # Production guard: create missing seed users, never mutate existing ones.
+    prod_mode = os.environ.get("PEON_ENV", "").strip().lower() == "production"
+    if prod_mode:
+        logger.warning(
+            "PEON_ENABLE_TEST_SEED is enabled with PEON_ENV=production; "
+            "seeding is create-only (existing users will not be modified)."
+        )
 
     now = datetime.now(timezone.utc).isoformat()
     users = [
@@ -51,6 +63,8 @@ def ensure_test_users() -> None:
             existing = cursor.fetchone()
 
             if existing:
+                if prod_mode:
+                    continue  # never modify existing users in production
                 cursor.execute(
                     """
                     UPDATE users

@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 import uuid
+import ipaddress
 from datetime import datetime, timezone
+from urllib.parse import urlparse
+from pydantic import BaseModel
 
 from core.database import get_db, dict_from_row
 from core.security import get_current_user, get_current_admin_user
@@ -10,16 +13,59 @@ from services.audit import AuditService
 
 router = APIRouter(prefix="/orchestrators")
 
+
+def validate_orchestrator_url(base_url: str) -> str:
+    """Validate an orchestrator base URL against SSRF-style abuse.
+
+    Enforced rules:
+      - scheme must be http or https
+      - must have a hostname, and no userinfo (user:pass@host)
+      - the cloud metadata endpoint and unspecified address are blocked
+    """
+    if not base_url or not base_url.strip():
+        raise HTTPException(status_code=400, detail="base_url is required")
+
+    try:
+        parsed = urlparse(base_url.strip())
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid base_url")
+
+    if parsed.scheme not in ('http', 'https'):
+        raise HTTPException(status_code=400, detail="base_url must use http:// or https://")
+
+    if parsed.username or parsed.password:
+        raise HTTPException(status_code=400, detail="base_url must not embed credentials")
+
+    hostname = (parsed.hostname or "").strip()
+    if not hostname:
+        raise HTTPException(status_code=400, detail="base_url must include a host")
+
+    # Block IP-literal targets that are pure SSRF/metadata hazards.
+    # (Plain hostnames are allowed; orchestrators typically live on LAN/DNS names.)
+    try:
+        ip = ipaddress.ip_address(hostname)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        if hostname in ("169.254.169.254", "0.0.0.0"):
+            raise HTTPException(status_code=400, detail="base_url host is not allowed")
+        if ip.is_loopback is False and ip.is_link_local and ip.version == 4:
+            # 169.254/16 covers the metadata endpoint; block the whole range.
+            raise HTTPException(status_code=400, detail="base_url host is not allowed")
+
+    return base_url.strip()
+
+
 @router.get("")
 async def get_orchestrators(current_user: dict = Depends(get_current_user)):
     """Get all orchestrators accessible to the current user"""
     orchestrators = OrchestratorService.get_all(current_user['id'], current_user['role'])
-    
+
     # Remove api_key from response for non-admins
     if current_user['role'] != 'admin':
         for orch in orchestrators:
             orch.pop('api_key', None)
-    
+
     return orchestrators
 
 @router.get("/{orch_id}")
@@ -27,15 +73,15 @@ async def get_orchestrator(orch_id: str, current_user: dict = Depends(get_curren
     """Get a specific orchestrator"""
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied")
-    
+
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
-    
+
     # Remove api_key for non-admins
     if current_user['role'] != 'admin':
         orch.pop('api_key', None)
-    
+
     return orch
 
 @router.post("")
@@ -45,17 +91,19 @@ async def create_orchestrator(
     current_user: dict = Depends(get_current_admin_user)
 ):
     """Create a new orchestrator"""
+    validate_orchestrator_url(orch_data.base_url)
+
     conn = get_db()
     cursor = conn.cursor()
-    
+
     # Check if name exists
     cursor.execute("SELECT id FROM orchestrators WHERE name = ?", (orch_data.name,))
     if cursor.fetchone():
         conn.close()
         raise HTTPException(status_code=400, detail="Orchestrator name already exists")
-    
+
     conn.close()
-    
+
     orch = OrchestratorService.create(
         name=orch_data.name,
         base_url=orch_data.base_url,
@@ -64,7 +112,7 @@ async def create_orchestrator(
         description=orch_data.description,
         version=orch_data.version
     )
-    
+
     # Log orchestrator creation
     AuditService.log(
         user_id=current_user['id'],
@@ -76,7 +124,7 @@ async def create_orchestrator(
         details=f"Created orchestrator: {orch_data.name}",
         ip_address=request.client.host if request.client else None
     )
-    
+
     return orch
 
 @router.put("/{orch_id}")
@@ -90,11 +138,14 @@ async def update_orchestrator(
     updates = {k: v for k, v in orch_data.model_dump().items() if v is not None}
     if not updates:
         raise HTTPException(status_code=400, detail="No updates provided")
-    
+
+    if 'base_url' in updates:
+        validate_orchestrator_url(updates['base_url'])
+
     orch = OrchestratorService.update(orch_id, updates)
     if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
-    
+
     # Log orchestrator update
     AuditService.log(
         user_id=current_user['id'],
@@ -106,7 +157,7 @@ async def update_orchestrator(
         details=f"Updated orchestrator fields: {', '.join(updates.keys())}",
         ip_address=request.client.host if request.client else None
     )
-    
+
     return orch
 
 @router.delete("/{orch_id}")
@@ -119,9 +170,9 @@ async def delete_orchestrator(
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
-    
+
     OrchestratorService.delete(orch_id)
-    
+
     # Log orchestrator deletion
     AuditService.log(
         user_id=current_user['id'],
@@ -133,11 +184,25 @@ async def delete_orchestrator(
         details=f"Deleted orchestrator: {orch['name']}",
         ip_address=request.client.host if request.client else None
     )
-    
+
     return {"message": "Orchestrator deleted successfully"}
 
+
+class TestOrchestratorRequest(BaseModel):
+    """Connection test request. The API key travels in the body (never in
+    the URL/query string, which would leak into access logs)."""
+    base_url: str
+    api_key: str
+
+
 @router.post("/test")
-async def test_orchestrator_connection(base_url: str, api_key: str):
-    """Test connection to an orchestrator"""
-    result = await OrchestratorService.test_connection(base_url, api_key)
+async def test_orchestrator_connection(
+    test_data: TestOrchestratorRequest,
+    current_user: dict = Depends(get_current_admin_user)
+):
+    """Test connection to an orchestrator (admin only)."""
+    # Validate the target before issuing any request (SSRF hardening).
+    validate_orchestrator_url(test_data.base_url)
+
+    result = await OrchestratorService.test_connection(test_data.base_url, test_data.api_key)
     return result

@@ -1,6 +1,25 @@
 import axios from 'axios';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+// Resolve the backend origin. REACT_APP_BACKEND_URL is authoritative when
+// set; otherwise fall back to the page origin (same-container production
+// deployments serve web+api from one origin) or the local dev backend.
+// The old code produced "undefined/api" whenever the env var was unset.
+function resolveBackendUrl() {
+  if (process.env.REACT_APP_BACKEND_URL) {
+    return process.env.REACT_APP_BACKEND_URL.replace(/\/$/, '');
+  }
+  if (typeof window !== 'undefined') {
+    const { origin, port } = window.location;
+    // CRA dev server on :3000 talks to the dev backend on :8001.
+    if (port === '3000') {
+      return 'http://localhost:8001';
+    }
+    return origin;
+  }
+  return 'http://localhost:8001';
+}
+
+const BACKEND_URL = resolveBackendUrl();
 export const API_BASE = `${BACKEND_URL}/api`;
 
 // Create axios instance with auth interceptor

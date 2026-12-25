@@ -12,6 +12,7 @@ export const ServerConsoleModal = ({ server, orchestratorId, onClose }) => {
   const [connected, setConnected] = useState(false);
   const [paused, setPaused] = useState(false);
   const [error, setError] = useState(null);
+  const [inputEnabled, setInputEnabled] = useState(true);
   const wsRef = useRef(null);
   const logsEndRef = useRef(null);
   const logsContainerRef = useRef(null);
@@ -65,10 +66,14 @@ export const ServerConsoleModal = ({ server, orchestratorId, onClose }) => {
           const data = JSON.parse(event.data);
           
           if (data.type === 'connected') {
-            // Initial connection message
+            // Initial connection message (server tells us whether input is
+            // allowed for our effective permission on this server).
+            if (typeof data.input_enabled === 'boolean') {
+              setInputEnabled(data.input_enabled);
+            }
             setLogs(prev => [...prev, {
               id: `sys-${Date.now()}`,
-              data: `[SYSTEM] ${data.message}`,
+              data: `[SYSTEM] ${data.message}${data.input_enabled === false ? ' (read-only)' : ''}`,
               timestamp: new Date().toISOString(),
               system: true
             }]);
@@ -254,7 +259,7 @@ export const ServerConsoleModal = ({ server, orchestratorId, onClose }) => {
         )}
 
         <div className="p-2 border-t border-slate-700/50 text-xs text-gray-500 flex items-center justify-between">
-          <span>{logs.length} lines</span>
+          <span>{logs.length} lines {!inputEnabled && '· read-only'}</span>
           <span>{paused ? '⏸ Paused' : '▶ Auto-scrolling'}</span>
         </div>
       </div>

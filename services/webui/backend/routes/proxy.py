@@ -1,12 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Query
 from fastapi.openapi.docs import get_swagger_ui_html
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from typing import Dict, Any, Optional
-import json
-import os
-import uuid
 import asyncio
 import aiohttp
+import html
+import json
+import logging
+import os
+import re
+import uuid
 from urllib.parse import quote_plus
 from datetime import datetime, timezone
 from pydantic import BaseModel, ValidationError
@@ -19,6 +22,8 @@ from services.orchestrator import OrchestratorService
 from services.audit import AuditService
 from services.game_logos import ensure_png_logo_for_game
 from models.orc_responses import OrcServer
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/proxy")
 docs_security = HTTPBearer(auto_error=False)
@@ -38,6 +43,103 @@ class GrantServerAccessRequest(BaseModel):
 
 
 ALLOWED_SERVER_LINK_PERMISSIONS = {'read', 'manage', 'owner'}
+
+# Generic catch-all proxy: explicit route table of orchestrator API paths it
+# may forward. Anything else is rejected with 404 so the catch-all can never
+# be used as an open relay to arbitrary endpoints.
+PROXY_ALLOWED_PREFIXES = ("orchestrator", "servers", "server/", "plans", "plan/")
+
+
+def _proxy_path_allowed(path: str) -> bool:
+    for prefix in PROXY_ALLOWED_PREFIXES:
+        if prefix.endswith('/'):
+            if path.startswith(prefix):
+                return True
+        elif path == prefix:
+            return True
+    return False
+
+
+# Deploy environment hardening: env keys must be plain identifiers and may
+# not shadow reserved orchestrator payload fields.
+_ENV_KEY_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]{0,127}$')
+_RESERVED_DEPLOY_KEYS = {
+    'game_uid', 'servername', 'server_config', 'start_later',
+    'plan', 'warcamp', 'container', 'docker',
+}
+_MAX_ENV_VARS = 200
+
+
+def sanitize_deploy_environment(environment: Dict[str, Any]) -> Dict[str, Any]:
+    env = {}
+    for key, value in (environment or {}).items():
+        if not isinstance(key, str) or not _ENV_KEY_RE.match(key):
+            raise HTTPException(
+                status_code=400,
+                detail="Environment keys must be plain identifiers (letters, digits, underscore)"
+            )
+        if key.lower() in _RESERVED_DEPLOY_KEYS or key.startswith('_'):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Environment key not allowed: {key}"
+            )
+        if not isinstance(value, (str, int, float, bool)):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Environment value for {key} must be a scalar (string/number/bool)"
+            )
+        env[key] = value
+        if len(env) > _MAX_ENV_VARS:
+            raise HTTPException(status_code=400, detail="Too many environment variables")
+    return env
+
+
+def _annotate_and_filter_servers(servers: list, current_user: dict, orch_id: str) -> list:
+    """Apply per-server permission annotations and non-admin filtering."""
+    user_server_permissions = OrchestratorService.get_user_server_link_permissions(
+        current_user['id'], orch_id
+    )
+
+    # Filter servers for non-admin users
+    if current_user['role'] != 'admin':
+        allowed_servers = list(user_server_permissions.keys())
+        if allowed_servers:  # If user has specific server links, filter
+            servers = [s for s in servers if f"{s.get('game_uid')}.{s.get('servername')}" in allowed_servers]
+
+    for server in servers:
+        uid = f"{server.get('game_uid')}.{server.get('servername')}"
+        permission = user_server_permissions.get(uid, 'owner' if current_user['role'] == 'admin' else 'read')
+        server['webui_access_permission'] = permission
+        server['webui_can_manage_access'] = (
+            current_user['role'] == 'admin'
+            or permission in OrchestratorService.SERVER_MANAGE_PERMISSIONS
+        )
+    return servers
+
+
+def _serve_cached_servers(orch_id: str, current_user: dict) -> dict:
+    """Serve the last-synced server snapshot from the local cache.
+
+    Used by dashboard polling: cheap local DB read instead of a live
+    orchestrator fetch on every refresh.
+    """
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT server_data, synced_at FROM cached_servers WHERE orchestrator_id = ?",
+        (orch_id,)
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    if not rows:
+        return {"servers": [], "last_synced": None, "source": "cache", "stale": True}
+
+    servers = [json.loads(row['server_data']) for row in rows]
+    last_synced = max(row['synced_at'] for row in rows)
+
+    servers = _annotate_and_filter_servers(servers, current_user, orch_id)
+    return {"servers": servers, "last_synced": last_synced, "source": "cache"}
 
 
 def _humanize_game_uid(game_uid: str) -> str:
@@ -128,24 +230,79 @@ async def get_orchestrator_openapi(
         raise HTTPException(status_code=500, detail="Unable to retrieve orchestrator OpenAPI spec")
 
 
+async def _fetch_orchestrator_spec(orch: dict) -> dict:
+    """Fetch the orchestrator's OpenAPI spec (server-side, with its API key)."""
+    timeout = aiohttp.ClientTimeout(total=30, connect=10, sock_read=20)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        headers = {"X-Api-Key": orch['api_key']}
+        last_error = None
+
+        for base_url in resolve_orchestrator_url_candidates(orch['base_url']):
+            url = f"{base_url}/openapi.json"
+            try:
+                async with session.get(url, headers=headers) as response:
+                    if response.status == 200:
+                        return await response.json()
+                    last_error = HTTPException(status_code=response.status, detail="Failed to fetch OpenAPI spec")
+            except (asyncio.TimeoutError, aiohttp.ClientError) as exc:
+                last_error = exc
+                continue
+
+        if isinstance(last_error, HTTPException):
+            raise last_error
+        if isinstance(last_error, asyncio.TimeoutError):
+            raise HTTPException(status_code=504, detail="Orchestrator request timeout")
+        raise HTTPException(status_code=500, detail="Unable to retrieve orchestrator OpenAPI spec")
+
+
 @router.get("/{orch_id}/docs", include_in_schema=False)
 async def get_orchestrator_swagger_ui(
     orch_id: str,
     token: Optional[str] = None,
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(docs_security),
 ):
-    """Serve Swagger UI for a specific orchestrator through the WebUI sub-path."""
+    """Serve Swagger UI for a specific orchestrator through the WebUI sub-path.
+
+    The OpenAPI spec is fetched *server-side* and embedded in the page, so
+    no JWT ever appears in a URL (the browser fetches nothing further that
+    would need a query-string token).
+    """
     current_user = _resolve_docs_user(token, credentials)
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied")
 
-    if not OrchestratorService.get_by_id(orch_id):
+    orch = OrchestratorService.get_by_id(orch_id)
+    if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
 
-    return get_swagger_ui_html(
-        openapi_url=f"/api/proxy/{orch_id}/openapi.json?token={quote_plus(token or credentials.credentials)}",
-        title=f"PEON Orchestrator Docs - {orch_id}",
-    )
+    spec = await _fetch_orchestrator_spec(orch)
+
+    # Inline the spec so the page is self-contained (no client-side spec
+    # fetch, no token in any URL).
+    spec_json = json.dumps(spec).replace("</", "<\\/")
+    orch_name = html.escape(str(orch.get('name', orch_id)))
+    html_page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{orch_name} - PEON Orchestrator Docs</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    const spec = {spec_json};
+    window.ui = SwaggerUIBundle({{
+      spec: spec,
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [SwaggerUIBundle.presets.apis],
+    }});
+  </script>
+</body>
+</html>"""
+    return HTMLResponse(content=html_page)
 
 @router.get("/plans")
 async def get_plans(current_user: dict = Depends(get_current_user)):
@@ -257,6 +414,13 @@ async def get_server_access_users(
     ''', (orch_id, orch_id, server_uid))
     users = [dict_from_row(row) for row in cursor.fetchall()]
     conn.close()
+
+    # PII scoping: only admins see user email addresses. Server managers
+    # get just enough to identify and grant access (id + username + role).
+    if current_user['role'] != 'admin':
+        for u in users:
+            if u is not None:
+                u.pop('email', None)
 
     return {
         "server_uid": server_uid,
@@ -370,19 +534,33 @@ async def scan_for_servers(orch_id: str, current_user: dict = Depends(get_curren
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Orchestrator request timeout")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error scanning for servers: {str(e)}")
+        logger.warning("Server scan failed for orchestrator %s: %s", orch_id, e)
+        raise HTTPException(status_code=500, detail="Error scanning for servers")
 
 
 @router.get("/{orch_id}/servers")
-async def get_servers(orch_id: str, current_user: dict = Depends(get_current_user)):
-    """Get servers from specific orchestrator (live fetch)"""
+async def get_servers(
+    orch_id: str,
+    cached: bool = Query(False),
+    current_user: dict = Depends(get_current_user)
+):
+    """Get servers from specific orchestrator.
+
+    Default: live fetch from the orchestrator (and refreshes the cache).
+    ?cached=true: serve the last-synced snapshot from the local cache --
+    intended for dashboard polling so every tab refresh does not hammer
+    the orchestrator.
+    """
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied to this orchestrator")
-    
+
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch or not orch.get('is_active'):
         raise HTTPException(status_code=404, detail="Orchestrator not found or inactive")
-    
+
+    if cached:
+        return _serve_cached_servers(orch_id, current_user)
+
     try:
         timeout = aiohttp.ClientTimeout(total=120, connect=10, sock_read=110)
         async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -412,24 +590,11 @@ async def get_servers(orch_id: str, current_user: dict = Depends(get_current_use
                                     detail=f"Orchestrator returned an unexpected server shape: {exc}"
                                 )
 
-                            user_server_permissions = OrchestratorService.get_user_server_link_permissions(
-                                current_user['id'], orch_id
-                            )
-
-                            # Filter servers for non-admin users
-                            if current_user['role'] != 'admin':
-                                allowed_servers = list(user_server_permissions.keys())
-                                if allowed_servers:  # If user has specific server links, filter
-                                    servers = [s for s in servers if f"{s.get('game_uid')}.{s.get('servername')}" in allowed_servers]
-
-                            for server in servers:
-                                uid = f"{server.get('game_uid')}.{server.get('servername')}"
-                                permission = user_server_permissions.get(uid, 'owner' if current_user['role'] == 'admin' else 'read')
-                                server['webui_access_permission'] = permission
-                                server['webui_can_manage_access'] = (
-                                    current_user['role'] == 'admin'
-                                    or permission in OrchestratorService.SERVER_MANAGE_PERMISSIONS
-                                )
+                            # Cache a clean copy (before per-user annotations
+                            # are added) so cached data never carries one
+                            # user's computed permissions for others.
+                            clean_servers = [dict(s) for s in servers]
+                            servers = _annotate_and_filter_servers(servers, current_user, orch_id)
 
                             # Update cache
                             conn = get_db()
@@ -437,7 +602,7 @@ async def get_servers(orch_id: str, current_user: dict = Depends(get_current_use
                             now = datetime.now(timezone.utc).isoformat()
 
                             cursor.execute("DELETE FROM cached_servers WHERE orchestrator_id = ?", (orch_id,))
-                            for server in servers:
+                            for server in clean_servers:
                                 server_id = f"{orch_id}_{server.get('game_uid', '')}_{server.get('servername', '')}"
                                 cursor.execute(
                                     "INSERT INTO cached_servers (id, orchestrator_id, server_data, synced_at) VALUES (?, ?, ?, ?)",
@@ -447,7 +612,7 @@ async def get_servers(orch_id: str, current_user: dict = Depends(get_current_use
                             conn.commit()
                             conn.close()
 
-                            return {"servers": servers, "last_synced": now}
+                            return {"servers": servers, "last_synced": now, "source": "live"}
 
                         if response.status == 401:
                             raise HTTPException(status_code=401, detail="Invalid API key")
@@ -462,19 +627,30 @@ async def get_servers(orch_id: str, current_user: dict = Depends(get_current_use
             if isinstance(last_error, asyncio.TimeoutError):
                 raise HTTPException(status_code=504, detail="Orchestrator request timeout")
             if last_error:
-                raise HTTPException(status_code=500, detail=f"Error fetching servers: {str(last_error)}")
+                # Log full detail server-side; never echo resolved/internal
+                # URLs to the client.
+                logger.warning("Live server fetch failed for orchestrator %s: %s", orch_id, last_error)
+                raise HTTPException(status_code=500, detail="Failed to fetch servers from orchestrator")
 
             raise HTTPException(status_code=504, detail="Orchestrator request timeout")
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error fetching servers: {str(e)}")
+        logger.warning("Server fetch error for orchestrator %s: %s", orch_id, e)
+        raise HTTPException(status_code=500, detail="Error fetching servers")
 
 @router.get("/{orch_id}/server/info/{server_uid}")
 async def get_server_info(orch_id: str, server_uid: str, current_user: dict = Depends(get_current_user)):
     """Get detailed server information"""
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied")
+
+    # Per-server authorization: server links grant access to that server
+    # even without full orchestrator access.
+    if OrchestratorService.effective_server_permission(
+        current_user['id'], orch_id, server_uid, current_user['role']
+    ) is None:
+        raise HTTPException(status_code=403, detail="No access to this server")
     
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
@@ -505,13 +681,20 @@ async def get_server_info(orch_id: str, server_uid: str, current_user: dict = De
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Request timeout")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+        logger.warning("Server info fetch failed for %s/%s: %s", orch_id, server_uid, e)
+        raise HTTPException(status_code=500, detail="Error fetching server info")
 
 @router.get("/{orch_id}/server/stats/{server_uid}")
 async def get_server_stats(orch_id: str, server_uid: str, current_user: dict = Depends(get_current_user)):
     """Get server resource stats"""
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied")
+
+    # Per-server authorization (see get_server_info).
+    if OrchestratorService.effective_server_permission(
+        current_user['id'], orch_id, server_uid, current_user['role']
+    ) is None:
+        raise HTTPException(status_code=403, detail="No access to this server")
     
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
@@ -549,7 +732,8 @@ async def get_server_stats(orch_id: str, server_uid: str, current_user: dict = D
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Stats request timeout")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Stats error: {str(e)}")
+        logger.warning("Stats fetch failed for %s/%s: %s", orch_id, server_uid, e)
+        raise HTTPException(status_code=500, detail="Stats error")
 
 @router.post("/{orch_id}/deploy")
 async def deploy_server(
@@ -559,14 +743,18 @@ async def deploy_server(
     current_user: dict = Depends(get_current_admin_user)
 ):
     """Deploy a new server"""
+    # Harden the merged payload: env vars are validated and may not shadow
+    # reserved orchestrator fields (game_uid/servername/etc).
+    safe_environment = sanitize_deploy_environment(deploy_data.environment)
+
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
-    
+
     deploy_payload = {
         "game_uid": deploy_data.game_uid,
         "servername": deploy_data.server_name,
-        **deploy_data.environment
+        **safe_environment
     }
     server_uid = f"{deploy_data.game_uid}.{deploy_data.server_name}"
 
@@ -703,7 +891,8 @@ async def server_action(
             if isinstance(last_error, asyncio.TimeoutError):
                 raise HTTPException(status_code=504, detail="Request timeout")
             if last_error:
-                raise HTTPException(status_code=500, detail=f"Action error: {str(last_error)}")
+                logger.warning("Action %s failed for server %s on orchestrator %s: %s", action, server_uid, orch_id, last_error)
+                raise HTTPException(status_code=500, detail="Action failed")
             raise HTTPException(status_code=504, detail="Orchestrator request timeout")
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Request timeout")
@@ -719,22 +908,30 @@ async def proxy_orchestrator(
     request: Request,
     current_user: dict = Depends(get_current_user)
 ):
-    """Generic proxy endpoint for orchestrator API"""
+    """Generic proxy endpoint for orchestrator API.
+
+    Gated by an explicit route table (PROXY_ALLOWED_PREFIXES) and forwards
+    the original query string, which the old implementation dropped.
+    """
+    if not _proxy_path_allowed(path):
+        raise HTTPException(status_code=404, detail="Proxy path not allowed")
+
     is_server_action = any(action in path for action in ['start', 'stop', 'restart', 'update', 'create', 'delete'])
     if is_server_action and current_user['role'] != 'admin':
         raise HTTPException(status_code=403, detail="Server control requires admin access")
-    
+
     if not OrchestratorService.check_user_access(current_user['id'], orch_id, current_user['role']):
         raise HTTPException(status_code=403, detail="Access denied")
-    
+
     orch = OrchestratorService.get_by_id(orch_id)
     if not orch:
         raise HTTPException(status_code=404, detail="Orchestrator not found")
-    
+
     base_url = resolve_orchestrator_url(orch['base_url'])
-    url = f"{base_url}/api/v1/{path}"
+    query = f"?{request.url.query}" if request.url.query else ""
+    url = f"{base_url}/api/v1/{path}{query}"
     headers = {"X-Api-Key": orch['api_key']}
-    
+
     timeout = aiohttp.ClientTimeout(total=90, connect=10, sock_read=80)
     async with aiohttp.ClientSession(timeout=timeout) as session:
         try:
@@ -744,7 +941,7 @@ async def proxy_orchestrator(
                     body = await request.json()
                 except Exception:
                     pass
-            
+
             async with session.request(
                 method=request.method,
                 url=url,
@@ -756,4 +953,5 @@ async def proxy_orchestrator(
                 except Exception:
                     return {"result": await response.text()}
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Request failed: {str(e)}")
+            logger.warning("Proxy request to orchestrator %s path %s failed: %s", orch_id, path, e)
+            raise HTTPException(status_code=500, detail="Request to orchestrator failed")

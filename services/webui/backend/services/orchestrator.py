@@ -197,3 +197,24 @@ class OrchestratorService:
         permission_map = OrchestratorService.get_user_server_link_permissions(user_id, orch_id)
         permission = permission_map.get(server_uid, 'read')
         return permission in OrchestratorService.SERVER_MANAGE_PERMISSIONS
+
+    @staticmethod
+    def effective_server_permission(user_id: str, orch_id: str, server_uid: str, role: str) -> Optional[str]:
+        """Effective per-server permission for a user.
+
+        Returns:
+            'owner'  - admins (full control)
+            'manage' - explicit server link with manage/owner
+            'read'   - explicit read link, or orchestrator-level access
+            None     - user has no access to this orchestrator/server at all
+        """
+        if role == 'admin':
+            return 'owner'
+
+        if not OrchestratorService.check_user_access(user_id, orch_id, role):
+            return None
+
+        permission = OrchestratorService.get_user_server_link_permissions(user_id, orch_id).get(server_uid)
+        if permission in OrchestratorService.SERVER_MANAGE_PERMISSIONS:
+            return 'manage'
+        return 'read'

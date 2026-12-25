@@ -5,10 +5,15 @@ Discord and Email notification integrations
 from fastapi import APIRouter, Depends, HTTPException, Request
 from typing import Optional, List
 import aiohttp
+import asyncio
+import ipaddress
 import os
+from urllib.parse import urlparse
 from datetime import datetime, timezone
 from pydantic import BaseModel, EmailStr
 
+from core.config import NOTIFICATION_RATE_LIMIT
+from core.rate_limit import rate_limit_notification
 from core.security import get_current_admin_user, get_current_user
 from services.audit import AuditService
 from services.notifications import NotificationService
@@ -78,6 +83,29 @@ async def get_discord_config(current_user: dict = Depends(get_current_admin_user
     return config or {"enabled": False}
 
 
+def _validate_webhook_url(webhook_url: str) -> None:
+    """Reject webhook URLs that are not https or that embed credentials /
+    target cloud-metadata style IP literals."""
+    try:
+        parsed = urlparse(webhook_url)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid webhook URL")
+    if parsed.scheme != 'https':
+        raise HTTPException(status_code=400, detail="Webhook URL must use https://")
+    if parsed.username or parsed.password:
+        raise HTTPException(status_code=400, detail="Webhook URL must not embed credentials")
+    hostname = (parsed.hostname or "").strip()
+    if not hostname:
+        raise HTTPException(status_code=400, detail="Webhook URL must include a host")
+    try:
+        ip = ipaddress.ip_address(hostname)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        if ip.is_loopback or ip.is_link_local or ip.is_private and ip.is_loopback:
+            raise HTTPException(status_code=400, detail="Webhook URL host is not allowed")
+
+
 @router.put("/discord/config")
 async def update_discord_config(
     config: DiscordWebhookConfig,
@@ -85,6 +113,8 @@ async def update_discord_config(
     current_user: dict = Depends(get_current_admin_user)
 ):
     """Update Discord webhook configuration"""
+    if config.webhook_url:
+        _validate_webhook_url(config.webhook_url)
     save_notification_config(CONFIG_KEY_DISCORD, config.model_dump())
     
     AuditService.log(
@@ -152,6 +182,9 @@ async def update_email_config(
     current_user: dict = Depends(get_current_admin_user)
 ):
     """Update email notification configuration"""
+    if not (1 <= config.smtp_port <= 65535):
+        raise HTTPException(status_code=400, detail="smtp_port must be between 1 and 65535")
+
     # Get existing config to preserve password if not changed
     existing = get_notification_config(CONFIG_KEY_EMAIL)
     config_dict = config.model_dump()
@@ -175,8 +208,9 @@ async def update_email_config(
     return {"success": True, "message": "Email configuration updated"}
 
 
-async def send_email_notification(to_email: str, subject: str, body: str):
-    """Send email notification (basic implementation)"""
+def _send_email_sync(to_email: str, subject: str, body: str) -> bool:
+    """Blocking SMTP send -- always run via asyncio.to_thread from async
+    handlers so the event loop is never blocked."""
     config = get_notification_config(CONFIG_KEY_EMAIL)
     if not config or not config.get('enabled'):
         return False
@@ -193,7 +227,7 @@ async def send_email_notification(to_email: str, subject: str, body: str):
         
         msg.attach(MIMEText(body, 'html'))
         
-        server = smtplib.SMTP(config['smtp_host'], config['smtp_port'])
+        server = smtplib.SMTP(config['smtp_host'], config['smtp_port'], timeout=15)
         server.starttls()
         server.login(config['smtp_user'], config['smtp_password'])
         server.send_message(msg)
@@ -203,6 +237,11 @@ async def send_email_notification(to_email: str, subject: str, body: str):
     except Exception as e:
         print(f"Email notification failed: {e}")
         return False
+
+
+async def send_email_notification(to_email: str, subject: str, body: str):
+    """Send email notification (offloaded off the event loop)."""
+    return await asyncio.to_thread(_send_email_sync, to_email, subject, body)
 
 
 # ============ Test & Send Notifications ============
@@ -253,9 +292,12 @@ async def test_notification(
 @router.post("/send")
 async def send_notification(
     payload: NotificationPayload,
-    current_user: dict = Depends(get_current_user)
+    request: Request,
+    current_user: dict = Depends(get_current_admin_user)
 ):
-    """Send a notification (internal use)"""
+    """Send a notification (admin only -- this is a push channel to
+    external services and must not be callable by every logged-in user)."""
+    rate_limit_notification(request, current_user, NOTIFICATION_RATE_LIMIT)
     discord_config = get_notification_config(CONFIG_KEY_DISCORD)
     
     results = {"discord": False, "email": False}

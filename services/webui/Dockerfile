@@ -6,11 +6,16 @@ FROM node:20-alpine AS frontend-builder
 
 WORKDIR /build/frontend
 
-# Copy package files for dependency caching
-COPY frontend/package.json ./
+# Copy package files (plus the committed lockfile) for dependency caching.
+# `npm ci` installs the locked tree exactly — no fresh resolution, no
+# `npm install --force`. The tree contains one declared peer-dep mismatch
+# (react-day-picker@8 declares a react <=18 peer; the project runs react 19),
+# so ci needs --legacy-peer-deps to accept the locked tree. Upgrading
+# react-day-picker to v9 (react 19 native) removes the need for this flag.
+COPY frontend/package.json frontend/package-lock.json ./
 
-# Install dependencies
-RUN npm install --force
+# Install dependencies exactly as locked
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 # Copy frontend source
 COPY frontend/ ./
@@ -35,15 +40,19 @@ ENV VERSION=${VERSION}
 ENV CONTAINER_TYPE="webapp"
 
 # BRANDING: MOTD
-RUN echo '╔═══════════════════════════════════════════════════════════╗' > /etc/motd && \
-    echo '║                      PEON DASHBOARD                       ║' >> /etc/motd && \
-    echo '║              Game Server Management System                ║' >> /etc/motd && \
-    echo '╠═══════════════════════════════════════════════════════════╣' >> /etc/motd && \
-    echo '║  Version: ${VERSION}                                      ║' >> /etc/motd && \
-    echo '║  Backend: http://localhost:8001                           ║' >> /etc/motd && \
-    echo '║  API Docs: http://localhost:8001/docs                     ║' >> /etc/motd && \
-    echo '╚═══════════════════════════════════════════════════════════╝' >> /etc/motd && \
-    echo "cat /etc/motd" >> /etc/bash.bashrc
+# NOTE: the backend is only reachable at 127.0.0.1:8001 from INSIDE this
+# container; the public surface is nginx on :80 (frontend + /api proxy).
+RUN printf '%s\n' \
+    '╔═══════════════════════════════════════════════════════════╗' \
+    '║                      PEON DASHBOARD                       ║' \
+    '║              Game Server Management System                ║' \
+    '╠═══════════════════════════════════════════════════════════╣' \
+    "║  Version: ${VERSION}" \
+    '║  Public: http://<host>:80 (frontend, /api proxy)          ║' \
+    '║  Backend (in-container): 127.0.0.1:8001                   ║' \
+    '╚═══════════════════════════════════════════════════════════╝' \
+    > /etc/motd \
+    && echo "cat /etc/motd" >> /etc/bash.bashrc
 
 # OS: Update and install required packages (trixie: use the image's native sources.list)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -55,8 +64,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # PYTHON: Install Python dependencies
 WORKDIR /app/backend
 COPY backend/requirements.txt ./
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN /usr/local/bin/python -m pip install --upgrade pip && \
+    /usr/local/bin/python -m pip install --no-cache-dir -r requirements.txt
 
 # APPLICATION: Copy backend code
 COPY backend/ ./
@@ -110,39 +119,15 @@ ENV LOG_LEVEL=INFO
 # WORKDIR: Set working directory
 WORKDIR /app
 
-# INIT: Create startup script
-RUN echo '#!/bin/bash \n\
-echo "Starting PEON Dashboard v${VERSION}..." \n\
-cat /etc/motd \n\
-\n\
-# Start backend \n\
-cd /app/backend \n\
-python -m uvicorn server:app --host 0.0.0.0 --port 8001 --log-level info & \n\
-BACKEND_PID=$! \n\
-\n\
-# Wait for backend to start \n\
-sleep 3 \n\
-\n\
-# Start nginx \n\
-nginx -g "daemon off;" & \n\
-NGINX_PID=$! \n\
-\n\
-echo "PEON Dashboard started successfully!" \n\
-echo "  - Frontend: http://localhost:80" \n\
-echo "  - Backend API: http://localhost:8001" \n\
-echo "  - API Docs: http://localhost:8001/docs" \n\
-\n\
-# Wait for any process to exit \n\
-wait -n \n\
-\n\
-# Exit with status of process that exited first \n\
-exit $?' > /init.sh && chmod +x /init.sh
+# INIT: Startup script (readiness polling, clean shutdown propagation)
+COPY init.sh /init.sh
+RUN chmod +x /init.sh
 
 # HEALTHCHECK
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8001/api/system/status || exit 1
+    CMD ["curl", "-f", "http://localhost:8001/api/system/status"]
 
-# EXPOSE: Ports
+# EXPOSE: Ports (80 is the public surface; 8001 is the in-container backend)
 EXPOSE 80 8001
 
 # VOLUME: Persistent data

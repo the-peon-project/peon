@@ -485,11 +485,16 @@ const Dashboard = ({ user, onLogout }) => {
   useEffect(() => {
     if (orchestrators.length === 0) return;
 
-    const loadServers = async () => {
+    const loadServers = async (useCache = false) => {
       const newData = {};
       for (const orch of orchestrators) {
         try {
-          const response = await api.get(`/proxy/${orch.id}/servers`);
+          // Periodic polling reads the backend's locally-synced snapshot
+          // (?cached=true) instead of hammering every orchestrator from
+          // every open tab. The initial load is live for freshness.
+          const response = await api.get(`/proxy/${orch.id}/servers`, {
+            params: useCache ? { cached: true } : {},
+          });
           newData[orch.id] = { servers: response.data.servers, last_synced: response.data.last_synced };
         } catch (err) {
           newData[orch.id] = { error: err.message };
@@ -498,8 +503,8 @@ const Dashboard = ({ user, onLogout }) => {
       setServersData(newData);
     };
 
-    loadServers();
-    const interval = setInterval(loadServers, 60000);
+    loadServers(false);
+    const interval = setInterval(() => loadServers(true), 60000);
     return () => clearInterval(interval);
   }, [orchestrators]);
 
@@ -519,6 +524,27 @@ const Dashboard = ({ user, onLogout }) => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     onLogout();
+  };
+
+  // Open the orchestrator Swagger UI WITHOUT putting the JWT in a URL.
+  // The backend now serves a self-contained docs page (spec fetched
+  // server-side), so we fetch it with header auth and open the HTML in a
+  // new tab via a blob URL -- the token never appears in the address bar,
+  // history, or referrer.
+  const openOrchestratorSwagger = async (orchId) => {
+    try {
+      const response = await api.get(`/proxy/${orchId}/docs`, {
+        responseType: 'text',
+        transformResponse: [(data) => data],
+      });
+      const blob = new Blob([response.data], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      // Revoke after the new tab has had a chance to load.
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (err) {
+      alert('Failed to load orchestrator docs: ' + (err.response?.data?.detail || err.message));
+    }
   };
 
   const dismissAlert = (id) => {
@@ -677,14 +703,12 @@ const Dashboard = ({ user, onLogout }) => {
                   <Server className="w-5 h-5" /> WebUI API Documentation
                 </a>
                 {selectedOrch && (
-                  <a
-                    href={`/api/proxy/${selectedOrch}/docs?token=${encodeURIComponent(localStorage.getItem('token') || '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => openOrchestratorSwagger(selectedOrch)}
                     className="gray-button px-6 py-3 rounded inline-flex items-center gap-2"
                   >
                     <Server className="w-5 h-5" /> Selected Orchestrator Swagger
-                  </a>
+                  </button>
                 )}
               </div>
             )}

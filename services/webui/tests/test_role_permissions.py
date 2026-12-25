@@ -274,30 +274,38 @@ class TestRoleCreation:
         assert response.status_code in [401, 403], f"Expected 401/403, got {response.status_code}"
         
     def test_update_user_role(self, admin_token):
-        """Test updating user role (admin only)"""
+        """Test updating user role (admin only).
+
+        Deterministic: create our own non-admin user, then promote it and
+        assert the update succeeds with a 200.
+        """
         headers = {"Authorization": f"Bearer {admin_token}"}
-        
-        # First get list of users to find a non-admin user
-        users_response = requests.get(f"{BASE_URL}/api/admin/users", headers=headers)
-        assert users_response.status_code == 200
-        
-        users = users_response.json()
-        # Find a non-admin user or skip
-        non_admin_user = None
-        for user in users:
-            if user["role"] != "admin":
-                non_admin_user = user
-                break
-        
-        if non_admin_user:
-            # Try to update role
-            update_response = requests.put(
-                f"{BASE_URL}/api/admin/users/{non_admin_user['id']}",
-                headers=headers,
-                params={"role": "moderator"}
-            )
-            # Should succeed or return appropriate error
-            assert update_response.status_code in [200, 400, 404], f"Unexpected status: {update_response.status_code}"
+
+        # Create a dedicated non-admin user to update (unique name to avoid
+        # collisions across repeated runs).
+        suffix = str(abs(hash("role_test")))[:8]
+        username = f"role_test_{suffix}"
+        email = f"{username}@example.com"
+        create_response = requests.post(
+            f"{BASE_URL}/api/admin/users",
+            headers=headers,
+            json={"username": username, "email": email, "password": "TestPass123!"},
+        )
+        assert create_response.status_code == 200, (
+            f"Setup: failed to create test user: {create_response.status_code} {create_response.text}"
+        )
+        user_id = create_response.json()["id"]
+
+        # Promote the user to moderator (role goes in the JSON body).
+        update_response = requests.put(
+            f"{BASE_URL}/api/admin/users/{user_id}",
+            headers=headers,
+            json={"role": "moderator"},
+        )
+        assert update_response.status_code == 200, (
+            f"Role update failed: {update_response.status_code} {update_response.text}"
+        )
+        assert update_response.json()["role"] == "moderator"
 
 
 if __name__ == "__main__":

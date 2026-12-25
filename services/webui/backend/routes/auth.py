@@ -6,7 +6,8 @@ from core.security import (
     verify_password, get_password_hash, create_access_token, 
     get_current_user, get_current_admin_user, ACCESS_TOKEN_EXPIRE_MINUTES
 )
-from core.config import ROLE_PERMISSIONS
+from core.config import ROLE_PERMISSIONS, LOGIN_RATE_LIMIT
+from core.rate_limit import rate_limit_login
 from models.user import UserCreate, UserLogin, Token, PasswordChange
 from services.audit import AuditService
 from services.user import UserService
@@ -32,6 +33,9 @@ def _token_response(user: dict, access_token: str) -> dict:
 @router.post("/login", response_model=Token)
 async def login(credentials: UserLogin, request: Request):
     """Authenticate user and return token"""
+    # Rate limit login attempts per client IP (brute-force protection)
+    rate_limit_login(request, LOGIN_RATE_LIMIT)
+
     conn = get_db()
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM users WHERE username = ?", (credentials.username,))
@@ -149,15 +153,22 @@ async def change_password(
     password_data: PasswordChange,
     current_user: dict = Depends(get_current_user)
 ):
-    """Change current user's password"""
+    """Change current user's password.
+
+    The current password is REQUIRED for self-service changes (verified
+    server-side). Admin resets go through /api/admin/users/{id}/reset-password
+    and intentionally use a separate no-verification path.
+    """
     conn = get_db()
     cursor = conn.cursor()
-    
-    # Verify current password
-    if password_data.current_password:
-        if not verify_password(password_data.current_password, current_user['password_hash']):
-            conn.close()
-            raise HTTPException(status_code=400, detail="Current password is incorrect")
+
+    # Verify current password (mandatory)
+    if not password_data.current_password:
+        conn.close()
+        raise HTTPException(status_code=400, detail="Current password is required")
+    if not verify_password(password_data.current_password, current_user['password_hash']):
+        conn.close()
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
     
     # Validate new password
     if len(password_data.new_password) < 8:

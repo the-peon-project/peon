@@ -1,3 +1,9 @@
-flask_sqlalchemy 
-flask_migrate 
-flask_login
+# The PEON WebUI backend is FastAPI, not Flask. The previous contents
+# (flask_sqlalchemy, flask_migrate, flask_login) were dead dependencies
+# never installed or imported by the backend.
+#
+# The authoritative runtime dependency list for the backend is:
+#   services/webui/backend/requirements.txt
+#
+# This file is intentionally empty to avoid a stray, misleading
+# top-level requirements file shadowing the real one.

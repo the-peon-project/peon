@@ -11,6 +11,10 @@ class SessionService:
     @staticmethod
     def get_sessions(status: Optional[str] = None) -> List[dict]:
         """Get all gaming sessions (optionally filtered by status), each with its RSVPs"""
+        return SessionService._query_sessions(status)
+
+    @staticmethod
+    def _query_sessions(status: Optional[str]) -> List[dict]:
         conn = get_db()
         cursor = conn.cursor()
 
@@ -46,6 +50,103 @@ class SessionService:
 
         conn.close()
         return sessions
+
+    @staticmethod
+    def get_sessions_for_user(user_id: str, role: str, status: Optional[str] = None) -> List[dict]:
+        """Sessions visible to a user.
+
+        Admins/moderators see everything; regular users only see sessions on
+        orchestrators they have access to, or on servers they are linked to.
+        """
+        if role in ('admin', 'moderator'):
+            return SessionService._query_sessions(status)
+
+        conn = get_db()
+        cursor = conn.cursor()
+
+        query = '''
+            SELECT DISTINCT s.*, u.username as creator_username
+            FROM gaming_sessions s
+            LEFT JOIN users u ON s.created_by = u.id
+            WHERE s.orchestrator_id IN (
+                SELECT orchestrator_id FROM user_orchestrator_access WHERE user_id = ?
+            )
+            OR (
+                s.server_uid IS NOT NULL
+                AND s.id IN (
+                    SELECT s2.id FROM gaming_sessions s2
+                    JOIN server_links sl ON sl.server_uid = s2.server_uid
+                        AND sl.orchestrator_id = s2.orchestrator_id
+                    WHERE sl.user_id = ?
+                )
+            )
+        '''
+        params: list = [user_id, user_id]
+
+        if status:
+            query += " AND s.status = ?"
+            params.append(status)
+
+        query += " ORDER BY s.scheduled_time ASC"
+
+        cursor.execute(query, params)
+        sessions = []
+
+        for row in cursor.fetchall():
+            session = dict_from_row(row)
+            if session is None:
+                continue
+            cursor.execute('''
+                SELECT r.*, u.username
+                FROM session_rsvps r
+                JOIN users u ON r.user_id = u.id
+                WHERE r.session_id = ?
+            ''', (session['id'],))
+            session['rsvps'] = [dict_from_row(r) for r in cursor.fetchall() if r is not None]
+            sessions.append(session)
+
+        conn.close()
+        return sessions
+
+    @staticmethod
+    def can_access_session(user_id: str, role: str, session_id: str) -> bool:
+        """Whether a user may view/RSVP a specific session."""
+        if role in ('admin', 'moderator'):
+            return True
+
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("SELECT orchestrator_id, server_uid, created_by FROM gaming_sessions WHERE id = ?", (session_id,))
+        session = cursor.fetchone()
+        if not session:
+            conn.close()
+            return False
+
+        if session['created_by'] == user_id:
+            conn.close()
+            return True
+
+        cursor.execute(
+            "SELECT 1 FROM user_orchestrator_access WHERE user_id = ? AND orchestrator_id = ?",
+            (user_id, session['orchestrator_id'])
+        )
+        has_orch_access = cursor.fetchone() is not None
+
+        if has_orch_access:
+            conn.close()
+            return True
+
+        if session['server_uid']:
+            cursor.execute('''
+                SELECT 1 FROM server_links
+                WHERE user_id = ? AND orchestrator_id = ? AND server_uid = ?
+            ''', (user_id, session['orchestrator_id'], session['server_uid']))
+            has_server_link = cursor.fetchone() is not None
+        else:
+            has_server_link = False
+
+        conn.close()
+        return has_server_link
 
     @staticmethod
     def get_session_by_id(session_id: str) -> Optional[dict]:
