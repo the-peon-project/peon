@@ -1,33 +1,27 @@
 {
-    "metadata": {
-        "game_uid": "dayofdefeat",
-        "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Day of Defeat.",
-        "mode": "steamcmd",
-        "hostname": "peon.warcamp.dayofdefeat",
-        "image": "umlatt/steamcmd"
+    "metadata" : {
+        "game_uid"      : "dayofdefeat",
+        "warcamp"       : "default",
+        "version"       : "1.0.0",
+        "description"   : "A Day of Defeat (GoldSrc) dedicated server for PEON.",
+        "mode"          : "steamcmd",
+        "hostname"      : "peon.warcamp.dayofdefeat",
+        "image"         : "umlatt/steamcmd"
     },
-    "ports": [
-        [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
-        ]
+    "ports" : [
+            [ { "PORT" : ["27015", "tcp/udp"] } ]
     ],
     "environment": {
-        "STEAM_ID": null,
-        "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STEAM_ID"       : "90",
+        "SERVER_NAME"    : null,
+        "MAP"            : "dod_avalanche",
+        "MAXPLAYERS"     : "16",
+        "NOTES"          : "Day of Defeat (GoldSrc) on HLDS (Steam app 90, anonymous login, no GSLT). App 90 installs the dod gamedir only when the mod config is set, so server_start runs a repair install with '+app_set_config 90 mod dod' if dod/liblist.gam is missing (the entrypoint's plain app_update 90 leaves dod/ empty). Launches hlds_run -game dod. Game files and cfg persist in dod/ (user volume). Default map dod_avalanche, max 16 players. GoldSrc default port 27015 tcp/udp; on shared hosts re-base the server config.json port group if 27015 is taken (server_start honors -port $PORT)."
     },
     "volumes": {
-        "~!/actions": "/actions",
-        "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/actions"       : "/actions",
+        "~!/data"          : "/home/steam/steamcmd/data",
+        "~!/config"        : "/home/steam/config",
+        "~!/user"          : "/home/steam/steamcmd/data/dod"
     }
 }

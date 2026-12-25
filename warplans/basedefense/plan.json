@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "basedefense",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Base Defense.",
+        "version": "1.0.0",
+        "description": "A Base Defense dedicated server for PEON (GoldSrc engine, cooperative base defense).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.basedefense",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "817300",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "pve_tomb",
+        "MAXPLAYERS": "4",
+        "NOTES": "Base Defense Dedicated Server (app 817300, Linux, GoldSrc engine, mod dir bdef). Anonymous Steam login. Game files install flat into /home/steam/steamcmd/data with the bdef/ mod dir; configs/logs/saves persist via the bdef user volume. Default map pve_tomb per the official Steam launch config; MAXPLAYERS is tunable."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/bdef"
     }
 }

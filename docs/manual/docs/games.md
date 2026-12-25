@@ -3,8 +3,8 @@
 PEON supports self-hostable game servers only. Each plan is tracked at an
 explicit rollout stage.
 
-- Working: **28**
-- Untested: **72**
+- Working: **29**
+- Untested: **71**
 - Planned: **0**
 - Total listed: **100**
 
@@ -24,7 +24,7 @@ explicit rollout stage.
 | Avorion | `avorion` | `untested` | `/create avorion` |
 | Ballistic Overkill | `ballisticoverkill` | `untested` | `/create ballisticoverkill` |
 | Barotrauma | `barotrauma` | `untested` | `/create barotrauma` |
-| Base Defense | `basedefense` | `untested` | `/create basedefense` |
+| Base Defense | `basedefense` | `working` | `/create basedefense` |
 | BATTALION: Legacy | `battalionlegacy` | `untested` | `/create battalionlegacy` |
 | Battlefield 1942 | `battlefield1942` | `untested` | `/create battlefield1942` |
 | Battlefield: Vietnam | `battlefieldvietnam` | `untested` | `/create battlefieldvietnam` |

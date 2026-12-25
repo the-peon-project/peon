@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "etlegacy",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for ET: Legacy.",
+        "version": "1.0.0",
+        "description": "An ET: Legacy game server for PEON. ET: Legacy is the open-source (GPLv3) remake of the Wolfenstein: Enemy Territory engine, fully compatible with ET 2.60b. Not distributed via Steam: the server binary is fetched from etlegacy.com at first run, together with the freely downloadable original W:ET pak files the engine requires.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.etlegacy",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,21 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "27960",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "NOTES": "ET:Legacy is NOT on Steam (no app id exists), so STEAM_ID is intentionally absent and 01_steam/02_game_server are skipped: actions/init_custom downloads etlded + the Legacy mod from etlegacy.com and the required original W:ET paks (pak0/pak1/pak2.pk3) from mirror.etlegacy.com into the data dir, then touches /actions/.update. Game files persist in the data volume; server state (etl.db, configs, logs) persists in the user volume (~/.etlegacy homepath). Port 27960/udp is the ET game port."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/.etlegacy"
     }
 }

@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "empiresmod",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Empires Mod.",
+        "version": "1.0.0",
+        "description": "Empires Mod dedicated server - RTS/FPS hybrid mod for Half-Life 2: Episode Two.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.empiresmod",
         "image": "umlatt/steamcmd"
@@ -13,21 +13,22 @@
             {
                 "PORT": [
                     "27015",
-                    "tcp/udp"
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "460040",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "32",
+        "STARTUP_COMMAND": "./srcds_run -game empires -console -toconsole +map con_district402 +maxplayers $MAX_PLAYERS",
+        "NOTES": "Empires Dedicated Server (app 460040). Uses HL2:EP2 base. Anonymous Steam login. Config in empires/cfg/."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/empires"
     }
 }

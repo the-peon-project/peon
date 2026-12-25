@@ -1,33 +1,27 @@
 {
-    "metadata": {
-        "game_uid": "deathmatchclassic",
-        "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Deathmatch Classic.",
-        "mode": "steamcmd",
-        "hostname": "peon.warcamp.deathmatchclassic",
-        "image": "umlatt/steamcmd"
+    "metadata" : {
+        "game_uid"      : "deathmatchclassic",
+        "warcamp"       : "default",
+        "version"       : "1.0.0",
+        "description"   : "A Deathmatch Classic (GoldSrc) dedicated server for PEON.",
+        "mode"          : "steamcmd",
+        "hostname"      : "peon.warcamp.deathmatchclassic",
+        "image"         : "umlatt/steamcmd"
     },
-    "ports": [
-        [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
-        ]
+    "ports" : [
+            [ { "PORT" : ["27015", "tcp/udp"] } ]
     ],
-    "environment": {
-        "STEAM_ID": null,
-        "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+    "environment" : {
+        "STEAM_ID"       : "90",
+        "SERVER_NAME"    : null,
+        "MAP"            : "dmc_dm2",
+        "MAXPLAYERS"     : "16",
+        "NOTES"          : "Deathmatch Classic (GoldSrc) runs on the Half-Life Dedicated Server engine (Steam app 90, anonymous login, no GSLT). The dmc mod content ships in app 90 depot 41; a plain app_update 90 installs it, but app-90 first-installs are known-flaky, so server_start verifies dmc/liblist.gam and runs a supplemental +app_set_config 90 mod dmc pass if missing. Stock maps: dmc_dm2/dm3/dm4/dm6, dmc_e1m2, dcdm5, p_se_3. Default map dmc_dm2, max 16 players. GoldSrc default port 27015 tcp/udp; on shared hosts re-base the runtime config port group if 27015 is taken (server_start honors +port $PORT). Game files and cfg persist in dmc/ (user volume)."
     },
-    "volumes": {
-        "~!/actions": "/actions",
-        "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+    "volumes" : {
+        "~!/actions"       : "/actions",
+        "~!/data"          : "/home/steam/steamcmd/data",
+        "~!/config"        : "/home/steam/config",
+        "~!/user"          : "/home/steam/steamcmd/data/dmc"
     }
 }

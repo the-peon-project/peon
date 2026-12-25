@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "codenamecure",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Codename CURE.",
+        "version": "1.0.0",
+        "description": "Codename CURE dedicated server - co-op zombie FPS (up to 5 players), Source mod based on Half-Life 2: Episode Two.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.codenamecure",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "383410",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "5",
+        "MAP": "cbe_bunker",
+        "STARTUP_COMMAND": "./srcds_run -game cure -console -toconsole +sv_lan 0 +map $$MAP +maxplayers $$MAX_PLAYERS -port $$PORT",
+        "NOTES": "Codename CURE Dedicated Server (Steam app 383410, Linux depot). HL2:EP2-based Source mod; anonymous Steam login (no GSLT required). Launches srcds_run -game cure from the install dir. Mod files and cfg persist in cure/ (user volume). Default map cbe_bunker, max 5 players."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/cure"
     }
 }

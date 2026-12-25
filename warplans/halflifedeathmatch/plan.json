@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "halflifedeathmatch",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Half-Life: Deathmatch.",
+        "version": "1.0.0",
+        "description": "A Half-Life: Deathmatch (GoldSrc) dedicated server for PEON, running on the Half-Life Dedicated Server (HLDS) engine.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.halflifedeathmatch",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "90",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "crossfire",
+        "MAXPLAYERS": "16",
+        "NOTES": "Half-Life: Deathmatch (GoldSrc) on HLDS (Steam app 90, anonymous login, no GSLT). Launches hlds_run -game valve. App 90 first-installs are known-flaky (incomplete first app_update); server_start repairs a missing valve/ gamedir or hlds_run with explicit steamcmd retries. Game files and cfg persist in valve/ (user volume). Default map crossfire, max 16 players. GoldSrc default port 27015 tcp/udp; on shared hosts re-base the server config.json port group if 27015 is taken (server_start honors +port $PORT)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/valve"
     }
 }

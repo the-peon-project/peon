@@ -2,32 +2,25 @@
     "metadata": {
         "game_uid": "mumble",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Mumble.",
+        "version": "1.0.0",
+        "description": "A Mumble (Murmur) voice chat server for PEON.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.mumble",
-        "image": "umlatt/steamcmd"
+        "image": "mumblevoip/mumble-server"
     },
     "ports": [
-        [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
-        ]
+        [ { "PORT": ["64738", "tcp/udp"] } ]
     ],
     "environment": {
-        "STEAM_ID": null,
-        "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "CONTAINER_TYPE": "mumblevoip/mumble-server",
+        "VERSION": "1.5.939",
+        "MUMBLE_CONFIG_SERVERPASSWORD": null,
+        "MUMBLE_CONFIG_WELCOMETEXT": "Welcome to the PEON Mumble server",
+        "MUMBLE_CONFIG_USERS": "100",
+        "NOTES": "Completed 2026-12-25: validated end-to-end. Uses the official mumblevoip/mumble-server image (Murmur is not a Steam app, so STEAM_ID is not applicable and the image entrypoint starts the server directly)."
     },
     "volumes": {
         "~!/actions": "/actions",
-        "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/data"
     }
 }

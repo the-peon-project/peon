@@ -1,0 +1,51 @@
+#!/bin/bash
+# ET: Legacy first-run setup.
+#
+# ET:Legacy is not distributed via Steam, so the stock 01_steam/02_game_server
+# steps cannot install it. This script fetches everything directly instead and
+# marks the install complete so the entrypoint skips the Steam steps:
+#   1. Official ET:Legacy Linux x86_64 release tarball from etlegacy.com
+#      (engine binary `etlded.x86_64` + the GPLv3 `legacy` mod).
+#   2. The original Wolfenstein: Enemy Territory asset paks (pak0/pak1/pak2.pk3)
+#      from the ET:Legacy project mirror - the engine refuses to start without
+#      pak0.pk3 (original game data, freely redistributable).
+set -e
+
+ETL_TARBALL_URL="https://www.etlegacy.com/download/file/785"   # etlegacy-v2.86.2-x86_64.tar.gz
+ETL_MIRROR="http://mirror.etlegacy.com/etmain"
+ETL_DIR="$INSTALL_DIR/etlegacy"
+
+echo " [i] ET:LEGACY CUSTOM INIT"
+
+# Idempotent: skip download when the server binary is already in place.
+if [ -x "$ETL_DIR/etlded.x86_64" ] && [ -s "$ETL_DIR/etmain/pak0.pk3" ]; then
+    echo " [i] ET:Legacy files already present, skipping download."
+else
+    mkdir -p "$INSTALL_DIR"
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading ET:Legacy release tarball..."
+    curl -fSL --retry 3 -o "$TMP_DL/etlegacy.tar.gz" "$ETL_TARBALL_URL"
+    echo " [i] Extracting ET:Legacy..."
+    tar xzf "$TMP_DL/etlegacy.tar.gz" -C "$TMP_DL"
+    # Tarball root is versioned (etlegacy-vX.Y.Z-x86_64); flatten into a stable dir.
+    rm -rf "$ETL_DIR"
+    mv "$(find "$TMP_DL" -mindepth 1 -maxdepth 1 -type d | head -n1)" "$ETL_DIR"
+    rm -rf "$TMP_DL"
+
+    echo " [i] Downloading original W:ET asset paks (pak0/pak1/pak2.pk3)..."
+    for pak in pak0.pk3 pak1.pk3 pak2.pk3; do
+        if [ ! -s "$ETL_DIR/etmain/$pak" ]; then
+            curl -fSL --retry 3 -o "$ETL_DIR/etmain/$pak" "$ETL_MIRROR/$pak"
+        fi
+    done
+fi
+
+# The engine must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR"
+chmod +x "$ETL_DIR/etlded.x86_64"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (ET:Legacy has no Steam app id).
+touch /actions/.update
+
+echo " [i] ET:Legacy custom init complete."
