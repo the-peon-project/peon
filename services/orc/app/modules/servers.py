@@ -1,18 +1,63 @@
 #!/usr/bin/python3
 import logging
 import json
-from pathlib import Path
-import sys
-import datetime
 import os
+import re
 import shutil
+import sys
+from pathlib import Path
+import datetime
 sys.path.insert(0,'/app')
-from modules import client, prefix, schedule_file
+from modules import client, prefix, schedule_file, settings
 from modules.shell import execute_shell
 from modules.plans import *
 
 root_path = "/home/peon"
 server_root_path = "{0}/servers".format(root_path)
+
+# F2: server_uid must be exactly "<game_uid>.<warcamp>" with no path separators,
+# no ".." segments, and each part a plain identifier. This is the single source of
+# truth for what a server uid may look like; every fs/docker operation resolves the
+# uid through _server_working_dir, which additionally asserts the resolved path
+# stays under the servers root.
+SERVER_UID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*\.[a-z0-9][a-z0-9_-]*$")
+SERVER_UID_PART_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+
+class InvalidServerUidError(ValueError):
+    """Raised when a server uid is malformed or would resolve outside the server root."""
+
+
+def _validate_server_uid(server_uid):
+    """Return True when server_uid is a strict game.warcamp shape."""
+    return isinstance(server_uid, str) and bool(SERVER_UID_RE.match(server_uid))
+
+
+def _validate_uid_part(part):
+    """Return True when a single uid part (game_uid or warcamp) is a plain identifier."""
+    return isinstance(part, str) and bool(SERVER_UID_PART_RE.match(part))
+
+
+def _invalid_uid_error(server_uid):
+    return {"status": "error", "info": f"Invalid server uid [{server_uid}].", "err_code": "srv.invaliduid"}
+
+
+def _server_working_dir(server_uid):
+    """Resolve the on-disk path for a server uid.
+
+    F2: raises InvalidServerUidError unless the uid has the strict game.warcamp
+    shape AND the resolved (realpath) path stays inside /home/peon/servers. All
+    filesystem and docker-compose operations must go through this helper so a
+    malformed or malicious uid can never point an operation at any other path.
+    """
+    if not _validate_server_uid(server_uid):
+        raise InvalidServerUidError(f"Invalid server uid: {server_uid!r}")
+    working_dir = os.path.realpath(os.path.join(server_root_path, *server_uid.split('.')))
+    server_root_real = os.path.realpath(server_root_path)
+    if working_dir != server_root_real and not working_dir.startswith(server_root_real + os.sep):
+        raise InvalidServerUidError(f"Server uid {server_uid!r} resolves outside the server root")
+    return working_dir
+
 
 def server_get_uid(server):
     return "{0}.{1}".format(server['game_uid'], server['servername'])
@@ -48,8 +93,8 @@ def server_get_server(server):
     server_config = {}
     try:
         if server.status == "running":
-            container_type=execute_shell(f"docker exec {server.name} printenv CONTAINER_TYPE")[0]
-            build_version=execute_shell(f"docker exec {server.name} printenv VERSION")[0]
+            container_type=execute_shell(["docker", "exec", server.name, "printenv", "CONTAINER_TYPE"])[0]
+            build_version=execute_shell(["docker", "exec", server.name, "printenv", "VERSION"])[0]
             for filename in os.listdir(f"{server_path}/config/"):
                 if os.path.isdir(os.path.join(f"{server_path}/config/", filename)):
                     continue
@@ -90,6 +135,8 @@ def get_exposed_ports():
     logging.debug("Getting exposed ports for all containers")
     exposed_ports = {}
     try:
+        # F10: list ALL containers (running and stopped) so the port-conflict
+        # check can see port bindings held by stopped containers too.
         containers = client.containers.list(all=True)
         for container in containers:
             container_info = container.attrs
@@ -103,40 +150,43 @@ def get_exposed_ports():
 def server_port_check(server_uid):
     logging.debug("Checking if server can start")
     try:
-        # Step 1: Load docker-compose file into dict and check used ports
-        rootpath=f"{server_root_path}/{server_uid.replace('.','/')}"
-        result = {"status" : "success"}
-        current_config=f"{rootpath}/docker-compose.yml"
-        # Step 2: Check if the ports are currently in use
-        with open(current_config, 'r') as file:
-            config_data = yaml.load(file, Loader=yaml.FullLoader)
-        ports = []
-        for service in config_data['services']:
-            try:
-                ports.append(config_data['services'][service]['ports'][0].split(":")[0])
-            except:
-                pass
-        exposed_ports = get_exposed_ports()
-        for container in exposed_ports:
-            for port in exposed_ports[container]:
-                if "".join([char for char in port if char.isdigit()]) in ports:
-                    logging.debug(f"Server [{server_uid}] cannot start because port [{port}] is in use by [{container}]")
-                    try:
-                        container_uid = ".".join(container.split(".")[-2:])
-                    except:
-                        container_uid = container
-                    if server_uid != container_uid:
-                        result =  {"status" : "error", "info" : f'Server [{container_uid}] is using one or more of the ports required by [{server_uid}]', 'err_code' : 'srv.portsused' }
-                    else:
-                        result = {"status" : "success", "data" : "Server is already running."}
-    except Exception as e:
-        result = { "status" : "error", "exception" : f"{e}" }
+        rootpath = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
+    result = {"status" : "success"}
+    current_config=f"{rootpath}/docker-compose.yml"
+    # Step 2: Check if the ports are currently in use
+    with open(current_config, 'r') as file:
+        config_data = yaml.load(file, Loader=yaml.FullLoader)
+    ports = []
+    for service in config_data['services']:
+        try:
+            ports.append(config_data['services'][service]['ports'][0].split(":")[0])
+        except:
+            pass
+    exposed_ports = get_exposed_ports()
+    # F11: fail closed -- if we cannot enumerate the currently exposed ports we
+    # cannot prove this server can bind its ports, so refuse to start it.
+    if isinstance(exposed_ports, dict) and exposed_ports.get("status") == "error":
+        return {"status": "error", "info": "Could not verify that the server's ports are free.", "err_code": "srv.portcheck", "exception": str(exposed_ports.get("exception", ""))}
+    for container in exposed_ports:
+        for port in exposed_ports[container]:
+            if "".join([char for char in port if char.isdigit()]) in ports:
+                logging.debug(f"Server [{server_uid}] cannot start because port [{port}] is in use by [{container}]")
+                try:
+                    container_uid = ".".join(container.split(".")[-2:])
+                except:
+                    container_uid = container
+                if server_uid != container_uid:
+                    result =  {"status" : "error", "info" : f'Server [{container_uid}] is using one or more of the ports required by [{server_uid}]', 'err_code' : 'srv.portsused' }
+                else:
+                    result = {"status" : "success", "data" : "Server is already running."}
     return result
 
 def servers_get_all():
     logging.debug("Checking existing servers")
     servers = []
-    containers = client.containers.list(all)
+    containers = client.containers.list(all=True)
     game_servers = []
     for game_server in containers:
         if prefix in game_server.name:
@@ -148,8 +198,12 @@ def servers_get_all():
 
 def server_update_description(server_uid, description):
     try:
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
+    try:
         logging.debug(f"Updating {server_uid}'s description to [{description}]")
-        config_file = f"{server_root_path}/{server_uid.replace('.','/')}/config.json"
+        config_file = f"{working_dir}/config.json"
         with open(config_file, 'r') as json_file:
             server_config = json.load(json_file)
         server_config['metadata']['description']=description
@@ -160,19 +214,30 @@ def server_update_description(server_uid, description):
         return {"status" : "error", "info" : "Could not update the desciption of the server.", "exception" : f"{e}"}
 
 def docker_compose_do(action,server_uid):
-    working_dir = f"{server_root_path}/{server_uid.replace('.','/')}"
+    try:
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
     container_name = f"{prefix}{server_uid}"
 
     try:
         if action == 'stop':
-            result = execute_shell(f"docker stop {container_name}")
+            result = execute_shell(["docker", "stop", container_name])
             return {"status": "success", "info": f"{server_uid}", "stdout": f"{result}"}
 
         if action == 'restart':
-            result = execute_shell(f"docker restart {container_name}")
+            result = execute_shell(["docker", "restart", container_name])
             return {"status": "success", "info": f"{server_uid}", "stdout": f"{result}"}
 
-        result = execute_shell(f"cd {working_dir} && chown -R 1000:1000 . && docker compose -p {server_uid.replace('.','_')} {action}")
+        # The original flow re-chowned the server tree to the in-container
+        # user (1000:1000) before every compose action; keep that semantics
+        # as a separate shell-free call (a chown failure still aborts the
+        # action, as before).
+        execute_shell(["chown", "-R", "1000:1000", "."], cwd=working_dir)
+        result = execute_shell(
+            ["docker", "compose", "-p", server_uid.replace('.', '_'), *action.split()],
+            cwd=working_dir,
+        )
         return {"status" : "success", "info" : f"{server_uid}", "stdout" : f"{result}"}
     except Exception as e:
         logging.error(f"docker_compose_do.nok. {e}")
@@ -270,7 +335,10 @@ def _apply_environment_autopin_rules(working_dir, server_config):
         return False
 
 def server_refresh_manifest(server_uid):
-    working_dir = f"{server_root_path}/{server_uid.replace('.','/')}"
+    try:
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
     config_file = f"{working_dir}/config.json"
     try:
         with open(config_file, 'r') as json_file:
@@ -283,13 +351,20 @@ def server_refresh_manifest(server_uid):
 
 def server_create(server_uid):
     logging.info("Creating server [{0}]".format(server_uid))
-    working_dir = f"{server_root_path}/{server_uid.replace('.','/')}"
-    execute_shell(f'[ -d "{working_dir}" ] || mkdir -p "{working_dir}"')
+    try:
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
+    os.makedirs(working_dir, exist_ok=True)
     if (result := server_refresh_manifest(server_uid))['status'] != 'success': return result
     return docker_compose_do(action='create',server_uid=server_uid)
 
 def server_update(server_uid,mode='full'):
     logging.info(f"Updating server [{server_uid}] (update type = {mode})")
+    try:
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
     docker_compose_do(action="stop",server_uid=server_uid)
     logging.debug(f"update mode {mode}")
     if mode == 'reinit':
@@ -300,7 +375,7 @@ def server_update(server_uid,mode='full'):
         docker_compose_do(action="pull",server_uid=server_uid)
     if mode in ['reinit','full','all','server','game']:
         logging.debug("Updating server files")
-        update_flag = f"{server_root_path}/{server_uid.replace('.','/')}/actions/.update"
+        update_flag = f"{working_dir}/actions/.update"
         if os.path.exists(update_flag):
             os.remove(update_flag)
             logging.debug(".update flag file removed successfully.")
@@ -328,10 +403,25 @@ def server_delete(server_uid):
     return docker_compose_do(action="down",server_uid=server_uid)
 
 def server_delete_files(server_uid,server_only=False):
+    # F2: this is an intended delete of the ONE specified server's data -- it must
+    # never touch any other path, so the target is resolved through the validated
+    # helper and asserted to live under the servers root.
     try:
-        working_dir=f"{server_root_path}/{server_uid.replace('.','/')}"
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return _invalid_uid_error(server_uid)
+    try:
         if server_only:
-            execute_shell(f'rm -rf {working_dir}/data/*')  
+            # Equivalent of `rm -rf {working_dir}/data/*` without a shell (no glob
+            # expansion happens in argv mode, so the contents are removed directly).
+            data_dir = os.path.join(working_dir, "data")
+            if os.path.isdir(data_dir):
+                for entry in os.listdir(data_dir):
+                    entry_path = os.path.join(data_dir, entry)
+                    if os.path.isdir(entry_path) and not os.path.islink(entry_path):
+                        shutil.rmtree(entry_path)
+                    else:
+                        os.remove(entry_path)
         else:
             shutil.rmtree(working_dir)
     except Exception as e:
@@ -339,18 +429,30 @@ def server_delete_files(server_uid,server_only=False):
 
 def server_backup(server_uid):
     try:
-        working_dir = f"{server_root_path}/{server_uid.replace('.', '/')}"
-        zip_path = f"/home/peon/backup/{server_uid}-{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}.zip"
-        execute_shell(f"cd {working_dir} && zip -r {zip_path} . -x '*data/*'")
+        working_dir = _server_working_dir(server_uid)
+    except InvalidServerUidError:
+        return None
+    try:
+        # F8: backups live under the configured "backups" path
+        # (/home/peon/backups) -- the old code wrote to a /home/peon/backup
+        # directory that is never created, so the zip call failed and the
+        # endpoint received None. The directory is created on demand and any
+        # failure propagates (returns None) instead of being silently swallowed.
+        backup_root = settings['path']['backups']
+        os.makedirs(backup_root, exist_ok=True)
+        zip_path = f"{backup_root}/{server_uid}-{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}.zip"
+        execute_shell(["zip", "-r", zip_path, ".", "-x", "*data/*"], cwd=working_dir)
         return zip_path
     except Exception as e:
         logging.error(f"Could not back up [{working_dir}]. {e}")
+        return None
 
 def server_download_files(server_uid):
     try:
         return server_backup(server_uid=server_uid)
     except Exception as e:
         logging.error(f"Could not get server content for [{server_uid}]. {e}")
+        return None
 
 def servers_import():
     # Walk through the directory
@@ -362,6 +464,10 @@ def servers_import():
         # This indicates a second level folder
         if len(parts) == len(base_path.split(os.sep)) + 2:
             game_uid, warcamp = root.split('/')[-2], root.split('/')[-1]
+            # F2: only import well-formed second-level server directories.
+            if not _validate_server_uid(f"{game_uid}.{warcamp}"):
+                logging.warning(f"[servers_import] Skipping malformed server directory [{root}]")
+                continue
             docker_project = f"{game_uid}_{warcamp}"
             # Check if there is a file called `docker-compose.yml` in the root directory
             if "docker-compose.yml" in files:
@@ -369,7 +475,9 @@ def servers_import():
                     # Already has a container (registered or previously imported); nothing to do.
                     continue
                 try:
-                    execute_shell(f"cd {root} && docker compose -p {docker_project} create")
+                    # -f pins the compose file explicitly so the create runs
+                    # against exactly this server directory (no shell `cd`).
+                    execute_shell(["docker", "compose", "-p", docker_project, "-f", f"{root}/docker-compose.yml", "create"])
                 except Exception as e:
                     # One broken/stale server directory must not abort the scan for every other server.
                     logging.error(f"[servers_import] Failed to create server from [{root}]. {e}")

@@ -1,9 +1,10 @@
-pipenv
-fastapi
-uvicorn
-docker
-paramiko
-apscheduler
-python-dateutil
-gitpython
-pyyaml
+# PEON Orchestrator runtime dependencies (pinned for reproducible builds).
+# Synced against the tested environment 2026-10-27 (python 3.14).
+fastapi==0.141.1
+uvicorn==0.53.0
+docker==7.2.0
+paramiko==5.0.0
+apscheduler==3.11.3
+python-dateutil==2.9.0.post0
+gitpython==3.1.62
+pyyaml==6.0.3

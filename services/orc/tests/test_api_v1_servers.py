@@ -18,7 +18,7 @@ def test_get_server_returns_server_info(client, auth_headers, fake_docker_client
 
 def test_get_server_404s_when_container_missing(client, auth_headers, fake_docker_client):
     fake_docker_client.containers.get.side_effect = Exception("not found")
-    response = client.get("/api/v1/server/info/ark.missing", headers={"X-Api-Key": "Zu88Zu88"})
+    response = client.get("/api/v1/server/info/ark.missing", headers=auth_headers)
     assert response.status_code == 404
 
 

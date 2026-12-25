@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 import logging
 import json
+import socket
 import yaml
 import sys
 import shutil
@@ -12,28 +13,12 @@ from modules.shell import execute_shell
 from modules.peon import get_warcamp_name
 from modules import settings
 
-# SPECIAL FUNCTIONS
-def identify_newest_version(version_local, version_remote):
-    # split the version strings into their components
-    version_local_components = [int(c) for c in version_local.split('.')]
-    version_remote_components = [int(c) for c in version_remote.split('.')]
-    # compare the major version component
-    if version_local_components[0] < version_remote_components[0]:
-        return "remote"
-    elif version_local_components[0] > version_remote_components[0]:
-        return "local"
-    # compare the minor version component
-    if version_local_components[1] < version_remote_components[1]:
-        return "remote"
-    elif version_local_components[1] > version_remote_components[1]:
-        return "local"
-    # compare the patch version component
-    if version_local_components[2] < version_remote_components[2]:
-        return "remote"
-    elif version_local_components[2] > version_remote_components[2]:
-        return "local"
-    # the versions are equal
-    return "same"
+# F17: one named, shared definition of which environment variables are
+# sensitive. STEAM_MANAGED_VARS are server-side managed and must never be
+# requested from (or applied from) clients. SENSITIVE_ENV_VARS are credentials
+# that must never be echoed back to clients in any listing/display response.
+STEAM_MANAGED_VARS = ("STEAM_ID",)
+SENSITIVE_ENV_VARS = ("STEAM_ID", "STEAM_GSLT", "STEAM_PASSWORD")
 
 # REMOTE REPOSITORY PLANS
 def download_latest_plans_from_repository(repo='github'): # On start (if empty) & on request
@@ -60,7 +45,7 @@ def get_plans_local(config_peon):
 def configure_plan_permissions():
     try:
         logging.error("Setting folder permissions...")
-        execute_shell(cmd_as_string=f"chown -R 1000:1000 {settings['path']['plans']}")
+        execute_shell(["chown", "-R", "1000:1000", settings['path']['plans']])
         return { "status" : "success" }
     except Exception as e:
         logging.error("--- FAILED")
@@ -88,7 +73,10 @@ def get_all_required_settings(config_peon,game_uid):
             required = {}
             optional = {}
             for key, value in settings.items():
-                if key not in ['STEAM_ID']:
+                # F17: filter ALL sensitive env vars consistently (previously
+                # only STEAM_ID was hidden, leaking the names of STEAM_GSLT /
+                # STEAM_PASSWORD to the client).
+                if key not in SENSITIVE_ENV_VARS:
                     if value: 
                         optional[key] = f"{value}"
                     else: required[key] = ""
@@ -118,7 +106,8 @@ def consolidate_settings(config_peon,user_settings,plan): # Check exisiting conf
     plan['metadata']['container_name']=plan['metadata']['hostname']
     # ENVIRONMENT VARIABLES
     for key in plan['environment']:
-        if key in user_settings and key not in ['STEAM_ID']:
+        # F17: server-managed steam credentials are never taken from the client.
+        if key in user_settings and key not in STEAM_MANAGED_VARS:
             plan['environment'][key] = user_settings[key]
     return { "status" : "success", "plan" : plan}
 
@@ -201,20 +190,55 @@ def update_build_file(server_path,config_warcamp): # Take a config and create a 
 
 def configure_permissions(server_path): # chown & chmod on path
     try:
-        execute_shell(cmd_as_string=f"mkdir {server_path}/actions {server_path}/config {server_path}/data {server_path}/user")
-        execute_shell(cmd_as_string=f"chown -R 1000:1000 {server_path}")
-        execute_shell(cmd_as_string=f"chmod 755 {server_path}/scripts/.")
+        execute_shell(["mkdir", f"{server_path}/actions", f"{server_path}/config", f"{server_path}/data", f"{server_path}/user"])
+        execute_shell(["chown", "-R", "1000:1000", server_path])
+        execute_shell(["chmod", "755", f"{server_path}/scripts/."])
         return {"status" : "success"}
     except Exception as e:
         return {"status" : "error", "info" : f"Unable to configure permissions for server. {e}"}
 
+def _port_available(port_value, proto="tcp"):
+    """F18: return True when nothing is currently bound to the port.
+
+    Best-effort in-process check: bind each protocol the port group declares.
+    A bind failure means something already holds that port.
+    """
+    try:
+        port = int(str(port_value).strip())
+    except (TypeError, ValueError):
+        return False
+    if not 1 <= port <= 65535:
+        return False
+    proto = str(proto).lower()
+    sock_types = []
+    if "tcp" in proto:
+        sock_types.append(socket.SOCK_STREAM)
+    if "udp" in proto:
+        sock_types.append(socket.SOCK_DGRAM)
+    if not sock_types:
+        sock_types = [socket.SOCK_STREAM, socket.SOCK_DGRAM]
+    for sock_type in sock_types:
+        try:
+            with socket.socket(socket.AF_INET, sock_type) as sock:
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                sock.bind(("0.0.0.0", port))
+        except OSError:
+            return False
+    return True
+
 def identify_available_port_group(config_peon,game_uid,warcamp):
     ports = (get_local_plan_definition(f"{config_peon['path']['servers']}/{game_uid}/{warcamp}/config.json"))['ports']
-    ## TODO - Figure out how to check which ports are available.
-    # return {"status" : "error", "info" : f"The could not find a valid available port group to use for {game_uid}"}
-    ## Figure out how to check which ports are available. END
-    ports = ports[0]
-    return { "status" : "success", "open_ports" : ports }
+    # F18: verify the port group is actually free before committing it
+    # (previously a TODO that blindly returned the first group).
+    group = ports[0]
+    busy = []
+    for entry in group:
+        name, (port_value, proto) = list(entry.items())[0]
+        if not _port_available(port_value, proto):
+            busy.append(f"{name}({port_value})")
+    if busy:
+        return { "status" : "error", "info" : f"The default port group for {game_uid} is already in use: {', '.join(busy)}" }
+    return { "status" : "success", "open_ports" : group }
 
 # WARCAMP FUNCTIONS
 def create_new_warcamp(config_peon,user_settings):
@@ -251,10 +275,6 @@ def create_new_warcamp(config_peon,user_settings):
     logging.debug("create_warcamp.06. Configure file permissions.")
     if "success" not in configure_permissions(server_path=server_path)['status']: return result
     return {"status" : "success", "game_uid" : f"{game_uid}", "warcamp" : f"{warcamp}", "server_path" : f"{server_path}" }
-
-def update_warcamp(game_uid,warcamp):
-    # TODO Update config where possible (return highlighted change if something is missing)
-    pass
 
 def get_warcamp_config(config_peon,game_uid,warcamp,user_friendly=True):
     files_active = []
@@ -297,7 +317,8 @@ def get_warcamp_config(config_peon,game_uid,warcamp,user_friendly=True):
                 port_name, (port_number, protocol) = list(port_dict.items())[0]
                 config_warcamp_uf[port_name] = f"{port_number}/{protocol}"
             for env_var in config_warcamp['environment']:
-                if env_var not in ['STEAM_ID','STEAM_GSLT','STEAM_PASSWORD']:
+                # F17: never echo sensitive steam credentials back to clients.
+                if env_var not in SENSITIVE_ENV_VARS:
                     config_warcamp_uf[env_var] = config_warcamp['environment'][env_var]
             return {"status" : "success", "data" : config_warcamp_uf }
         return {"status" : "success", "data" : config_warcamp }

@@ -1,5 +1,4 @@
 import logging
-from git import Repo
 import os
 import sys
 sys.path.insert(0,'/app')
@@ -18,13 +17,18 @@ def _flatten_repo_subdir():
     # then remove the now-redundant nested copy. Safe to delete: a subsequent
     # refresh's `git reset --hard` (see update_plans_from_github) restores it from
     # the sparse-checkout before this function copies it up again.
-    execute_shell(cmd_as_string=f'cp -r {plan_path}/{repo_subdir}/. {plan_path}/ && rm -rf {plan_path}/{repo_subdir}')
+    # F1: split into two shell-free invocations (no `&&` chaining).
+    execute_shell(["cp", "-r", f"{plan_path}/{repo_subdir}/.", plan_path])
+    execute_shell(["rm", "-rf", f"{plan_path}/{repo_subdir}"])
 
 def get_plans_from_github():
     logging.debug(f'[get_plans_from_github] Pulling latest plans from [{repo_url}] (subdirectory: {repo_subdir}).')
     try:
-        execute_shell(cmd_as_string=f'git clone --no-checkout --filter=blob:none {repo_url} {plan_path}')
-        execute_shell(cmd_as_string=f'cd {plan_path} && git sparse-checkout init --cone && git sparse-checkout set {repo_subdir} && git checkout main')
+        execute_shell(["git", "clone", "--no-checkout", "--filter=blob:none", repo_url, plan_path])
+        # F1: split the chained `cd ... && ...` into separate invocations with cwd.
+        execute_shell(["git", "sparse-checkout", "init", "--cone"], cwd=plan_path)
+        execute_shell(["git", "sparse-checkout", "set", repo_subdir], cwd=plan_path)
+        execute_shell(["git", "checkout", "main"], cwd=plan_path)
         _flatten_repo_subdir()
         return { "status" : "success" }
     except Exception as e:
@@ -42,11 +46,12 @@ def update_plans_from_github(force=False):
         #repo = Repo(plan_path)
         #repo.remotes.origin.pull()
         # TEMP SOLUTION [START] - as python git is full of sh**
-        execute_shell(cmd_as_string=f'git config --global --add safe.directory {plan_path}')
+        execute_shell(["git", "config", "--global", "--add", "safe.directory", plan_path])
         if force:
-            execute_shell(cmd_as_string=f'cd {plan_path} && git reset --hard && git pull')
+            execute_shell(["git", "reset", "--hard"], cwd=plan_path)
+            execute_shell(["git", "pull"], cwd=plan_path)
         else:
-            execute_shell(cmd_as_string=f'cd {plan_path} && git pull')
+            execute_shell(["git", "pull"], cwd=plan_path)
         # TEMP SOLUTION [END] - as python git is full of sh**
         _flatten_repo_subdir()
         return { "status" : "success" }
