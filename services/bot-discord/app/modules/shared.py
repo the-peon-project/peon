@@ -24,19 +24,47 @@ def parse_server_channel_name(channel_name):
     return parts[0], '-'.join(parts[1:])
 
 
-def identify_channel(channel_request,args=tuple()):
-    if channel_request == settings['control_channel']:
-        permission='admin'
-        logging.debug(f" <control channel> - {settings['control_channel']}")
-    else:
-        permission='user'
-        logging.debug(f" <request channel> - {settings['control_channel']}")
-        if args:
-            args = tuple(channel_request.split('-'))[::-1] + args
+def user_is_admin(interaction) -> bool:
+    """F4: authorization gate for server-control and destructive actions
+    (create/start/stop/restart/update/delete/eradicate).
+
+    Authorized when the interaction happens inside a guild AND one of:
+      - the channel is the configured control channel (the admin channel),
+      - the user is the guild owner,
+      - the user has administrator or manage-guild permissions.
+    Interactions outside a guild (e.g. DMs) are never authorized.
+    """
+    guild = getattr(interaction, "guild", None)
+    if guild is None:
+        return False
+    channel = getattr(interaction, "channel", None)
+    if channel is not None and str(channel.name) == settings.get('control_channel'):
+        return True
+    user = getattr(interaction, "user", None)
+    if user is None:
+        return False
+    if guild.owner_id == user.id:
+        return True
+    permissions = getattr(user, "guild_permissions", None)
+    if permissions is not None and (permissions.administrator or permissions.manage_guild):
+        return True
+    return False
+
+
+async def reject_not_admin(interaction) -> None:
+    """F4: reply to a non-admin with the standard 'not authorized' card."""
+    embed = build_card(
+        status='nok',
+        message="❌ You don't have permission to perform this action.\n\nOnly admins (or anyone posting in the control channel) can manage servers.",
+    )
+    try:
+        if interaction.response.is_done():
+            await interaction.followup.send(embed=embed, ephemeral=True)
         else:
-            args = tuple(channel_request.split('-'))[::-1]
-    args = (permission,) + args
-    return args
+            await interaction.response.send_message(embed=embed, ephemeral=True)
+    except Exception as exc:
+        logging.warning(f"Failed to send not-authorized card: {exc}")
+
 
 def build_card(status='err', message="*HEY DEV, SOMETHING WENT WRONG BUT PEON NEED SOMETHING TO SAY!!!*", title=None):
     if status == 'ok':

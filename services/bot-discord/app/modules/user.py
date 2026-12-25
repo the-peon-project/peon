@@ -11,7 +11,8 @@ async def _server_action_embed(gameuid: str, servername: str, action: str, reque
     server_name = f"{gameuid}.{servername}"
     logging.info(f"Server {action.upper()} triggered by @{requested_by} for {server_name}")
 
-    response = server_actions(action=action, args=[gameuid, servername])
+    # F7: keep the blocking HTTP off the event loop.
+    response = await server_actions_async(action=action, args=[gameuid, servername])
 
     if response['status'] == 'success':
         if action == 'get':
@@ -73,17 +74,29 @@ async def _server_action_embed(gameuid: str, servername: str, action: str, reque
 
 async def _handle_simple_server_action(interaction: discord.Interaction, gameuid: str, servername: str, action: str):
     """start/restart/info (action='get'): disable the panel, run the action, replace the message with the result."""
+    # F4: start/restart are privileged actions; info (action='get') stays open.
+    if action in ("start", "restart") and not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
     await interaction.response.edit_message(view=build_persistent_user_panel(gameuid, servername, disabled=True))
     embed = await _server_action_embed(gameuid, servername, action, str(interaction.user.display_name))
     await replace_interaction_with_result(interaction, embed)
 
 
 async def _handle_stop_button(interaction: discord.Interaction, gameuid: str, servername: str):
+    # F4: stopping a server is a privileged action.
+    if not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
     await interaction.response.send_modal(EnhancedStopTimerModal(gameuid, servername))
     await remove_interactions(interaction)
 
 
 async def _handle_update_button(interaction: discord.Interaction, gameuid: str, servername: str):
+    # F4: updating a server is a privileged action.
+    if not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
     await interaction.response.edit_message(view=build_persistent_user_panel(gameuid, servername, disabled=True))
 
     view = discord.ui.View(timeout=60)
@@ -116,7 +129,8 @@ async def _handle_backup_button(interaction: discord.Interaction, gameuid: str, 
     server_uid = f"{gameuid}.{servername}"
     orchestrator = result['data'][0]  # Use first orchestrator for now
 
-    backup_result = server_get_save_download(
+    # F7: keep the blocking HTTP off the event loop.
+    backup_result = await server_get_save_download_async(
         orchestrator['url'],
         orchestrator['key'],
         server_uid
@@ -161,6 +175,11 @@ async def _handle_edit_description_button(interaction: discord.Interaction, game
 
 
 async def _handle_delete_button(interaction: discord.Interaction, gameuid: str, servername: str):
+    # F4: deletion (destroy/eradicate) is the most privileged action of all --
+    # it must remain admin-only, and it only ever targets this one server.
+    if not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
     await interaction.response.edit_message(view=build_persistent_user_panel(gameuid, servername, disabled=True))
 
     view = EnhancedDeleteConfirmView(gameuid, servername)
@@ -288,6 +307,16 @@ class EnhancedStopTimerModal(discord.ui.Modal, title='🛑 Schedule Server Stop'
     async def on_submit(self, interaction: discord.Interaction):
         await interaction.response.defer()
         
+        # F4: re-check authorization at execution time (permissions may have
+        # changed since the modal was opened).
+        if not user_is_admin(interaction):
+            embed = build_card(status='nok', message="❌ You don't have permission to stop this server.")
+            try:
+                await interaction.edit_original_response(embed=embed, view=None)
+            except Exception:
+                await interaction.followup.send(embed=embed, ephemeral=True)
+            return
+        
         username = str(interaction.user.display_name)
         server_name = f"{self.gameuid}.{self.servername}"
         
@@ -297,7 +326,8 @@ class EnhancedStopTimerModal(discord.ui.Modal, title='🛑 Schedule Server Stop'
         if self.stop_timer.value and self.stop_timer.value.strip():
             args.append(self.stop_timer.value.strip())
         
-        response = server_actions(action='stop', args=args)
+        # F7: keep the blocking HTTP off the event loop.
+        response = await server_actions_async(action='stop', args=args)
         
         if response['status'] == 'success':
             if self.stop_timer.value and self.stop_timer.value.strip():
@@ -436,12 +466,20 @@ class EnhancedUpdateConfirmView(discord.ui.View):
         self._disable_all_buttons()
         await interaction.response.edit_message(view=self)
         
+        # F4: re-check authorization at execution time (permissions may have
+        # changed since the confirmation view was posted).
+        if not user_is_admin(interaction):
+            embed = build_card(status='nok', message="❌ You don't have permission to update this server.")
+            await interaction.edit_original_response(embed=embed, view=None)
+            return
+        
         username = str(interaction.user.display_name)
         server_name = f"{self.gameuid}.{self.servername}"
         
         logging.info(f"Server UPDATE ({self.mode.upper()}) triggered by <@{interaction.user}> for {server_name}")
         
-        response = server_actions(action='update', args=[self.gameuid, self.servername, self.mode])
+        # F7: keep the blocking HTTP off the event loop.
+        response = await server_actions_async(action='update', args=[self.gameuid, self.servername, self.mode])
         
         if response['status'] == 'success':
             embed = discord.Embed(
@@ -507,7 +545,8 @@ class EnhancedEditDescriptionModal(discord.ui.Modal, title='📝 Edit Server Des
         server_uid = f"{self.gameuid}.{self.servername}"
         orchestrator = result['data'][0]
         
-        desc_result = server_update_description(
+        # F7: keep the blocking HTTP off the event loop.
+        desc_result = await server_update_description_async(
             orchestrator['url'],
             orchestrator['key'],
             server_uid,
@@ -576,6 +615,13 @@ class EnhancedDeleteConfirmView(discord.ui.View):
         self._disable_all_buttons()
         await interaction.response.edit_message(view=self)
         
+        # F4: re-check authorization at execution time -- deletion is the most
+        # privileged action and must never run for a non-admin.
+        if not user_is_admin(interaction):
+            embed = build_card(status='nok', message="❌ You don't have permission to delete this server.")
+            await interaction.edit_original_response(embed=embed, view=None)
+            return
+        
         if 'error' in (result := get_peon_orcs())['status']:
             embed = build_card(status='nok', message="No orchestrators registered")
             await interaction.channel.send(embed=embed)
@@ -585,7 +631,8 @@ class EnhancedDeleteConfirmView(discord.ui.View):
         orchestrator = result['data'][0]
         username = str(interaction.user.display_name)
         
-        delete_result = server_delete(
+        # F7: keep the blocking HTTP off the event loop.
+        delete_result = await server_delete_async(
             orchestrator['url'],
             orchestrator['key'],
             server_uid,

@@ -105,7 +105,8 @@ async def server_autocomplete(interaction: discord.Interaction, current: str):
         all_servers = []
         for orchestrator in result['data']:
             try:
-                servers = get_servers(orchestrator['url'], orchestrator['key'])
+                # F7: keep the blocking HTTP off the event loop.
+                servers = await get_servers_async(orchestrator['url'], orchestrator['key'])
                 for server in servers:
                     server_name = f"{server.get('game_uid', '')}.{server.get('servername', '')}"
                     all_servers.append(app_commands.Choice(name=server_name, value=server_name))
@@ -128,7 +129,8 @@ async def game_type_autocomplete(interaction: discord.Interaction, current: str)
             return []
 
         orchestrator = result['data'][0]
-        plans_result = get_all_plans(orchestrator['url'], orchestrator['key'])
+        # F7: keep the blocking HTTP off the event loop.
+        plans_result = await get_all_plans_async(orchestrator['url'], orchestrator['key'])
         
         if plans_result['status'] != 'success':
             return []
@@ -259,7 +261,8 @@ async def server_command(
             return
         
         orchestrator = result['data'][0]
-        backup_result = server_get_save_download(orchestrator['url'], orchestrator['key'], server)
+        # F7: keep the blocking HTTP off the event loop.
+        backup_result = await server_get_save_download_async(orchestrator['url'], orchestrator['key'], server)
         
         if backup_result['status'] == 'success':
             embed = build_card(
@@ -273,8 +276,15 @@ async def server_command(
         await interaction.followup.send(embed=embed)
         return
     
+    # F4: server-control actions (start/stop/restart/update) require admin
+    # authorization; read-only actions (info/backup) remain open to members.
+    if action in ("start", "stop", "restart", "update") and not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
+    
     # Execute server action
-    response = server_actions(action=action, args=args)
+    # F7: keep the blocking HTTP off the event loop.
+    response = await server_actions_async(action=action, args=args)
     username = interaction.user.display_name
     
     if response['status'] == 'success':
@@ -310,6 +320,11 @@ async def create_server(
 ):
     await interaction.response.defer()
     
+    # F4: creating a server is a privileged action -- admin only.
+    if not user_is_admin(interaction):
+        await reject_not_admin(interaction)
+        return
+    
     if 'error' in (result := get_peon_orcs())['status']:
         embed = build_card(status='nok', message="No orchestrators registered")
         await interaction.followup.send(embed=embed)
@@ -320,7 +335,8 @@ async def create_server(
     if description:
         user_settings['description'] = description
     
-    create_result = server_create(
+    # F7: keep the blocking HTTP off the event loop.
+    create_result = await server_create_async(
         orchestrator['url'],
         orchestrator['key'],
         game_type,
@@ -343,7 +359,7 @@ async def create_server(
         # Add additional debugging for 404 errors
         if '404' in error_message or 'NOT FOUND' in error_message:
             # Check available plans
-            plans_result = get_all_plans(orchestrator['url'], orchestrator['key'])
+            plans_result = await get_all_plans_async(orchestrator['url'], orchestrator['key'])
             if plans_result['status'] == 'success':
                 available_games = [p.get('game_uid', '') for p in plans_result.get('data', []) if isinstance(p, dict)]
                 if game_type not in available_games and available_games:
@@ -389,7 +405,8 @@ async def list_command(
             return
         
         orchestrator = result['data'][0]
-        plans_result = get_all_plans(orchestrator['url'], orchestrator['key'])
+        # F7: keep the blocking HTTP off the event loop.
+        plans_result = await get_all_plans_async(orchestrator['url'], orchestrator['key'])
         
         if plans_result['status'] == 'success':
             plans_text = "**Available Game Plans:**\n"
@@ -412,7 +429,8 @@ async def list_command(
             servers_text = "**All Servers:**\n"
             for orchestrator in result['data']:
                 try:
-                    servers = get_servers(orchestrator['url'], orchestrator['key'])
+                    # F7: keep the blocking HTTP off the event loop.
+                    servers = await get_servers_async(orchestrator['url'], orchestrator['key'])
                     servers_text += f"\n**🏢 {orchestrator['name']}:**\n"
                     for server in servers:
                         status_emoji = "🟢" if server.get('server_state', '').lower() == 'running' else "🔴"
@@ -492,8 +510,9 @@ async def debug_command(
     orchestrator = result['data'][0]
     
     if action == "test_connectivity":
-        from modules.orchestrator import test_orchestrator_connectivity
-        test_result = test_orchestrator_connectivity(orchestrator['url'], orchestrator['key'])
+        from modules.orchestrator import test_orchestrator_connectivity_async
+        # F7: keep the blocking HTTP off the event loop.
+        test_result = await test_orchestrator_connectivity_async(orchestrator['url'], orchestrator['key'])
         
         if test_result['status'] == 'success':
             available_plans = test_result.get('available_plans', [])
@@ -514,7 +533,8 @@ async def debug_command(
             )
     
     elif action == "list_plans":
-        plans_result = get_all_plans(orchestrator['url'], orchestrator['key'])
+        # F7: keep the blocking HTTP off the event loop.
+        plans_result = await get_all_plans_async(orchestrator['url'], orchestrator['key'])
         
         if plans_result['status'] == 'success':
             plans_data = plans_result.get('data', [])

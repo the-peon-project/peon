@@ -1,4 +1,5 @@
 # IMPORT
+import asyncio
 import logging
 from datetime import datetime
 import pytz
@@ -11,6 +12,11 @@ from . import *
 from .orchestrator_types import OrcServer
 
 REQUEST_TIMEOUT = 10
+
+
+def _redact_headers(headers: dict | None) -> dict:
+    """F14: return a copy of headers with credential values redacted for logging."""
+    return {k: ("<redacted>" if k == "X-Api-Key" else v) for k, v in (headers or {}).items()}
 
 
 def _get_config_path(filename: str) -> str:
@@ -160,10 +166,11 @@ def server_create(url, api_key, game_uid, warcamp_name, user_settings=None) -> d
     headers = { 'Accept': 'application/json', 'X-Api-Key': api_key }
     body = {"game_uid": game_uid, "warcamp": warcamp_name, **user_settings}
     
-    # Log the request details for debugging
+    # Log the request details for debugging.
+    # F14: never log the API key (headers used to be logged verbatim).
     logging.info(f"Creating server: {server_uid}")
     logging.info(f"Request URL: {endpoint_url}")
-    logging.info(f"Request headers: {headers}")
+    logging.info(f"Request headers: {_redact_headers(headers)}")
     logging.info(f"Request body: {body}")
     
     result = _request_json("PUT", endpoint_url, headers=headers, json_body=body)
@@ -285,12 +292,6 @@ def get_warplan(peon_orchestrators,game_uid):
         response += "\n{0:<15} : {1}".format(key,value)
     response += "\n```"
     return { "status" : "success", "data" : f"{response}" }
-
-def server_backup(url, api_key, server_uid):
-    logging.debug(f'[serverBackup] - {server_uid}]')
-    url = f"{url}/api/v1/server/save/{server_uid}"
-    headers = { 'Accept': 'application/json', 'X-Api-Key': api_key }
-    return (requests.put(url, headers=headers, timeout=REQUEST_TIMEOUT)).json()
 
 def server_action(url, api_key, server_uid, action, body=None) -> dict:
     if body is None:
@@ -455,3 +456,33 @@ def server_actions(action,args):
             else:
                 response += str(data)
         return { "status" : "success", "data" : f"{response}" }
+
+
+# F7: async wrappers for the blocking (requests-based) orchestrator calls.
+# Discord.py callbacks run on the event loop; a single slow orchestrator
+# (10s timeout x several requests per action) must not stall every other
+# callback, so callers in async contexts use these *_async variants, which
+# offload the blocking work to a worker thread.
+async def server_actions_async(action, args):
+    return await asyncio.to_thread(server_actions, action, args)
+
+async def server_get_save_download_async(url, api_key, server_uid):
+    return await asyncio.to_thread(server_get_save_download, url, api_key, server_uid)
+
+async def server_create_async(url, api_key, game_uid, warcamp_name, user_settings=None):
+    return await asyncio.to_thread(server_create, url, api_key, game_uid, warcamp_name, user_settings)
+
+async def get_all_plans_async(url, api_key):
+    return await asyncio.to_thread(get_all_plans, url, api_key)
+
+async def get_servers_async(url, api_key):
+    return await asyncio.to_thread(get_servers, url, api_key)
+
+async def test_orchestrator_connectivity_async(url, api_key):
+    return await asyncio.to_thread(test_orchestrator_connectivity, url, api_key)
+
+async def server_update_description_async(url, api_key, server_uid, description):
+    return await asyncio.to_thread(server_update_description, url, api_key, server_uid, description)
+
+async def server_delete_async(url, api_key, server_uid, action="destroy", eradicate=False):
+    return await asyncio.to_thread(server_delete, url, api_key, server_uid, action, eradicate)
