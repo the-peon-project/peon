@@ -1,5 +1,7 @@
-[{
-    "name": "durotar",
-    "url": "http://peon.orc:5000",
-    "key": "Zu88Zu88"
-}]
+[
+    {
+        "name": "durotar",
+        "url": "http://peon.orc:5000",
+        "key": "your-orchestrator-api-key"
+    }
+]

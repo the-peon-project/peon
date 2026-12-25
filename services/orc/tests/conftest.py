@@ -9,7 +9,10 @@ import pytest
 
 APP_DIR = Path(__file__).resolve().parent.parent / "app"
 os.environ["PEON_INSTALL_PATH"] = str(APP_DIR)
-os.environ.setdefault("API_KEY", "Zu88Zu88")
+# NOTE: deliberately NOT the old hardcoded default API key (removed in F3 --
+# the API now fails closed without a configured API_KEY). Tests set an explicit
+# value instead.
+os.environ.setdefault("API_KEY", "test-api-key")
 
 # `modules/__init__.py` calls docker.from_env() at import time — patch it out
 # before anything under app/ is ever imported, so tests never need a real
@@ -45,4 +48,4 @@ def client(app):
 
 @pytest.fixture()
 def auth_headers():
-    return {"X-Api-Key": "Zu88Zu88"}
+    return {"X-Api-Key": "test-api-key"}
