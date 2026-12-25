@@ -57,3 +57,43 @@ def test_put_plans_happy_path(client, auth_headers, monkeypatch):
     response = client.put("/api/v1/plans", headers=auth_headers)
     assert response.status_code == 200
     assert response.json() == {"new_recipies": {}}
+
+
+def test_update_build_file_dollar_escaping_conventions(tmp_path, monkeypatch):
+    """Env values reach compose with '$' neutralised for BOTH recipe
+    conventions: '$$'-pre-escaped values pass through untouched (deployed-orc
+    convention), bare '$' references get escaped (naive convention)."""
+    from modules import plans
+
+    servers_root = tmp_path / "servers"
+    server_path = servers_root / "testgame" / "test"
+    server_path.mkdir(parents=True)
+    monkeypatch.setitem(plans.settings, "path", {"servers": str(servers_root)})
+    monkeypatch.setenv("HOST_DIR", str(tmp_path / "host"))
+    monkeypatch.delenv("PEON_CACHE_ENABLED", raising=False)
+
+    config = {
+        "metadata": {
+            "container_name": "peon.warcamp.testgame.test",
+            "hostname": "peon.warcamp.testgame",
+            "image": "umlatt/steamcmd",
+        },
+        "ports": [{"PORT": ["27015", "tcp/udp"]}],
+        "environment": {
+            "BARE_REF": "$MAP",            # convention (b): escape it
+            "PRE_ESCAPED_REF": "$$MAP",    # convention (a): leave untouched
+            "PLAIN": "hello world",
+        },
+        "volumes": {"~!/user": "/home/steam/data"},
+    }
+    result = plans.update_build_file(str(server_path), config)
+    assert result["status"] == "success"
+    env = result["manifest"]["services"]["server"]["environment"]
+    env_map = dict(entry.split("=", 1) for entry in env)
+    assert env_map["BARE_REF"] == "$$MAP"
+    assert env_map["PRE_ESCAPED_REF"] == "$$MAP"
+    assert env_map["PLAIN"] == "hello world"
+    # the manifest on disk carries the same escaped values compose will read
+    on_disk = (server_path / "docker-compose.yml").read_text()
+    assert "BARE_REF=$$MAP" in on_disk
+    assert "PRE_ESCAPED_REF=$$MAP" in on_disk

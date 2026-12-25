@@ -154,11 +154,19 @@ def update_build_file(server_path,config_warcamp): # Take a config and create a 
     manifest['services']['server']['ports'] = port_list
     # Environment Variables
     for env_var, value in config_warcamp['environment'].items(): 
-        # Escape '$' as '$$' so Docker Compose interpolation does not eat
-        # references inside values (e.g. a STARTUP_COMMAND containing $MAP
-        # would otherwise arrive EMPTY in the container).
+        # Docker Compose interpolates '$' in manifest env values. Recipes
+        # follow one of two conventions:
+        #   (a) '$$' pre-escaped, for the deployed orc which writes env
+        #       values verbatim — detected by the presence of '$$' and left
+        #       untouched (compose still reduces '$$' -> '$' for the
+        #       container, same as the deployed orc's behaviour);
+        #   (b) bare container-side references ('$MAP') — escaped to '$$'
+        #       here so compose hands the container the literal '$MAP'.
+        # Do not mix conventions within a single value.
         if value is not None:
-            value = str(value).replace("$", "$$")
+            value = str(value)
+            if "$$" not in value:
+                value = value.replace("$", "$$")
         env_var_list.append(f"{env_var}={value}")
     proxy_environment = get_proxy_environment()
     for env_var, value in proxy_environment.items():
