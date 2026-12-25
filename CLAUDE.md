@@ -1,6 +1,6 @@
 # PEON Monorepo Guide
 
-This repo is the single source of truth for the PEON project: deployment composition plus every service, tool, and doc source that makes up the stack. It used to be split across 8 repos (`peon`, `peon-orc`, `peon-cli`, `peon-warplans`, `peon-wartable`, `peon-webui`, `peon-bot-discord`, `peon-docs`); all but the generated site have been merged in here via `git subtree` (full commit history preserved per subdirectory — `git log`/`git blame` on any file still shows its pre-merge history). The old standalone repos are deprecated and archived; do not open new work against them.
+This repo is the single source of truth for the PEON project: deployment composition plus every service, tool, and doc source that makes up the stack. It used to be split across 8 repos (`peon`, `peon-orc`, `peon-cli`, `peon-warplans`, `peon-wartable`, `peon-webui`, `peon-bot-discord`, `peon-docs`); all but the generated site have been merged in here via `git subtree` (full commit history preserved per subdirectory — `git log`/`git blame` on any file still shows its pre-merge history). The old standalone repos were archived on GitHub 2026-09-15 and deleted from GitHub 2026-12-25; their content lives in this monorepo — do not open new work against them.
 
 The one repo that stays separate is `the-peon-project.github.io` — the generated site built from `peon/docs/`, still a sibling directory at the workspace root, not part of this repo.
 

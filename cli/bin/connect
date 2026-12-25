@@ -1,36 +1,35 @@
 #!/bin/bash
+set -u
 
-# List all running Docker containers in alphabetical order
-containers=$(docker ps --format "{{.Names}}\t{{.State}}" | sort)
+# Shared helpers (whiptail selector, guarded exec)
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+source "$script_dir/modules/shared.sh"
 
-# Check if there are any running containers
-if [[ -z "$containers" ]]; then
-    echo "No running containers found."
+# Constrain: only containers that PEON owns (peon.* names) may be entered,
+# so this cannot be used to shell into an arbitrary container on the host.
+# Pass --any to bypass the restriction (explicit operator intent).
+allow_any="${1:-}"
+if [[ "$allow_any" == "--any" ]]; then
+    filter_arg=""
+else
+    filter_arg="--filter name=peon."
+fi
+
+selected_container="$(select_container_whiptail "Choose a container to connect to:" | sed -n '/^peon\./p')"
+if [[ -z "${selected_container:-}" ]]; then
+    echo "No eligible container selected. (Only peon.* containers may be entered; use --any to override.)"
+    exit 1
+fi
+if ! docker ps -q --filter "name=$selected_container" >/dev/null 2>&1; then
+    echo "Container '$selected_container' not found or not running."
     exit 1
 fi
 
-# Display the list of containers with a TUI using whiptail
-selected_container=""
-while [[ -z "$selected_container" ]]; do
-    selected_container=$(whiptail --title "Select a container" --menu "Choose a container to connect to:" 20 60 10 $containers 3>&1 1>&2 2>&3)
-    exit_status=$?
-
-    # Validate the selected container
-    if [[ $exit_status -eq 1 ]]; then
-        echo "No container selected. Exiting..."
-        exit 1
-    elif [[ $exit_status -eq 255 ]]; then
-        echo "Cancelled. Exiting..."
-        exit 1
-    elif [[ -z "$selected_container" ]]; then
-        echo "Invalid input. Please try again."
-        sleep 2
-    elif ! docker ps -q --filter "name=$selected_container" >/dev/null; then
-        echo "Container not found. Please try again."
-        sleep 2
-        selected_container=""
-    fi
-done
-
-# Connect to the selected container as root with an interactive bash session
-docker exec -it --user root "$selected_container" bash
+# Connect to the selected container with an interactive bash session.
+# Root exec is opt-in (default user of the container).
+read -rp " Enter as root? y/[n] " -t 10 root_choice
+if [[ "${root_choice,,}" == "y" ]]; then
+    safe_docker_exec "$selected_container" -u root
+else
+    safe_docker_exec "$selected_container"
+fi

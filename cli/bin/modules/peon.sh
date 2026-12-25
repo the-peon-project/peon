@@ -70,45 +70,51 @@ peon_get_metrics() {
 peon_start_containers() {
     draw_menu_header $menu_size "$app_name" "P E O N   S T A R T"
     echo -e "[${GREEN}Starting${STD}] peon infrastructure containers"
-    docker-compose up -d
+    compose_run up -d
 }
 
 peon_restart_containers() {
     draw_menu_header $menu_size "$app_name" "P E O N   R E S T A R T"
     echo -e "[${RED}Stopping${STD}] peon infrastructure containers"
-    docker-compose stop
+    compose_run stop
     echo -e "[${GREEN}Starting${STD}] peon infrastructure containers"
-    docker-compose up -d
+    compose_run up -d
 }
 
 peon_stop_containers() {
     draw_menu_header $menu_size "$app_name" "P E O N   S T O P"
     echo -e "[${RED}Stopping${STD}] peon infrastructure containers"
-    docker-compose stop
+    compose_run stop
 }
 
 peon_update_containers() {
     draw_menu_header $menu_size "$app_name" "P E O N   U P D A T E"
     echo -e "[${BLUE}Pulling${STD}] pull latest PEON containers"
-    docker-compose pull
+    compose_run pull
     echo -e "[${GREEN}Deploying${STD}] deploy the updated containers"
-    docker-compose up -d
+    compose_run up -d
     sleep 1 # To allow reading of process
 }
 
 peon_redploy_containers() {
     draw_menu_header $menu_size "$app_name" "P E O N   R E D P L O Y"
+    read -rp "Rebuild infrastructure containers? Volumes are kept, containers are recreated. y/[n] " -t 10 choice
+    if [[ "${choice,,}" != "y" ]]; then
+        echo -e "[${ORANGE}Cancelled${STD}] redeploy aborted."
+        return 0
+    fi
     echo -e "[${RED}Removing${STD}] existing infrastructure containers"
-    docker-compose stop
-    docker-compose down --remove-orphans --volumes
-    echo -e "[${BLUE}Pulling${STD}] latest version of docker-compose. TODO"
+    compose_run stop
+    compose_run down --remove-orphans
+    echo -e "[${BLUE}Pulling${STD}] latest version of the peon containers"
+    compose_run pull
     echo -e "[${GREEN}Deploying${STD}] latest peon containers"
-    docker-compose up -d
+    compose_run up -d
     sleep 1 # To allow reading of process
 }
 
 menu_peon() {
-    cd $rootpath
+    cd "$rootpath" || return 1
     local incomplete=true
     local choice
     while $incomplete; do

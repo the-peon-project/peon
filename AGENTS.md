@@ -7,13 +7,13 @@ This workspace holds the PEON project. As of the consolidation into a single `pe
 - `peon/` — this monorepo. Everything (deployment composition, orchestrator, CLI, warplans, wartable, web UI, Discord bot, docs source) lives here now, each in its own subdirectory with full pre-consolidation git history preserved.
 - `the-peon-project.github.io/` — the generated site, built from `peon/docs/`. Kept separate deliberately; not part of the monorepo.
 
-The 7 repos this replaced (`peon-orc/`, `peon-cli/`, `peon-warplans/`, `peon-wartable/`, `peon-webui/`, `peon-bot-discord/`, `peon-docs/`) are **deprecated and archived on GitHub**; their content now lives under `peon/` (see the layout below). Only `peon-orc/` still exists on disk at the workspace root — the other 6 have already been removed locally. Where `peon-orc/` is still present, treat it as read-only history and do not start new work in it; if you find yourself about to edit a file under it, stop and make the equivalent edit under `peon/` instead.
+The 7 repos this replaced (`peon-orc/`, `peon-cli/`, `peon-warplans/`, `peon-wartable/`, `peon-webui/`, `peon-bot-discord/`, `peon-docs/`) are **deleted from GitHub** (archived 2026-09-15, deleted 2026-12-25); their content now lives under `peon/` (see the layout below). Two leftover local directories remain at the workspace root — `peon-orc/` and `peon-cli/` (no usable git remotes); the other 5 checkouts were removed locally earlier. Where a leftover directory is still present, treat it as read-only history and do not start new work in it; if you find yourself about to edit a file under it, stop and make the equivalent edit under `peon/` instead.
 
 ## Workspace Scope
 
 - In scope for normal development work: `peon/` (all subdirectories)
 - Generated output repo: `the-peon-project.github.io/` — unless a task explicitly asks for generated-site changes, do not edit it directly; its content is built from `peon/docs/`.
-- Out of scope / read-only: `peon-orc/` (the only one of the 7 deprecated repos still present on disk; the rest have already been removed locally) — deprecated, archived, superseded by `peon/`
+- Out of scope / read-only: the leftover `peon-orc/` and `peon-cli/` directories at the workspace root (the only 2 of the 7 deprecated repos still present on disk; deleted from GitHub 2026-12-25) — superseded by `peon/`
 
 ## Project Map
 
@@ -37,7 +37,7 @@ The monorepo. See `peon/CLAUDE.md` (or your tool's equivalent nested guide) for 
 3. If a change affects user-visible behavior, update `peon/docs/` source docs in the same pass.
 4. Do not hand-edit generated artifacts under `peon/docs/manual/site/` or `the-peon-project.github.io/` unless explicitly asked for generated output.
 5. Do not run deployment scripts that require `sudo`, shell profile mutation, or secret prompts unless explicitly asked for that operational step.
-6. Do not start new work in `peon-orc/` (the one deprecated/archived directory still on disk) — migrate the equivalent change into `peon/` instead.
+6. Do not start new work in the leftover `peon-orc/` or `peon-cli/` directories (deleted from GitHub 2026-12-25) — migrate the equivalent change into `peon/` instead.
 
 ## Commands
 
@@ -173,17 +173,17 @@ Repo-local guides also exist in (nested `CLAUDE.md`, or your tool's equivalent, 
 
 Automatic file-pattern instructions also live in `.github/instructions/`.
 
-## Deprecated repos (archived, read-only reference only)
+## Deprecated repos (deleted from GitHub 2026-12-25)
 
-- `peon-orc/` → superseded by `peon/services/orc/` — still on disk at the workspace root
-- `peon-cli/` → superseded by `peon/cli/` — removed from disk
+- `peon-orc/` → superseded by `peon/services/orc/` — leftover checkout at the workspace root
+- `peon-cli/` → superseded by `peon/cli/` — leftover checkout at the workspace root
 - `peon-warplans/` → superseded by `peon/warplans/` — removed from disk
 - `peon-wartable/` → superseded by `peon/wartable/` — removed from disk
 - `peon-webui/` → superseded by `peon/services/webui/` — removed from disk
 - `peon-bot-discord/` → superseded by `peon/services/bot-discord/` — removed from disk
 - `peon-docs/` → superseded by `peon/docs/` — removed from disk
 
-All 7 GitHub repos are archived (read-only); `do-update` at the workspace root is the one-off script that pushed the deprecation-notice commits and archived them. Only `peon-orc/` remains checked out locally (kept so its commit history stays browsable without a remote fetch); the other 6 have already been deleted from this workspace.
+All 7 GitHub repos were archived 2026-09-15 (deprecation notices pushed by the one-off `do-update` script) and deleted 2026-12-25. `do-update` at the workspace root is spent: only its monorepo-push step remains valid; its push/archive steps for the old repos would now fail. Locally, only the `peon-orc/` and `peon-cli/` leftovers remain (no usable git remotes); the other 5 have already been deleted from this workspace.
 
 ## Knowledge graph (graphify)
 

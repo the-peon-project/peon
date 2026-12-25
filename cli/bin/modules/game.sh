@@ -6,12 +6,14 @@ game_get_metrics() {
 }
 
 game_connect_container() {
-    echo -e "Connecting to ${BLUE}$1${STD}"
-        read -p " Root user? y/[n] " -t 5 choice
+    local container="$1"
+    local choice
+    echo -e "Connecting to ${BLUE}$container${STD}"
+    read -rp " Root user? y/[n] " -t 5 choice
     if [[ "${choice,,}" == "y" ]]; then
-        docker exec -it -u root $1 bash
+        safe_docker_exec "$container" -u root
     else
-        docker exec -it $1 bash
+        safe_docker_exec "$container"
     fi
 }
 
@@ -23,35 +25,41 @@ game_connect_container() {
 # peon/services/orc/CLAUDE.md's Cross-Directory Dependencies section.
 game_start_container() {
     echo -e "[${GREEN}Starting${STD}] $1"
-    docker-compose up -d
+    compose_run up -d
     sleep 0.75
     pause
 }
 
 game_restart_container() {
     echo -e "[${RED}Stopping${STD}] $1"
-    docker-compose stop
+    compose_run stop
     echo -e "[${GREEN}Starting${STD}] $1"
-    docker-compose up -d
+    compose_run up -d
     sleep 0.75
 }
 
 game_stop_container() {
     echo -e "[${RED}Stopping${STD}] $1"
-    docker-compose stop
+    compose_run stop
     sleep 0.75
 }
 
 game_delete_container() {
-    read -p "Are you sure you want to delete the game server? y/[n] " -t 5 choice
-    if [[ "${choice,,}" == "y" ]]; then 
-        echo -e "[${RED_HL}Deleting${STD}] $1"
-        docker-compose down
-        read -p "Delete all persistent server content & config files? y/[n] " -t 5 choice
-        if [[ "${choice,,}" == "y" ]]; then 
+    local container="$1"
+    local choice
+    read -rp "Are you sure you want to delete the game server? y/[n] " -t 5 choice
+    if [[ "${choice,,}" == "y" ]]; then
+        echo -e "[${RED_HL}Deleting${STD}] $container"
+        local server_dir
+        server_dir="$rootpath/servers/$(echo "$container" | sed "s/peon.warcamp.//g" | sed "s/\./\//g")"
+        cd "$server_dir" || return 1
+        compose_run down
+        read -rp "Delete all persistent server content & config files? y/[n] " -t 5 choice
+        if [[ "${choice,,}" == "y" ]]; then
             echo "Files are being removed."
-            rm -rf $2
+            rm -rf -- "$server_dir"
         fi
+        cd "$rootpath" || return 1
     fi
     sleep 0.75
 }
@@ -85,11 +93,11 @@ game_action() {
         printf " 4. Stop Container\n"
         printf " 5. Logs\n"
         printf " 6. Server Metrics\n"
-        printf " 8. Delete Container\n"
+        printf " 7. Delete Container\n"
         printf " 0. Back\n\n"
         read -p "Enter selection: " -t 5 choice
-        server_path=$(echo "$rootpath/servers/$container" | sed "s/peon.warcamp.//g" | sed "s/\./\//g")
-        cd $server_path
+        server_path="$rootpath/servers/$(echo "$container" | sed "s/peon.warcamp.//g" | sed "s/\./\//g")"
+        cd "$server_path" || { echo " [x] Server path '$server_path' not found."; sleep 0.75; continue; }
         case $choice in
         "") pass ;;
         0) action_incomplete=false ;;
@@ -99,7 +107,7 @@ game_action() {
         4) game_stop_container $container;;
         5) container_logs $container;;
         6) game_get_metrics $container;;
-        8) game_delete_container $container; break ;;
+        7) game_delete_container "$container"; break ;;
         *) printf "\n ${RED_HL}*Invalid Option*${STD}\n" && sleep 0.75 ;;
         esac
     done
