@@ -32,6 +32,8 @@
       db:
         condition: service_healthy
     environment:
+      - SECRET_KEY=${SECRE…Y:-}
+      - PEON_SERVICE_KEY=${PEON_SERVICE_KEY:-}
       - PEON_ENABLE_TEST_SEED=${PEON_ENABLE_TEST_SEED:-false}
       - PEON_TEST_ADMIN_USERNAME=${PEON_TEST_ADMIN_USERNAME:-admin}
       - PEON_TEST_ADMIN_PASSWORD=${PEON_TEST_ADMIN_PASSWORD:-admin123456}

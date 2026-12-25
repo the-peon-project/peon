@@ -10,6 +10,8 @@
       - COMMAND_PREFIX=${COMMAND_PREFIX}
       - LOCAL_API_KEY=${PEON_API_KEY:-}
       - CONTROL_CHANNEL=${CONTROL_CHANNEL}
+      - WEBUI_URL=${WEBUI_URL:-http://webapp}
+      - WEBUI_SERVICE_KEY=${PEON_SERVICE_KEY:-}
     volumes:
       # Read-write on purpose: the bot persists peon.orchestrators.json
       # into this directory (see services/bot-discord/app/modules/orchestrator.py)

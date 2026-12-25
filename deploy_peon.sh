@@ -72,6 +72,21 @@ set_env_var() {
     mv "$tmp" .env
 }
 
+# Generate random values for service secrets left empty in .env.
+# The WebUI backend refuses to start without a real SECRET_KEY (fail-closed
+# guard in backend/core/config.py), and PEON_SERVICE_KEY authenticates the
+# Discord bot's service-to-service calls against the WebUI.
+ensure_secret_defaults() {
+    local key current
+    for key in SECRET_KEY PEON_SERVICE_KEY; do
+        current="$(awk -F= -v k="$key" '$1==k {print substr($0, index($0, "=")+1); exit}' .env 2>/dev/null)"
+        if [ -z "$current" ]; then
+            set_env_var "$key" "$(openssl rand -hex 32)"
+            echo " [i] Generated a random value for ${key}"
+        fi
+    done
+}
+
 draw_menu_header() {
     clear
     width=$1 title=$2 heading=$3 bar_heavy="" bar_light=""                                                                  # Collect passed parameters and create empty strings
@@ -364,6 +379,7 @@ fi
 mv "$new_compose" docker-compose.yml
 # SETTINGS
 ensure_env_defaults
+ensure_secret_defaults
 set_env_var "PEON_CACHE_ENABLED" "$( [[ "$cache" = "true" ]] && echo true || echo false )"
 if [[ "$proxy" = "true" ]]; then
     set_env_var "PEON_PROXY_ENABLED" "true"
