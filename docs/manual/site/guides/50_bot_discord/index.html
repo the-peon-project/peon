@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -708,63 +710,34 @@
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🚀 Quick Start
+        Quick Start
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="🚀 Quick Start">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#essential-commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Essential Commands
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#channel-based-management" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Channel-Based Management
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-command-reference" class="md-nav__link">
+  <a href="#how-the-bot-decides-what-to-show" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        📋 Complete Command Reference
+        How the Bot Decides What to Show
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="📋 Complete Command Reference">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#core-management" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-reference" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Core Management
+        Command Reference
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Core Management">
+    <nav class="md-nav" aria-label="Command Reference">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -811,33 +784,11 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interactive-interface-features" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎮 Interactive Interface Features
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🎮 Interactive Interface Features">
-      <ul class="md-nav__list">
-        
           <li class="md-nav__item">
-  <a href="#enhanced-server-controls" class="md-nav__link">
+  <a href="#about-help" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Enhanced Server Controls
+        <code>/about</code>, <code>/help</code>
       </span>
     </span>
   </a>
@@ -845,10 +796,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#administrator-interface" class="md-nav__link">
+  <a href="#debug-action" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Administrator Interface
+        <code>/debug &lt;action&gt;</code>
       </span>
     </span>
   </a>
@@ -861,83 +812,55 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#advanced-features" class="md-nav__link">
+  <a href="#peon-quotes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        ⚡ Advanced Features
+        Peon Quotes
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="⚡ Advanced Features">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#smart-auto-completion" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Smart Auto-Completion
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#flexible-timer-system" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Flexible Timer System
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#update-system" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Update System
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#enhanced-error-handling" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Enhanced Error Handling
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuration-setup" class="md-nav__link">
+  <a href="#timer-formats" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🛠️ Configuration &amp; Setup
+        Timer Formats
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🛠️ Configuration &amp; Setup">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Update Modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bot-permissions" class="md-nav__link">
+  <a href="#permissions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Bot Permissions
+        Permissions
       </span>
     </span>
   </a>
@@ -956,10 +879,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#channel-setup" class="md-nav__link">
+  <a href="#orchestrator-registration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Channel Setup
+        Orchestrator Registration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-channel-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recommended Channel Structure
       </span>
     </span>
   </a>
@@ -975,41 +909,19 @@
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🔧 Troubleshooting
+        Troubleshooting
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="🔧 Troubleshooting">
+    <nav class="md-nav" aria-label="Troubleshooting">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#common-issues" class="md-nav__link">
+  <a href="#logs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Common Issues
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#debug-commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Debug Commands
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#log-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Log Analysis
+        Logs
       </span>
     </span>
   </a>
@@ -1022,91 +934,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tips-best-practices" class="md-nav__link">
+  <a href="#legacy-prefix-commands" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🚀 Tips &amp; Best Practices
+        Legacy Prefix Commands
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="🚀 Tips &amp; Best Practices">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#efficient-server-management" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Efficient Server Management
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#discord-organization" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Discord Organization
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#performance-optimization" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Performance Optimization
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#migration-from-legacy-commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        📈 Migration from Legacy Commands
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="📈 Migration from Legacy Commands">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#command-mapping" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Command Mapping
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#legacy-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Legacy Support
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1114,7 +948,7 @@
   <a href="#related-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🔗 Related Documentation
+        Related Documentation
       </span>
     </span>
   </a>
@@ -1667,7 +1501,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1736,7 +1570,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1795,7 +1629,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1825,7 +1659,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1851,7 +1685,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1904,7 +1738,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1985,7 +1819,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -2007,293 +1841,194 @@
   
 
 
-<h1 id="discord-bot-modern-game-server-management">Discord Bot - Modern Game Server Management</h1>
-<p>The PEON Discord Bot provides an intuitive, modern interface for managing game servers directly from Discord using slash commands.</p>
-<p>!!! success "✨ <strong>Fully Modernized (v3.0.0)</strong>"
-    The Discord bot has been completely rewritten with Discord.py v2, featuring slash commands, enhanced UI, auto-completion, and persistent views.</p>
-<hr />
-<h2 id="quick-start">🚀 Quick Start</h2>
-<h3 id="essential-commands">Essential Commands</h3>
-<div class="highlight"><pre><span></span><code>/peon                 # Main server interface
-/create valheim bob   # Create new server
-/server start         # Quick server actions  
-/list servers         # View all servers
-/help                 # Command reference
+<h1 id="discord-bot">Discord Bot</h1>
+<p>The PEON Discord bot manages game servers from Discord using slash commands
+and interactive panels.</p>
+<h2 id="quick-start">Quick Start</h2>
+<div class="highlight"><pre><span></span><code>/peon                       Main interface (admin or server mode)
+/create valheim myserver    Create a new game server
+/server action:info server:valheim.myserver
+                            Quick server control
+/list servers               View all servers
+/help                       Command reference
 </code></pre></div>
-<h3 id="channel-based-management">Channel-Based Management</h3>
-<p>PEON works intelligently based on your Discord channel:</p>
+<h2 id="how-the-bot-decides-what-to-show">How the Bot Decides What to Show</h2>
 <ul>
-<li><strong>Admin channels</strong>: Full administrative controls</li>
-<li><strong>Game channels</strong> (<code>game-servername</code>): Server-specific controls</li>
-<li><strong>Any channel</strong>: Basic commands work everywhere</li>
+<li><strong>Control channel</strong> — the channel named by <code>CONTROL_CHANNEL</code> in <code>.env</code>
+  (<code>peon</code> by default) is the admin channel. Administrative commands such as
+  <code>/create</code> only work here.</li>
+<li><strong>Game channels</strong> — a channel named <code>game-servername</code> (e.g.
+  <code>valheim-myvalheim</code>) is bound to that server; <code>/peon</code> opens its control
+  panel.</li>
+<li><strong>Any other channel</strong> — basic commands work everywhere.</li>
 </ul>
-<hr />
-<h2 id="complete-command-reference">📋 Complete Command Reference</h2>
-<h3 id="core-management">Core Management</h3>
-<h4 id="peon-channel_type"><code>/peon [channel_type]</code></h4>
-<p><strong>Main interface for server management</strong></p>
-<ul>
-<li><strong>Admin Mode</strong>: Full administrative controls</li>
-<li><strong>Server Mode</strong>: Server-specific management</li>
-<li><strong>Auto-detect</strong>: Smart channel detection</li>
-</ul>
-<div class="highlight"><pre><span></span><code>/peon admin           # Force admin interface
-/peon server          # Force server interface  
-/peon                 # Auto-detect mode
-</code></pre></div>
-<h4 id="create-game_type-server_name-description"><code>/create &lt;game_type&gt; &lt;server_name&gt; [description]</code></h4>
-<p><strong>Create new game servers with auto-completion</strong></p>
-<div class="highlight"><pre><span></span><code>/create minecraft survival-world
+<h2 id="command-reference">Command Reference</h2>
+<h3 id="peon-channel_type"><code>/peon [channel_type]</code></h3>
+<p>Main interface. Without arguments it auto-detects admin vs server mode from
+the channel; with <code>channel_type</code> (<code>admin</code> or <code>server</code>) it forces the mode.
+In server mode it shows a persistent panel: start, stop (with timer),
+restart, info, update, backup, edit description and delete.</p>
+<h3 id="create-game_type-server_name-description"><code>/create &lt;game_type&gt; &lt;server_name&gt; [description]</code></h3>
+<p>Creates a game server (admin only). Game types auto-complete from the
+orchestrator's plan list.</p>
+<div class="highlight"><pre><span></span><code>/create valheim viking-adventure
 /create valheim viking-adventure description:Epic Viking server
-/create palworld pals-paradise description:Creature collecting fun
 </code></pre></div>
-<p><strong>Supported Games</strong>: Minecraft, Valheim, Palworld, ARK, CS2, Rust, Starbound, and 15+ more</p>
-<h4 id="server-action-server-timer-mode"><code>/server &lt;action&gt; [server] [timer] [mode]</code></h4>
-<p><strong>Quick server management commands</strong></p>
-<p><strong>Actions:</strong>
-- <code>start</code> - Boot up server
-- <code>stop</code> - Shutdown server (with optional timer)
-- <code>restart</code> - Quick restart
-- <code>info</code> - View detailed server status
-- <code>update</code> - Update server files
-- <code>backup</code> - Create and download backup</p>
-<div class="highlight"><pre><span></span><code>/server start server:valheim.bob
-/server stop server:minecraft.world timer:30m
-/server update server:palworld.paradise mode:full
-/server backup server:ark.island
-</code></pre></div>
-<h4 id="list-type"><code>/list &lt;type&gt;</code></h4>
-<p><strong>View servers, orchestrators, and game plans</strong></p>
-<div class="highlight"><pre><span></span><code>/list servers         # All game servers
-/list orchestrators   # Registered orchestrators  
-/list plans          # Available game types
-</code></pre></div>
-<hr />
-<h2 id="interactive-interface-features">🎮 Interactive Interface Features</h2>
-<h3 id="enhanced-server-controls">Enhanced Server Controls</h3>
-<p><strong>Server Management Panel:</strong>
-- 🚀 <strong>Start</strong> - Instant server startup
-- 🛑 <strong>Stop</strong> - Smart shutdown with timer options
-- 🔄 <strong>Restart</strong> - Quick restart
-- 📊 <strong>Info</strong> - Real-time server status
-- ⬆️ <strong>Update</strong> - Multi-mode updates (server/image/full/reinit)
-- 📦 <strong>Backup</strong> - One-click backup downloads</p>
-<p><strong>Advanced Features:</strong>
-- ⏰ <strong>Timer Stops</strong> - Schedule shutdowns
-- 📝 <strong>Edit Description</strong> - Update server info
-- 🗑️ <strong>Safe Deletion</strong> - Container-only or complete removal</p>
-<h3 id="administrator-interface">Administrator Interface</h3>
-<p><strong>Orchestrator Management:</strong>
-- 🏢 <strong>Register</strong> - Connect new orchestrators
-- 🗑️ <strong>Deregister</strong> - Remove orchestrators
-- 📊 <strong>Status Check</strong> - Health monitoring
-- 📦 <strong>Import Servers</strong> - Discover existing servers</p>
-<p><strong>Server Creation:</strong>
-- 🏗️ <strong>Create Server</strong> - Full server deployment
-- 📚 <strong>Browse Plans</strong> - Explore available games
-- 🔄 <strong>Update Plans</strong> - Refresh game catalog</p>
-<hr />
-<h2 id="advanced-features">⚡ Advanced Features</h2>
-<h3 id="smart-auto-completion">Smart Auto-Completion</h3>
-<p>All commands feature intelligent auto-completion:</p>
+<h3 id="server-action-server-timer-mode"><code>/server &lt;action&gt; [server] [timer] [mode]</code></h3>
+<p>Quick server management.</p>
+<p>Actions: <code>start</code>, <code>stop</code>, <code>restart</code>, <code>info</code>, <code>update</code>, <code>backup</code>.</p>
 <ul>
-<li><strong>Game Types</strong>: Suggests available games as you type</li>
-<li><strong>Server Names</strong>: Shows your existing servers</li>
-<li><strong>Timers</strong>: Common time formats (15m, 2h, 22:00)</li>
-<li><strong>Update Modes</strong>: Available update options</li>
+<li><code>server</code> — target server (<code>game.servername</code>); auto-detected from the
+  channel name when omitted</li>
+<li><code>timer</code> — for <code>stop</code>: schedule the shutdown (see timer formats below)</li>
+<li><code>mode</code> — for <code>update</code>: <code>server</code>, <code>image</code>, <code>full</code> or <code>reinit</code></li>
 </ul>
-<h3 id="flexible-timer-system">Flexible Timer System</h3>
-<p>Schedule server actions with multiple time formats:</p>
-<p><strong>Duration Timers:</strong>
-<div class="highlight"><pre><span></span><code>15m or 15             # 15 minutes from now
-2h                    # 2 hours from now  
-1d                    # 1 day from now
-</code></pre></div></p>
-<p><strong>Specific Times:</strong>
-<div class="highlight"><pre><span></span><code>22:30                 # Today at 10:30 PM
-2024-12-25.14:00      # Christmas at 2 PM
-2024/12/25.14h00      # Alternative format
-</code></pre></div></p>
-<p><strong>Examples:</strong>
-<div class="highlight"><pre><span></span><code>/server stop timer:30m              # Stop in 30 minutes
-/server stop timer:22:00            # Stop at 10 PM today
-/server stop timer:2024-12-31.23:59 # New Year's Eve stop
-</code></pre></div></p>
-<h3 id="update-system">Update System</h3>
-<p><strong>Update Modes:</strong>
-- <strong>Server</strong>: Game files only (safest, fastest)
-- <strong>Image</strong>: Container image update<br />
-- <strong>Full</strong>: Both game files and container
-- <strong>Reinit</strong>: Complete reinstall (preserves saves)</p>
-<div class="highlight"><pre><span></span><code>/server update mode:server    # Quick game update
-/server update mode:full      # Complete system update
-/server update mode:reinit    # Fresh install
+<div class="highlight"><pre><span></span><code>/server action:start server:valheim.bob
+/server action:stop server:minecraft.world timer:30m
+/server action:update server:palworld.paradise mode:full
+/server action:backup server:ark.island
 </code></pre></div>
-<h3 id="enhanced-error-handling">Enhanced Error Handling</h3>
-<ul>
-<li><strong>Smart Error Messages</strong>: Clear, actionable error descriptions</li>
-<li><strong>Troubleshooting Tips</strong>: Built-in help for common issues  </li>
-<li><strong>Connection Testing</strong>: Automatic orchestrator health checks</li>
-<li><strong>Fallback Options</strong>: Graceful degradation when services unavailable</li>
-</ul>
-<hr />
-<h2 id="configuration-setup">🛠️ Configuration &amp; Setup</h2>
-<h3 id="bot-permissions">Bot Permissions</h3>
-<p>Required Discord permissions:
-- <strong>Send Messages</strong> - Basic communication
-- <strong>Use Slash Commands</strong> - Modern command interface
-- <strong>Embed Links</strong> - Rich message formatting
-- <strong>Attach Files</strong> - Backup downloads
-- <strong>Read Message History</strong> - Context awareness
-- <strong>Use External Emojis</strong> - Enhanced visual feedback</p>
-<p><strong>Permission Integer</strong>: <code>137443262464</code></p>
-<h3 id="environment-variables">Environment Variables</h3>
-<div class="highlight"><pre><span></span><code># Discord Configuration
-DISCORD_TOKEN=your_bot_token
-DISCORD_GUILD_ID=your_server_id
-DISCORD_ADMIN_CHANNEL_ID=admin_channel_id
-
-# Orchestrator Connection  
-LOCAL_API_KEY=your_api_key
-ORCHESTRATOR_URL=http://peon.orc:5000
-
-# Optional Features
-LOG_LEVEL=INFO
-ENABLE_LEGACY_COMMANDS=false
+<h3 id="list-type"><code>/list &lt;type&gt;</code></h3>
+<p>Lists <code>servers</code>, <code>orchestrators</code> or <code>plans</code>.</p>
+<h3 id="about-help"><code>/about</code>, <code>/help</code></h3>
+<p>Bot information and command help.</p>
+<h3 id="debug-action"><code>/debug &lt;action&gt;</code></h3>
+<p>Diagnostics: <code>test_connectivity</code> (orchestrator connection and available
+plans) or <code>list_plans</code>.</p>
+<h2 id="peon-quotes">Peon Quotes</h2>
+<p>Every <code>/peon</code> invocation opens with a random quote from the peons —
+<em>"Zug zug!"</em>, <em>"Work, work."</em>, <em>"My life for the Horde!"</em>, <em>"Me busy. Leave
+me alone!!"</em> — 22 of them in the default english set. Quotes live in
+<code>reference/&lt;language&gt;/quotes.json</code> and follow the <code>LANGUAGE</code> setting; add
+another language folder to localise them.</p>
+<h2 id="timer-formats">Timer Formats</h2>
+<p>For scheduled stops:</p>
+<div class="highlight"><pre><span></span><code>15m or 15             15 minutes from now
+2h                    2 hours from now
+1d                    1 day from now
+22:30                 today at 22:30
+2026-12-31.23:59      a specific date and time
 </code></pre></div>
-<h3 id="channel-setup">Channel Setup</h3>
-<p><strong>Recommended Channel Structure:</strong>
-<div class="highlight"><pre><span></span><code>📁 PEON Game Servers
-  🔧 peon-admin          # Administrative controls
-  🎮 minecraft-survival  # Minecraft server management
-  ⚔️ valheim-adventure   # Valheim server management  
-  🐾 palworld-paradise   # Palworld server management
-  📢 server-announcements # Status updates
-</code></pre></div></p>
-<hr />
-<h2 id="troubleshooting">🔧 Troubleshooting</h2>
-<h3 id="common-issues">Common Issues</h3>
-<p>??? question "Bot not responding to slash commands"
-    <strong>Solutions:</strong>
-    - Verify bot has "Use Slash Commands" permission
-    - Check bot is online in Discord member list
-    - Re-invite bot with updated permissions
-    - Restart bot container: <code>docker restart peon.bot.discord</code></p>
-<p>??? question "Commands return 'No orchestrators registered'"
-    <strong>Solutions:</strong>
-    - Use <code>/peon admin</code> → "Register Orchestrator"<br />
-    - Verify orchestrator URL and API key
-    - Check orchestrator container is running
-    - Test connection: <code>curl http://localhost:5000/api/v1/orchestrator</code></p>
-<p>??? question "Server creation fails with 404 error"
-    <strong>Solutions:</strong>
-    - Use <code>/debug test_connectivity</code> to diagnose
-    - Check available game plans: <code>/list plans</code>
-    - Verify game name spelling (use auto-completion)
-    - Check orchestrator logs for detailed errors</p>
-<p>??? question "'Interaction failed' errors"
-    <strong>Solutions:</strong>
-    - Commands must complete within 15 minutes
-    - For long operations, use Web UI instead
-    - Check Discord bot logs: <code>docker logs peon.bot.discord</code>
-    - Verify stable network connection</p>
-<h3 id="debug-commands">Debug Commands</h3>
-<div class="highlight"><pre><span></span><code>/debug test_connectivity  # Test orchestrator connection
-/debug list_plans        # Show available game plans
-</code></pre></div>
-<h3 id="log-analysis">Log Analysis</h3>
-<p><strong>Bot Logs:</strong>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>peon.bot.discord<span class="w"> </span>-f<span class="w">     </span><span class="c1"># Follow bot logs</span>
-docker<span class="w"> </span>logs<span class="w"> </span>peon.orc<span class="w"> </span>-f<span class="w">             </span><span class="c1"># Follow orchestrator logs  </span>
-</code></pre></div></p>
-<p><strong>Common Log Patterns:</strong>
-- <code>Server create</code> - Server creation attempts
-- <code>Response status: 404</code> - API endpoint issues
-- <code>Connection failed</code> - Network problems
-- <code>Permission denied</code> - Discord permission issues</p>
-<hr />
-<h2 id="tips-best-practices">🚀 Tips &amp; Best Practices</h2>
-<h3 id="efficient-server-management">Efficient Server Management</h3>
-<ol>
-<li><strong>Use Channel Names</strong>: Name channels <code>game-servername</code> for automatic detection</li>
-<li><strong>Leverage Auto-completion</strong>: Start typing and let Discord suggest options</li>
-<li><strong>Set Timers</strong>: Use scheduled stops to save resources</li>
-<li><strong>Regular Backups</strong>: Download saves before major updates</li>
-<li><strong>Monitor Status</strong>: Use <code>/server info</code> to check server health</li>
-</ol>
-<h3 id="discord-organization">Discord Organization</h3>
-<ol>
-<li><strong>Dedicated Categories</strong>: Group game channels together</li>
-<li><strong>Clear Naming</strong>: Use consistent <code>game-servername</code> format  </li>
-<li><strong>Admin Separation</strong>: Keep admin commands in dedicated channels</li>
-<li><strong>Announcement Channel</strong>: Share server status updates</li>
-<li><strong>Role Permissions</strong>: Limit admin commands to trusted roles</li>
-</ol>
-<h3 id="performance-optimization">Performance Optimization</h3>
-<ol>
-<li><strong>Resource Monitoring</strong>: Check server resource usage regularly</li>
-<li><strong>Scheduled Updates</strong>: Update during off-peak hours</li>
-<li><strong>Cleanup</strong>: Remove unused servers to free resources</li>
-<li><strong>Efficient Restarts</strong>: Use restart instead of stop/start cycle</li>
-</ol>
-<hr />
-<h2 id="migration-from-legacy-commands">📈 Migration from Legacy Commands</h2>
-<p>The bot automatically handles migration from old prefix commands (<code>!command</code>) to modern slash commands (<code>/command</code>).</p>
-<h3 id="command-mapping">Command Mapping</h3>
+<h2 id="update-modes">Update Modes</h2>
 <table>
 <thead>
 <tr>
-<th>Legacy</th>
-<th>Modern</th>
-<th>Notes</th>
+<th>Mode</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>!peon</code></td>
-<td><code>/peon</code></td>
-<td>Enhanced interface</td>
+<td><code>server</code></td>
+<td>Game files only (safest, fastest)</td>
 </tr>
 <tr>
-<td><code>!get servername</code></td>
-<td><code>/server info</code></td>
-<td>Auto-completion</td>
+<td><code>image</code></td>
+<td>Container image</td>
 </tr>
 <tr>
-<td><code>!start servername</code></td>
-<td><code>/server start</code></td>
-<td>Faster execution</td>
+<td><code>full</code></td>
+<td>Both image and game files</td>
 </tr>
 <tr>
-<td><code>!stop servername 30m</code></td>
-<td><code>/server stop timer:30m</code></td>
-<td>Improved timer parsing</td>
-</tr>
-<tr>
-<td><code>!plans</code></td>
-<td><code>/list plans</code></td>
-<td>Better formatting</td>
-</tr>
-<tr>
-<td><code>!getall</code></td>
-<td><code>/list servers</code></td>
-<td>Cleaner output</td>
+<td><code>reinit</code></td>
+<td>Delete server data, then run <code>full</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="legacy-support">Legacy Support</h3>
-<p>Legacy commands show helpful migration messages:
-<div class="highlight"><pre><span></span><code>🔄 Command Updated!
-This bot now uses Slash Commands for a better experience!
-✨ Try /peon instead of !peon
-</code></pre></div></p>
-<hr />
-<h2 id="related-documentation">🔗 Related Documentation</h2>
+<h2 id="configuration">Configuration</h2>
+<h3 id="permissions">Permissions</h3>
+<p>Required Discord permissions: Send Messages, Use Slash Commands, Embed
+Links, Attach Files, Read Message History, Use External Emojis.
+Permission integer: <code>137443262464</code>.</p>
+<h3 id="environment-variables">Environment Variables</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DISCORD_TOKEN</code></td>
+<td>Bot token (required)</td>
+</tr>
+<tr>
+<td><code>LOCAL_API_KEY</code></td>
+<td>Orchestrator API key; keeps the local orchestrator entry's key in sync</td>
+</tr>
+<tr>
+<td><code>CONTROL_CHANNEL</code></td>
+<td>Admin channel name (default <code>peon</code>)</td>
+</tr>
+<tr>
+<td><code>COMMAND_PREFIX</code></td>
+<td>Legacy prefix commands (default <code>!</code>)</td>
+</tr>
+<tr>
+<td><code>LANGUAGE</code></td>
+<td>Message language (default <code>english</code>)</td>
+</tr>
+<tr>
+<td><code>TIMEZONE</code></td>
+<td>Timezone for scheduled times (default <code>UTC</code>)</td>
+</tr>
+<tr>
+<td><code>DEV_MODE</code></td>
+<td>Verbose logging</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orchestrator-registration">Orchestrator Registration</h3>
+<p>The bot reads orchestrators from <code>&lt;deploy-dir&gt;/config/peon.orchestrators.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Main Server"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://peon.orc:5000"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-peon-api-key"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<h3 id="recommended-channel-structure">Recommended Channel Structure</h3>
+<div class="highlight"><pre><span></span><code># peon               control channel (admin commands)
+# valheim-adventure  game channel for valheim.adventure
+# palworld-paradise  game channel for palworld.paradise
+</code></pre></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>??? question "Bot not responding to slash commands"
+    - Verify the bot has the Use Slash Commands permission
+    - Check the bot appears online in Discord
+    - Re-invite the bot with updated permissions
+    - Restart the bot: <code>docker restart peon.bot.discord</code></p>
+<p>??? question "Commands return 'No orchestrators registered'"
+    - Add an orchestrator entry to <code>&lt;deploy-dir&gt;/config/peon.orchestrators.json</code>
+      (see above) and restart the bot
+    - Verify the orchestrator URL and API key
+    - Test connectivity: <code>/debug test_connectivity</code></p>
+<p>??? question "Server creation fails with 404"
+    - Check available game plans: <code>/list plans</code>
+    - Verify the game name (auto-completion suggests valid values)
+    - Check the orchestrator logs: <code>docker logs peon.orc</code></p>
+<p>??? question "'Interaction failed' errors"
+    - Discord interactions must complete within a short window; for long
+      operations (large downloads) use the web dashboard instead
+    - Check the bot logs: <code>docker logs peon.bot.discord</code></p>
+<h3 id="logs">Logs</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>peon.bot.discord<span class="w"> </span>-f<span class="w">   </span><span class="c1"># bot</span>
+docker<span class="w"> </span>logs<span class="w"> </span>peon.orc<span class="w"> </span>-f<span class="w">           </span><span class="c1"># orchestrator</span>
+</code></pre></div>
+<h2 id="legacy-prefix-commands">Legacy Prefix Commands</h2>
+<p>The bot historically used prefix commands (<code>!peon</code>, <code>!get</code>, <code>!start</code>).
+Slash commands replace them; legacy invocations are answered with a
+migration hint. The prefix itself is still configurable via
+<code>COMMAND_PREFIX</code>.</p>
+<h2 id="related-documentation">Related Documentation</h2>
 <ul>
-<li><strong><a href="../../quick-start/first-server/">Quick Start Guide</a></strong> - Deploy your first server</li>
-<li><strong><a href="../02_rest_api/">REST API</a></strong> - Programmatic server management  </li>
-<li><strong><a href="../../development/04_webui/">Web Interface</a></strong> - Browser-based management</li>
-<li><strong><a href="../../games/">Supported Games</a></strong> - Complete game catalog</li>
+<li><a href="../../quick-start/first-server/">Quick Start: First Server</a></li>
+<li><a href="../02_rest_api/">REST API</a></li>
+<li><a href="../../development/04_webui/">Web UI</a></li>
+<li><a href="../../games/">Game Catalog</a></li>
 </ul>
 
 
@@ -2429,6 +2164,8 @@ This bot now uses Slash Commands for a better experience!
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

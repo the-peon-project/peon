@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -844,10 +846,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#software-stack-diagram" class="md-nav__link">
+  <a href="#software-stack" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Software Stack Diagram
+        Software Stack
       </span>
     </span>
   </a>
@@ -855,21 +857,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dev-notes" class="md-nav__link">
+  <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Dev Notes
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#navigation" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Navigation
+        Notes
       </span>
     </span>
   </a>
@@ -892,6 +883,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Roadmap
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Navigation
       </span>
     </span>
   </a>
@@ -1590,7 +1592,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1620,7 +1622,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1646,7 +1648,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1699,7 +1701,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1790,7 +1792,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1813,283 +1815,98 @@
 
 
 <h1 id="orchestrator">Orchestrator</h1>
-<p>The Orc (orchestrator) module is the heart of the project.</p>
-<p>It is what manages the process of game server deployment for users.</p>
-<hr />
+<p>The Orc is the heart of the project: it manages the deployment and control
+of game servers.</p>
 <h2 id="design-objectives">Design Objectives</h2>
 <ul>
-<li>Extremely lightweight.</li>
+<li>Extremely lightweight</li>
 <li><a href="../../guides/02_rest_api/">REST API managed</a></li>
-<li>Deploy/control game containers.</li>
-<li>Abstracted from the game server/container platform to allow stack evolution.</li>
+<li>Deploys and controls game containers</li>
+<li>Abstracted from the game server/container platform so the stack can
+  evolve</li>
 </ul>
-<hr />
-<h2 id="software-stack-diagram">Software Stack Diagram</h2>
-<p><em>*This may change as technologies &amp; skills evolve.</em></p>
+<h2 id="software-stack">Software Stack</h2>
+<p><em>*This may change as technologies and skills evolve.</em></p>
 <p><img alt="Software Stack" src="../../images/diagrams/diagram_orc.png" /></p>
-<hr />
-<h2 id="dev-notes">Dev Notes</h2>
-<p><a href="https://www.restapitutorial.com/httpstatuscodes.html">HTML Response Codes</a></p>
-<p><code>PUT /api/v1/plans</code> still fetches the latest plans over the network: it git-clones/pulls <code>https://github.com/the-peon-project/peon.git</code> and sparse-checks-out the consolidated monorepo's <code>warplans/</code> subdirectory into the orc container's runtime <code>plans/</code> directory.</p>
-<hr />
-<h2 id="navigation">Navigation</h2>
-<p>Links to various project-related resources.</p>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/services/orc"><img alt="GitHub" src="../../images/buttons/button_github.svg" /></a>
-<a href="https://github.com/the-peon-project/peon/issues/new/choose"><img alt="GitHub" src="../../images/buttons/button_bug.svg" /></a>
-<a href="../../development/01_orchestrator/#release-notes"><img alt="GitHub" src="../../images/buttons/button_changelog.svg" /></a>
-<a href="https://hub.docker.com/repository/docker/umlatt/peon.orc/general"><img alt="GitHub" src="../../images/buttons/button_docker.svg" /></a></p>
-<hr />
+<h2 id="notes">Notes</h2>
+<ul>
+<li><code>PUT /api/v1/plans</code> fetches the latest plans over the network: it
+  git-clones/pulls the monorepo and sparse-checks-out the <code>warplans/</code>
+  subdirectory into the orchestrator's runtime <code>plans/</code> directory.</li>
+<li>Environment: <code>API_KEY</code>, <code>HOST_DIR</code> (the <code>PEON_DIRECTORY</code> setting),
+  <code>DEV_MODE</code>, <code>PEON_CACHE_*</code>.</li>
+<li>API reference: <a href="../../guides/02_rest_api/">REST API guide</a>,
+  <a href="../../api/">API Reference</a>. HTTP status code reference:
+  <a href="https://www.restapitutorial.com/httpstatuscodes.html">restapitutorial.com</a></li>
+</ul>
 <h2 id="features">Features</h2>
 <ul>
-<li>[x] User file backups</li>
-<li>[x] Update to new deployment architecture.</li>
-<li>[x] RESTapi (v1) - Plan/recipies</li>
-<li>[x] Security - api-key integration</li>
-<li>[x] Start/Stop scheduler</li>
-<li>[x] RESTapi (v1) - custom configurations</li>
-<li>[x] Server deployment (v2) - custom configurations</li>
-<li>[x] Persistent server data - Keep server data for updates &amp; future releases.</li>
-<li>[x] RESTapi (v1)</li>
-<li>[x] Server deployment (v1)</li>
+<li>Server deployment on a docker-compose basis, with persistent server data
+  across updates and releases</li>
+<li>Custom server configuration through plan settings</li>
+<li>REST API v1: plans/recipes, server lifecycle, statistics, logs</li>
+<li>User file backups (config and user data download)</li>
+<li>API-key security</li>
+<li>Start/stop scheduler</li>
+<li>Server import from the servers folder</li>
 </ul>
-<hr />
 <h2 id="roadmap">Roadmap</h2>
-<p>Here are some planned features</p>
 <ul>
-<li>[ ] Security - Add <code>fail2ban</code> to REST API</li>
-<li>[ ] Security - Users &amp; Audit Logging</li>
-<li>[ ] RESTapi (v1) - Console</li>
+<li>Security: fail2ban for the REST API</li>
+<li>Security: users and audit logging</li>
+<li>REST API: console access</li>
+<li>API: edit existing server settings</li>
 </ul>
-<hr />
+<h2 id="navigation">Navigation</h2>
+<p><a href="https://github.com/the-peon-project/peon/tree/main/services/orc"><img alt="GitHub" src="../../images/buttons/button_github.svg" /></a>
+<a href="https://github.com/the-peon-project/peon/issues/new/choose"><img alt="GitHub" src="../../images/buttons/button_bug.svg" /></a>
+<a href="#release-notes"><img alt="GitHub" src="../../images/buttons/button_changelog.svg" /></a>
+<a href="https://hub.docker.com/repository/docker/umlatt/peon.orc/general"><img alt="GitHub" src="../../images/buttons/button_docker.svg" /></a></p>
 <h2 id="release-notes">Release Notes</h2>
-<p><strong>1.4.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Base image: Python 3.11 → 3.14 (latest stable, <code>python:3.14-slim</code> on Debian trixie); EOL <code>bullseye</code> snapshot pin retired. Unpinned requirements (fastapi, uvicorn, docker, paramiko, apscheduler, gitpython) re-resolve fresh at build.</li>
-</ul>
-<p><strong>1.3.0 - DEVELOPMENT</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>
-<p>[ ] ADDED :new: API - <code>Modify</code> to allow editing the existing server's settings.</p>
-</li>
-<li>
-<p>[x] ADDED :new: API - Update flag <code>reinit/full/image/server</code>. Setting the flag to <code>server</code> update will just update the game server, setting <code>image</code> update will update the container, <code>full</code> will update the <code>image</code> and <code>server</code> and <code>reinit</code> will delete the server data (not user data) and then run a <code>full</code></p>
-</li>
-<li>[x] ADDED :new: Check for consumed ports in start response (import docker compose config as yaml and check docker ps output)</li>
-<li>[x] ADDED :new: Get container build/version info using docker exec, instead of as part of container deploy</li>
-<li>[x] ADDED :new: Scheduler auto cleans missing/completed tasks</li>
-<li>[x] ADDED :new: API - Get current orchestrator version</li>
-<li>[x] CHANGED :tools: The <code>getall</code> servers is now gameuid,servername sorted by default</li>
-<li>[x] BUGFIX :beetle: Fixed an issue to the server import function, where it would try start a server with a non-existant <code>docker-compose.yml</code> file</li>
-<li>[x] BUGFIX :beetle: Enforced project specific docker-compose commands to avoid conflicting networks/configs</li>
-<li>[x] BUGFIX :beetle: Fixed an issue where a scheduled <code>stop</code> would not respond correctly.</li>
-</ul>
-<p><strong>1.2.11</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated to latest OS/package combinations.</li>
-</ul>
-<p><strong>1.2.10</strong></p>
-<ul>
-<li>[x] ADDED :new: Ability to import any game servers</li>
-</ul>
-<p><strong>1.2.9</strong></p>
-<ul>
-<li>[x] ADDED :new: Added backup save to <code>/home/peon/backup</code></li>
-<li>[x] ADDED :new: Ability to download user and config data for a game server (via <code>/home/peon/backup</code>).</li>
-</ul>
-<p><strong>1.2.8</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Enforced UID 1000 on all folders in the server directory (on create and on docker-compose action)</li>
-</ul>
-<p><strong>1.2.7</strong></p>
-<ul>
-<li>[x] ADDED :new: Ability to update the game server using the API.</li>
-</ul>
-<p><strong>1.2.6</strong></p>
-<ul>
-<li>[X] LOGGING :speech_balloon: Improve logging response to handle bad JSON/missing files on plan load.</li>
-</ul>
-<p><strong>1.2.5</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Repaired an issue with a plan not seeing a description</li>
-</ul>
-<p><strong>1.2.4</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Updated how the cli tool references files inside the container</li>
-</ul>
-<p><strong>1.2.3</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Make better alert when the folder already exists, not <code>action not supported</code></li>
-</ul>
-<p><strong>1.2.2</strong></p>
-<ul>
-<li>[x] ADDED :new: Ability to make custom REST API key through env vars.</li>
-</ul>
-<p><strong>1.2.1</strong></p>
-<ul>
-<li>[x] ADDED :new: Added <code>skip</code> flag to <code>Server PUT</code> to force bypass of actions (if required)</li>
-<li>[x] BUGFIX :beetle: Added return on successful create when not start is requested.</li>
-</ul>
-<p><strong>1.2.0</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Changed URL path from <code>/api/1.0</code> to <code>/api/v1</code></li>
-<li>[x] CHANGED :tools: Added sort to <code>get_plans</code></li>
-</ul>
-<p><strong>1.1.0</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Moved logging into container logs</li>
-<li>[x] ADDED :new: Added <code>DEV_MODE</code> flag to enable/disable logging/dev mode.</li>
-</ul>
-<p><strong>1.0.5</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Fixed API destroy + <strong>eradicate</strong> of a server.</li>
-</ul>
-<p><strong>1.0.4</strong></p>
-<ul>
-<li>[x] ADDED :beetle: Check if the environment variable <code>HOST_DIR</code> is empty.</li>
-<li>[x] ADDED :new: Added a <em>clean on failure</em> when a server creation is triggered.</li>
-<li>[x] ADDED :new: Added an API flag <code>noclean</code> to disable <em>clean on failure</em>.</li>
-<li>[x] BUGFIX :beetle: Fixed issue where failures on <code>docker compose</code> commands did not get handled by API correctly.</li>
-<li>[x] BUGFIX :beetle: Fixed an issue where generic failure was being reported back via API when plans were being generated.</li>
-<li>[x] LOGGING :speech_balloon: Added additional step logging for <em>debug</em> logging to assist in fault finding.</li>
-</ul>
-<p><strong>1.0.3</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Updated API for use with Discord bot.</li>
-</ul>
-<p><strong>1.0.2</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Re-enabled stop scheduler.</li>
-<li>[x] REMOVED :scissors: Disabled API debug mode (as it causes issues with the scheduler)</li>
-</ul>
-<p><strong>1.0.1</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Removed <code>docker-compose create</code> from API when no start is selected.</li>
-<li>[x] BUGFIX :beetle: Updated to <code>docker compose</code> from <code>docker-compose</code> paradigm</li>
-</ul>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<p><strong>1.0.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Plans - Reworked entire plans module for docker-compose architecture</li>
-<li>[x] CHANGE :tools: Servers - Reworked entire servers module for docker-compose architecture</li>
-<li>[x] CHANGE :tools: API - Updated API for docker-compose architecture.</li>
-<li>[x] BUGFIX :beetle: All - fixed several issues after rework</li>
-<li>[x] ADDED :new: warcamp - cleanup</li>
-<li>[x] ADDED :new: get_warcamp - check container state and update state accordingly.</li>
-<li>[x] CHANGE :tools: <code>CURRENT_TASK</code> API - Deploy server from API call. (Untested <code>server create</code> function)</li>
-<li>[x] ADDED :new: API - Plan - Get required settings</li>
-<li>[x] CHANGE :tools: Change to SVN download for directory (plans)</li>
-<li>[x] CHANGE :tools: Moved to <code>docker compose</code> based model for better re-usability/clarity.</li>
-<li>[x] CHANGE :tools: API - Removed servers/server marshall flow for more versatile response handling</li>
-<li>[x] BUGFIX :beetle: API - Plans - Fixed the get and update from server plans</li>
-</ul>
-<p><strong>0.3.2</strong></p>
-<ul>
-<li>[x] ADDED :new: Added <code>/app/bin</code> to the path and added <code>peon</code> cli module into orc.</li>
-<li>[x] CHANGE :tools: Make API key configurable</li>
-</ul>
-<p><strong>0.3.1</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Rework Orchestrator app to leverage the <code>docker.sock</code></li>
-<li>[x] CHANGE :tools: Moving to init script <code>init/peon.orc</code>, for pre-flight checks.</li>
-<li>[x] REMOVED :scissors: Removed SSH check on boot from <code>python3 main.py</code></li>
-<li>[x] ADDED :new: Configurable docker socket path.</li>
-<li>[x] ADDED :new: Added <code>VERSION</code> environment variable into the container.</li>
-</ul>
-<p><strong>0.3.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Change the docker file to support using <code>docker.sock</code> socket file to manage docker (from SSH)</li>
-</ul>
-<p><strong>0.2.17</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Remove schedule on manual stop</li>
-<li>[x] CHANGE :tools: Validate epoch time input for scheduler epoch time</li>
-</ul>
-<p><strong>0.2.16</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Server create returned false error due to change error dict handler</li>
-</ul>
-<p><strong>0.2.15</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Scheduler vs Start/Stop</li>
-</ul>
-<p><strong>0.2.14</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Scheduler v1.0 - Bugfix (server stop is now properly scheduled)</li>
-</ul>
-<p><strong>0.2.13</strong></p>
-<ul>
-<li>[x] ADDED :new: Scheduler - v1.0 - Added simple start &amp; delayed stop in scheduler</li>
-</ul>
-<p><strong>0.2.12</strong></p>
-<ul>
-<li>[x] CHANGE :tools: API Response - Server config</li>
-</ul>
-<p><strong>0.2.11</strong></p>
-<ul>
-<li>[x] ADDED :new: PUBLIC_IP - added to container variables</li>
-</ul>
-<p><strong>0.2.10</strong></p>
-<ul>
-<li>[x] Logging - Added devMode switch</li>
-</ul>
-<p><strong>0.2.9</strong></p>
-<ul>
-<li>[x] ADDED :new: UI - Added MOTD to container login</li>
-</ul>
-<p><strong>0.2.8</strong></p>
-<ul>
-<li>[x] CHANGE :tools:  Base images were pulled to get the latest versions &amp; app was rebuilt on those</li>
-<li>[x] BUGFIX :beetle: Incorrect parameter reference in server create</li>
-</ul>
-<p><strong>0.2.7</strong></p>
-<ul>
-<li>[x] SECURITY :unlock: Inital CORS implementation</li>
-<li>[x] SECURITY :unlock: Initial api-key requirement implementation</li>
-</ul>
-<p><strong>0.2.6</strong></p>
-<ul>
-<li>[x] ADDED :new: API - Server - Destroy &amp; Eradicate</li>
-</ul>
-<p><strong>0.2.5</strong></p>
-<ul>
-<li>[x] ADDED :new: API - Server - Reworked to include actions into the path</li>
-<li>[x] ADDED :new: API - Server - Added get with metrics</li>
-</ul>
-<p><strong>0.2.4</strong></p>
-<ul>
-<li>[x] ADDED :new: API - Server Get - reworked to provide both container &amp; server state</li>
-</ul>
-<p><strong>0.2.3</strong></p>
-<ul>
-<li>[x] ADDED :new: API - Auto download latest plan version when the server is deployed</li>
-</ul>
-<p><strong>0.2.2</strong></p>
-<ul>
-<li>[x] ADDED :new: API - Plans get list &amp; update from Peon project list</li>
-</ul>
-<p><strong>0.2.1</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Enforced description &amp; settings on [post]servers</li>
-</ul>
-<p><strong>0.2.0</strong></p>
-<ul>
-<li>[x] ADDED :new: Added custom config handler</li>
-<li>[x] CHANGE :tools: Allows configuration of environment variables in the container (via API)</li>
-<li>[x] ADDED :new: Can supply json/txt files via API</li>
-<li>[x] ADDED :new: Added persistent description</li>
-</ul>
-<p><strong>0.1.6</strong></p>
-<ul>
-<li>[x] ADDED :new: Added handler for <code>config</code> folder</li>
-<li>[x] ADDED :new: Moved game server logs into the game server directory</li>
-</ul>
-<p><strong>0.1.5</strong></p>
-<ul>
-<li>[x] INITIALISED :airplane: The first iteration of server create (API)</li>
-</ul>
+<p><strong>1.4.0</strong> — base image Python 3.11 → 3.14 (<code>python:3.14-slim</code>, Debian
+trixie); requirements re-resolve fresh at build.</p>
+<p><strong>1.3.0</strong> — Impact release. Added: update flag <code>reinit/full/image/server</code>;
+port-consumption check in the start response; container build/version info
+via <code>docker exec</code>; scheduler auto-cleanup of missing/completed tasks;
+orchestrator version endpoint. Changed: server list sorted by
+gameuid/servername. Fixed: server import with a missing docker-compose
+file; project-specific compose commands; scheduled stop responses.</p>
+<p><strong>1.2.11</strong> — updated OS/package combinations.</p>
+<p><strong>1.2.10</strong> — added: import any game servers.</p>
+<p><strong>1.2.9</strong> — added: backup saves staged to <code>/home/peon/backup</code>; download of
+user and config data for a game server.</p>
+<p><strong>1.2.8</strong> — fixed: enforce UID 1000 on all folders in the server directory.</p>
+<p><strong>1.2.7</strong> — added: update the game server through the API.</p>
+<p><strong>1.2.6</strong> — logging: handle bad JSON/missing files on plan load.</p>
+<p><strong>1.2.5</strong> — fixed: a plan not seeing a description.</p>
+<p><strong>1.2.4</strong> — changed: how the CLI tool references files inside the container.</p>
+<p><strong>1.2.3</strong> — fixed: clearer alert when a folder already exists.</p>
+<p><strong>1.2.2</strong> — added: custom REST API key through environment variables.</p>
+<p><strong>1.2.1</strong> — added: <code>skip</code> flag on server PUT. Fixed: return on successful
+create when start is not requested.</p>
+<p><strong>1.2.0</strong> — Impact release. Changed: URL path <code>/api/1.0</code> → <code>/api/v1</code>;
+sorted plan list.</p>
+<p><strong>1.1.0</strong> — Impact release. Changed: logging moved into container logs.
+Added: <code>DEV_MODE</code> flag.</p>
+<p><strong>1.0.5</strong> — fixed: API destroy + eradicate of a server.</p>
+<p><strong>1.0.4</strong> — added: <code>HOST_DIR</code> check; clean-on-failure with a <code>noclean</code>
+flag. Fixed: <code>docker compose</code> failure handling; generic failure reporting
+during plan generation. Logging: additional debug steps.</p>
+<p><strong>1.0.3</strong> — fixed: API for use with the Discord bot.</p>
+<p><strong>1.0.2</strong> — changed: re-enabled the stop scheduler. Removed: API debug
+mode (interfered with the scheduler).</p>
+<p><strong>1.0.1</strong> — Impact release. Fixed: <code>docker compose</code> paradigm throughout;
+removed <code>docker-compose create</code> when no start is selected.</p>
+<p><strong>1.0.0</strong> — Impact release. Reworked plans, servers and the API for the
+docker-compose architecture; war camp cleanup and state checks; plan
+required-settings API.</p>
+<p><strong>0.3.x</strong> — added the <code>peon</code> CLI module to the orchestrator; configurable
+API key; container management moved from SSH to the <code>docker.sock</code> socket;
+init pre-flight checks.</p>
+<p><strong>0.2.x</strong> — start/stop scheduler; server destroy and eradicate; CORS and
+API-key requirement; custom config handler (environment variables, json/txt
+files via API); plan list get/update.</p>
+<p><strong>0.1.5</strong> — initial iteration of server create (API).</p>
 
 
 
@@ -2224,6 +2041,8 @@
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

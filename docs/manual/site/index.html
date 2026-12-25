@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="./stylesheets/peon.css">
+    
     <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="./quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="./guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="./games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -320,7 +322,7 @@
         <a href="./development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -348,7 +350,7 @@
         <a href="./api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -365,7 +367,7 @@
       <a href="./faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -381,7 +383,7 @@
       <a href="./about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -408,7 +410,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -535,388 +537,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-is-peon" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🚀 What is PEON?
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🚀 What is PEON?">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#why-choose-peon" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        ✨ Why Choose PEON?
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#perfect-for" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎯 Perfect For...
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🎯 Perfect For...">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#home-users" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏠 <strong>Home Users</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gaming-communities" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏢 <strong>Gaming Communities</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gaming-service-providers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏭 <strong>Gaming Service Providers</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#developers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        👩‍💻 <strong>Developers</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#system-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏗️ System Architecture
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🏗️ System Architecture">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#data-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🔄 Data Flow
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-start-guides" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🚀 Quick Start Guides
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🚀 Quick Start Guides">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#for-players-5-minutes" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏃‍♂️ <strong>For Players</strong> (5 minutes)
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#for-communities-15-minutes" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎯 <strong>For Communities</strong> (15 minutes)
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#for-developers-30-minutes" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        👩‍💻 <strong>For Developers</strong> (30 minutes)
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#essential-commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Essential Commands
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#supported-games-catalog" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎮 Supported Games Catalog
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🎮 Supported Games Catalog">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#most-popular" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🔥 <strong>Most Popular</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#all-categories" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏆 <strong>All Categories</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#real-world-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        💡 Real-World Examples
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="💡 Real-World Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#home-gaming-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏠 <strong>Home Gaming Setup</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gaming-community" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏢 <strong>Gaming Community</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#service-provider" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🏭 <strong>Service Provider</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#documentation-structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        📚 Documentation Structure
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="📚 Documentation Structure">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#getting-started" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎯 <strong>Getting Started</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#user-guides" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        📖 <strong>User Guides</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#developer-resources" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🛠️ <strong>Developer Resources</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#game-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎮 <strong>Game Support</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#key-differentiators" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🌟 Key Differentiators
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🌟 Key Differentiators">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#vs-traditional-game-hosting" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        vs Traditional Game Hosting
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vs-manual-server-setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        vs Manual Server Setup
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#vs-other-gsaas-platforms" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        vs Other GSaaS Platforms
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#latest-updates" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        📰 Latest Updates
+        How It Works
       </span>
     </span>
   </a>
@@ -924,110 +548,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#community-support" class="md-nav__link">
+  <a href="#features" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🤝 Community &amp; Support
+        Features
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="🤝 Community &amp; Support">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#join-the-community" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        💬 <strong>Join the Community</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#get-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🆘 <strong>Get Support</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#contribute" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🤝 <strong>Contribute</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-started-today" class="md-nav__link">
+  <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        🎯 Get Started Today
+        Quick Start
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="🎯 Get Started Today">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#quick-deploy-recommended" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🚀 <strong>Quick Deploy (Recommended)</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#step-by-step-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        📋 <strong>Step-by-Step Installation</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-your-first-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎮 <strong>Create Your First Server</strong>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-stats" class="md-nav__link">
+  <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        📊 Project Stats
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community
       </span>
     </span>
   </a>
@@ -1038,7 +595,7 @@
   <a href="#license" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        📄 License
+        License
       </span>
     </span>
   </a>
@@ -1098,7 +655,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -1163,7 +720,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -1195,7 +752,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1264,7 +821,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1323,7 +880,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1353,7 +910,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1379,7 +936,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1432,7 +989,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1478,471 +1035,134 @@
   
 
 
-<h1 id="the-peon-project">🎮 The PEON Project</h1>
-<p><strong>Making game server hosting accessible to everyone, everywhere.</strong></p>
+<h1 id="the-peon-project">The PEON Project</h1>
+<p>Open-source game server hosting, made simple.</p>
 <p><img alt="PEON Logo" src="./images/logo/PEON_L2R_large.png" /></p>
-<p><em>"Work work!" - The PEON way of managing game servers</em></p>
-<hr />
-<h2 id="what-is-peon">🚀 What is PEON?</h2>
-<p>PEON is a powerful <strong>Game Server as a Service (GSaaS)</strong> platform that revolutionizes how you host and manage game servers. From casual gaming with friends to competitive tournaments, PEON makes server management effortless and accessible.</p>
-<h3 id="why-choose-peon">✨ Why Choose PEON?</h3>
-<table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>Benefit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>🎮 20+ Games Supported</strong></td>
-<td>Minecraft, Valheim, Palworld, ARK, CS2, and growing</td>
-</tr>
-<tr>
-<td><strong>💬 Modern Discord Bot</strong></td>
-<td>Slash commands with autocomplete and rich interactions</td>
-</tr>
-<tr>
-<td><strong>🌐 Web Dashboard</strong></td>
-<td>Full-featured browser interface with real-time monitoring</td>
-</tr>
-<tr>
-<td><strong>⚡ Instant Deployment</strong></td>
-<td>Server creation and deployment in under 2 minutes</td>
-</tr>
-<tr>
-<td><strong>🔒 Container Security</strong></td>
-<td>Isolated, secure game environments with resource limits</td>
-</tr>
-<tr>
-<td><strong>📦 Auto-Updates</strong></td>
-<td>Keep game servers current with zero downtime</td>
-</tr>
-<tr>
-<td><strong>💾 Smart Backups</strong></td>
-<td>Automated world saves with one-click restoration</td>
-</tr>
-<tr>
-<td><strong>🔧 Resource Optimized</strong></td>
-<td>Minimal CPU and memory footprint</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="perfect-for">🎯 Perfect For...</h2>
-<h3 id="home-users">🏠 <strong>Home Users</strong></h3>
-<ul>
-<li>Host servers for you and your friends</li>
-<li>Easy setup with Discord slash commands</li>
-<li>No technical knowledge required</li>
-<li>Free and open source</li>
-</ul>
-<h3 id="gaming-communities">🏢 <strong>Gaming Communities</strong></h3>
-<ul>
-<li>Manage multiple game servers from one interface</li>
-<li>Automated server lifecycle management</li>
-<li>Member permission system with Discord roles</li>
-<li>Professional-grade monitoring and alerts</li>
-</ul>
-<h3 id="gaming-service-providers">🏭 <strong>Gaming Service Providers</strong></h3>
-<ul>
-<li>White-label game server hosting platform</li>
-<li>REST API for custom integrations</li>
-<li>Multi-tenant architecture support  </li>
-<li>Enterprise-grade security and compliance</li>
-</ul>
-<h3 id="developers">👩‍💻 <strong>Developers</strong></h3>
-<ul>
-<li>Extensive REST API for automation</li>
-<li>Modern Docker-based architecture</li>
-<li>Easy to extend with new games</li>
-<li>Comprehensive documentation and examples</li>
-</ul>
-<hr />
-<h2 id="system-architecture">🏗️ System Architecture</h2>
-<p>PEON uses a modern microservices architecture designed for scalability and reliability:</p>
-<pre class="mermaid"><code>graph TB
-    subgraph "🖥️ User Interfaces"
-        A[Discord Bot v3.0]
-        B[Web UI Dashboard] 
-        C[CLI Tools]
-        D[REST API v1]
-    end
-
-    subgraph "⚙️ PEON Core Services"
-        E[Orchestrator API]
-        F[Container Engine]
-        G[Backup System]
-        H[Monitoring]
-    end
-
-    subgraph "🎮 Game Servers"
-        I[Valheim Servers]
-        J[Palworld Servers]
-        K[Minecraft Servers]
-        L[CS2 Servers]
-        M[20+ Other Games]
-    end
-
-    A --&gt; E
-    B --&gt; E
-    C --&gt; E
-    D --&gt; E
-    E --&gt; F
-    F --&gt; G
-    F --&gt; H
-    F --&gt; I
-    F --&gt; J  
-    F --&gt; K
-    F --&gt; L
-    F --&gt; M</code></pre>
-<h3 id="data-flow">🔄 Data Flow</h3>
-<ol>
-<li><strong>User Request</strong> via Discord, Web UI, or API</li>
-<li><strong>Orchestrator</strong> validates and processes the request</li>
-<li><strong>Container Engine</strong> manages Docker containers</li>
-<li><strong>Game Server</strong> starts and becomes available</li>
-<li><strong>Monitoring</strong> tracks performance and health</li>
-<li><strong>Backup System</strong> protects game data</li>
-</ol>
-<hr />
-<h2 id="quick-start-guides">🚀 Quick Start Guides</h2>
-<h3 id="for-players-5-minutes">🏃‍♂️ <strong>For Players</strong> (5 minutes)</h3>
-<p>Want to host a server for your gaming group?</p>
-<ol>
-<li><strong><a href="quick-start/installation/">Install PEON →</a></strong> - One-command deployment</li>
-<li><strong><a href="quick-start/first-server/">Create First Server →</a></strong> - Step-by-step tutorial</li>
-<li><strong><a href="guides/50_bot_discord/">Invite Friends →</a></strong> - Share connection details</li>
-</ol>
-<p><strong>Result</strong>: Playing on your own server in under 10 minutes!</p>
-<h3 id="for-communities-15-minutes">🎯 <strong>For Communities</strong> (15 minutes)</h3>
-<p>Managing servers for a gaming community or clan?</p>
-<ol>
-<li><strong><a href="guides/50_bot_discord/">Discord Bot Setup →</a></strong> - Advanced Discord integration</li>
-<li><strong><a href="guides/02_rest_api/">Multi-Server Management →</a></strong> - Batch operations via API</li>
-<li><strong><a href="guides/50_bot_discord/">Member Permissions</a></strong> - Role-based access control</li>
-</ol>
-<p><strong>Result</strong>: Professional game server management for your community!</p>
-<h3 id="for-developers-30-minutes">👩‍💻 <strong>For Developers</strong> (30 minutes)</h3>
-<p>Building integrations or contributing to PEON?</p>
-<ol>
-<li><strong><a href="development/#development-environment-setup">Development Environment →</a></strong> - Local setup</li>
-<li><strong><a href="api/">API Integration →</a></strong> - REST API and webhooks  </li>
-<li><strong><a href="development/#game-development">Adding New Games →</a></strong> - Extend game support</li>
-</ol>
-<p><strong>Result</strong>: Custom PEON integrations and contributions!</p>
-<h3 id="essential-commands">Essential Commands</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Quick install</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
-<span class="nb">cd</span><span class="w"> </span>peon<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./deploy_peon.sh
-
-<span class="c1"># Discord commands</span>
-/peon<span class="w"> </span>admin<span class="w">          </span><span class="c1"># Full admin interface</span>
-/create<span class="w"> </span>valheim<span class="w"> </span>myserver<span class="w">  </span><span class="c1"># Create game server</span>
-/server<span class="w"> </span>start<span class="w">        </span><span class="c1"># Quick server control</span>
-</code></pre></div>
-<hr />
-<h2 id="supported-games-catalog">🎮 Supported Games Catalog</h2>
-<h3 id="most-popular">🔥 <strong>Most Popular</strong></h3>
-<table>
-<thead>
-<tr>
-<th>Game</th>
-<th>Players</th>
-<th>Deployment Time</th>
-<th>Difficulty</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong><a href="games/#survival--crafting">Valheim</a></strong></td>
-<td>2-10</td>
-<td>90 seconds</td>
-<td>⭐ Easy</td>
-</tr>
-<tr>
-<td><strong><a href="games/#survival--crafting">Palworld</a></strong></td>
-<td>1-32</td>
-<td>2 minutes</td>
-<td>⭐ Easy</td>
-</tr>
-<tr>
-<td><strong><a href="games/">Minecraft Java</a></strong></td>
-<td>1-100+</td>
-<td>3 minutes</td>
-<td>⭐⭐ Medium</td>
-</tr>
-<tr>
-<td><strong><a href="games/#shooter-games">Counter-Strike 2</a></strong></td>
-<td>2-64</td>
-<td>90 seconds</td>
-<td>⭐ Easy</td>
-</tr>
-</tbody>
-</table>
-<h3 id="all-categories">🏆 <strong>All Categories</strong></h3>
-<ul>
-<li><strong>🏕️ Survival &amp; Crafting</strong> - Valheim, Palworld, Enshrouded, V Rising, Sons of the Forest</li>
-<li><strong>🔫 First-Person Shooters</strong> - Counter-Strike 2, CS:GO  </li>
-<li><strong>🏗️ Building &amp; Strategy</strong> - Satisfactory, Minecraft (planned)</li>
-<li><strong>🦕 Adventure &amp; RPG</strong> - ARK: Survival Evolved (beta)</li>
-</ul>
-<p><strong><a href="games/">View Complete Game Catalog →</a></strong></p>
-<hr />
-<h2 id="real-world-examples">💡 Real-World Examples</h2>
-<h3 id="home-gaming-setup">🏠 <strong>Home Gaming Setup</strong></h3>
+<p><a href="https://github.com/the-peon-project/peon/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg" /></a>
+<a href="https://hub.docker.com/r/umlatt/peon.orc"><img alt="Orchestrator pulls" src="https://img.shields.io/docker/pulls/umlatt/peon.orc.svg" /></a>
+<a href="https://hub.docker.com/r/umlatt/peon.webui"><img alt="Web UI pulls" src="https://img.shields.io/docker/pulls/umlatt/peon.webui.svg" /></a>
+<a href="https://hub.docker.com/r/umlatt/peon.bot.discord"><img alt="Bot pulls" src="https://img.shields.io/docker/pulls/umlatt/peon.bot.discord.svg" /></a></p>
+<p>PEON is a Game Server as a Service (GSaaS) platform for self-hosted game
+servers. It deploys and manages dedicated game servers as isolated Docker
+containers, and lets you run them through Discord, a web dashboard, a
+command-line tool, or a REST API.</p>
 <blockquote>
-<p><em>"I wanted to host a Valheim server for my family. With PEON, I just typed <code>/create valheim Family Vikings</code> in Discord and had our server running in 90 seconds. My kids love that they can manage it themselves with simple Discord commands!"</em></p>
-<p>— Sarah M., Home User</p>
+<p>"Zug zug!" — how the PEON Discord bot answers when summoned.</p>
 </blockquote>
-<h3 id="gaming-community">🏢 <strong>Gaming Community</strong></h3>
-<blockquote>
-<p><em>"Our 500-member gaming community runs 12 different game servers through PEON. The Discord integration means our members can create event servers on-demand, and our admins have full API control for automated management."</em></p>
-<p>— Gaming Collective Community</p>
-</blockquote>
-<h3 id="service-provider">🏭 <strong>Service Provider</strong></h3>
-<blockquote>
-<p><em>"We built our game hosting business on PEON's API. The container architecture scales beautifully, and adding new games is straightforward. Our customers love the Discord bot interface."</em></p>
-<p>— TechStart Gaming Services</p>
-</blockquote>
-<hr />
-<h2 id="documentation-structure">📚 Documentation Structure</h2>
-<h3 id="getting-started">🎯 <strong>Getting Started</strong></h3>
-<ul>
-<li><strong><a href="quick-start/installation/">Installation Guide</a></strong> - Complete deployment setup</li>
-<li><strong><a href="quick-start/first-server/">First Server Tutorial</a></strong> - Step-by-step server creation  </li>
-<li><strong><a href="guides/50_bot_discord/">Discord Bot Basics</a></strong> - Essential Discord commands</li>
-</ul>
-<h3 id="user-guides">📖 <strong>User Guides</strong></h3>
-<ul>
-<li><strong><a href="guides/50_bot_discord/">Discord Bot Guide</a></strong> - Complete Discord interface reference</li>
-<li><strong><a href="guides/02_rest_api/">REST API Documentation</a></strong> - Programmatic server management</li>
-<li><strong><a href="development/04_webui/">Web Interface Guide</a></strong> - Browser-based controls</li>
-<li><strong><a href="guides/games/">Game-Specific Guides</a></strong> - Optimized setups per game</li>
-</ul>
-<h3 id="developer-resources">🛠️ <strong>Developer Resources</strong></h3>
-<ul>
-<li><strong><a href="api/">API Reference</a></strong> - Complete REST API documentation</li>
-<li><strong><a href="development/">Development Guide</a></strong> - Contributing and extending PEON  </li>
-<li><strong><a href="development/00_peon/">Architecture Overview</a></strong> - System design and components</li>
-<li><strong><a href="development/#game-development">Adding Games</a></strong> - Create new game support</li>
-</ul>
-<h3 id="game-support">🎮 <strong>Game Support</strong></h3>
-<ul>
-<li><strong><a href="games/">Supported Games</a></strong> - Complete catalog with deployment info</li>
-<li><strong><a href="guides/games/">Game Configuration</a></strong> - Advanced settings per game</li>
-<li><strong><a href="guides/50_bot_discord/#troubleshooting">Troubleshooting</a></strong> - Common issues and solutions</li>
-</ul>
-<hr />
-<h2 id="key-differentiators">🌟 Key Differentiators</h2>
-<h3 id="vs-traditional-game-hosting">vs Traditional Game Hosting</h3>
+<h2 id="how-it-works">How It Works</h2>
+<pre class="mermaid"><code>graph LR
+    A[Discord Bot] --&gt; E[Orchestrator]
+    B[Web UI] --&gt; E
+    C[CLI] --&gt; E
+    D[REST API] --&gt; E
+    E --&gt; F[Docker Containers]
+    F --&gt; G[Game Servers]</code></pre>
 <table>
 <thead>
 <tr>
-<th>Traditional Hosting</th>
-<th>PEON Advantage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Complex control panels</td>
-<td>Simple Discord commands</td>
-</tr>
-<tr>
-<td>Manual updates</td>
-<td>Automated everything</td>
-</tr>
-<tr>
-<td>Single-game focus</td>
-<td>Multi-game platform</td>
-</tr>
-<tr>
-<td>High resource usage</td>
-<td>Container efficiency</td>
-</tr>
-<tr>
-<td>Expensive monthly fees</td>
-<td>Free and open source</td>
-</tr>
-</tbody>
-</table>
-<h3 id="vs-manual-server-setup">vs Manual Server Setup</h3>
-<table>
-<thead>
-<tr>
-<th>Manual Setup</th>
-<th>PEON Advantage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Hours of configuration</td>
-<td>2-minute deployment</td>
-</tr>
-<tr>
-<td>Technical expertise required</td>
-<td>Zero technical knowledge needed</td>
-</tr>
-<tr>
-<td>No backup automation</td>
-<td>Built-in backup system</td>
-</tr>
-<tr>
-<td>Manual monitoring</td>
-<td>Automated health checks</td>
-</tr>
-<tr>
-<td>Difficult scaling</td>
-<td>One-command server creation</td>
-</tr>
-</tbody>
-</table>
-<h3 id="vs-other-gsaas-platforms">vs Other GSaaS Platforms</h3>
-<table>
-<thead>
-<tr>
-<th>Other Platforms</th>
-<th>PEON Advantage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Proprietary/closed source</td>
-<td>Open source and transparent</td>
-</tr>
-<tr>
-<td>Limited game support</td>
-<td>20+ games and growing</td>
-</tr>
-<tr>
-<td>Basic web interfaces</td>
-<td>Modern Discord integration</td>
-</tr>
-<tr>
-<td>Vendor lock-in</td>
-<td>Self-hosted freedom</td>
-</tr>
-<tr>
-<td>High costs</td>
-<td>Free with optional support</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="latest-updates">📰 Latest Updates</h2>
-<table>
-<thead>
-<tr>
-<th>Version</th>
 <th>Component</th>
-<th>Feature</th>
-<th>Description</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>3.0.0</strong></td>
+<td>Orchestrator (Orc)</td>
+<td>Core API that deploys, starts, stops, updates and removes game servers</td>
+</tr>
+<tr>
 <td>Discord Bot</td>
-<td><strong>Slash Commands</strong></td>
-<td>Complete modernization with Discord.py v2, enhanced UI, auto-completion</td>
+<td>Slash-command and interactive-panel management from Discord</td>
 </tr>
 <tr>
-<td><strong>1.2.10</strong></td>
-<td>Orchestrator</td>
-<td><strong>Server Import</strong></td>
-<td>Import manually uploaded servers via API</td>
+<td>Web UI</td>
+<td>Browser dashboard for server, user and orchestrator management</td>
 </tr>
 <tr>
-<td><strong>1.2.9</strong></td>
-<td>Orchestrator</td>
-<td><strong>Backup Downloads</strong></td>
-<td>Download compressed server saves and configs</td>
+<td>CLI</td>
+<td>Command-line administration of a PEON host</td>
 </tr>
 <tr>
-<td><strong>1.0.0</strong></td>
-<td>Container Runtime</td>
-<td><strong>Proton Support</strong></td>
-<td>Windows game compatibility via Steam Proton</td>
+<td>War Table</td>
+<td>Shared container images (SteamCMD, Wine, Proton) that game servers run on</td>
+</tr>
+<tr>
+<td>War Plans</td>
+<td>Per-game deployment recipes</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="community-support">🤝 Community &amp; Support</h2>
-<h3 id="join-the-community">💬 <strong>Join the Community</strong></h3>
+<h2 id="features">Features</h2>
 <ul>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Discord Server</a></strong> - Real-time chat and support</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/discussions">GitHub Discussions</a></strong> - Feature requests and Q&amp;A</li>
-<li><strong><a href="https://reddit.com/r/thepeonproject">Reddit Community</a></strong> - News and showcase</li>
-<li><strong><a href="https://hub.docker.com/u/umlatt">Docker Hub</a></strong> - Pre-built container images</li>
+<li>A catalog of 100 self-hostable games, 28 confirmed working — see the
+  <a href="games/">game catalog</a>.</li>
+<li>Discord bot with slash commands, auto-completion and interactive panels.</li>
+<li>Web dashboard with server lifecycle controls, a live console, and
+  per-server access delegation.</li>
+<li>REST API for automation, with OpenAPI docs and Postman/Bruno collections.</li>
+<li>Container isolation with resource limits; each game server runs in its own
+  container.</li>
+<li>Game file updates, scheduled stops, and server backup downloads.</li>
+<li>Optional shared download cache for SteamCMD and proxy-aware downloads, and
+  an optional HTTPS reverse proxy with automatic certificates.</li>
+<li>MIT-licensed; free for personal and commercial use.</li>
 </ul>
-<h3 id="get-support">🆘 <strong>Get Support</strong></h3>
-<ul>
-<li><strong><a href="guides/">Documentation</a></strong> - Comprehensive guides and tutorials</li>
-<li><strong><a href="faq/">FAQ Section</a></strong> - Common questions answered  </li>
-<li><strong><a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a></strong> - Bug reports and features</li>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Professional Support</a></strong> - Enterprise assistance available</li>
-</ul>
-<h3 id="contribute">🤝 <strong>Contribute</strong></h3>
-<ul>
-<li><strong><a href="development/#contributing">Contributing Guide</a></strong> - How to help improve PEON</li>
-<li><strong><a href="development/#game-development">Add New Games</a></strong> - Extend game support</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/issues/new">Report Bugs</a></strong> - Help us improve</li>
-<li><strong><a href="https://github.com/the-peon-project/peon">Star on GitHub</a></strong> - Show your support</li>
-<li><strong><a href="https://ko-fi.com/umlatt">Support Development ☕</a></strong> - Buy us a coffee</li>
-</ul>
-<hr />
-<h2 id="get-started-today">🎯 Get Started Today</h2>
-<p>Ready to revolutionize your game server management?</p>
-<h3 id="quick-deploy-recommended">🚀 <strong>Quick Deploy (Recommended)</strong></h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># One command deployment</span>
-curl<span class="w"> </span>-sSL<span class="w"> </span>https://raw.githubusercontent.com/the-peon-project/peon/main/deploy_peon.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
-</code></pre></div>
-<h3 id="step-by-step-installation">📋 <strong>Step-by-Step Installation</strong></h3>
-<p><strong><a href="quick-start/installation/">Follow Complete Installation Guide →</a></strong></p>
-<h3 id="create-your-first-server">🎮 <strong>Create Your First Server</strong></h3>
-<p><strong><a href="quick-start/first-server/">Follow First Server Tutorial →</a></strong></p>
-<hr />
-<h2 id="project-stats">📊 Project Stats</h2>
+<h2 id="quick-start">Quick Start</h2>
+<ol>
+<li><a href="quick-start/installation/">Install PEON</a> — clone the repository,
+   configure <code>.env</code>, run <code>./deploy_peon.sh</code>.</li>
+<li><a href="quick-start/first-server/">Deploy your first server</a> — create a game
+   server from Discord or the web dashboard.</li>
+<li><a href="guides/50_bot_discord/">Manage and invite players</a> — control the
+   server and share connection details.</li>
+</ol>
+<h2 id="documentation">Documentation</h2>
 <table>
 <thead>
 <tr>
-<th>Metric</th>
-<th>Value</th>
+<th>Section</th>
+<th>Contents</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>🎮 <strong>Supported Games</strong></td>
-<td>20+ (and growing)</td>
+<td><a href="quick-start/">Quick Start</a></td>
+<td>Installation and first server</td>
 </tr>
 <tr>
-<td>⭐ <strong>GitHub Stars</strong></td>
-<td>1,200+</td>
+<td><a href="guides/">User Guides</a></td>
+<td>Discord bot, REST API, per-game guides</td>
 </tr>
 <tr>
-<td>🐳 <strong>Docker Pulls</strong></td>
-<td>50,000+</td>
+<td><a href="games/">Game Catalog</a></td>
+<td>All listed games and their rollout stages</td>
 </tr>
 <tr>
-<td>👥 <strong>Discord Members</strong></td>
-<td>800+</td>
+<td><a href="development/">Development</a></td>
+<td>Architecture, component docs, contributing</td>
 </tr>
 <tr>
-<td>🌍 <strong>Countries Using PEON</strong></td>
-<td>45+</td>
+<td><a href="api/">API Reference</a></td>
+<td>REST API endpoints</td>
 </tr>
 <tr>
-<td>🏢 <strong>Production Deployments</strong></td>
-<td>300+</td>
+<td><a href="faq/">FAQ</a></td>
+<td>Common questions</td>
+</tr>
+<tr>
+<td><a href="about/">About</a></td>
+<td>Project story, terminology, license</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="license">📄 License</h2>
-<p>PEON is open-source software licensed under the <strong>MIT License</strong>. Free for personal and commercial use.</p>
-<hr />
-<p><strong>Ready to join the PEON revolution? <a href="quick-start/installation/">Get started now →</a></strong></p>
-<p><em>"Work work!" - Your game servers are waiting.</em></p>
+<h2 id="community">Community</h2>
+<ul>
+<li><a href="https://discord.gg/KJFVyayH8g">Discord</a> — chat and support</li>
+<li><a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a> — bugs and feature requests</li>
+<li><a href="https://hub.docker.com/u/umlatt">Docker Hub</a> — container images</li>
+<li><a href="https://ko-fi.com/umlatt">Ko-fi</a> — support the project</li>
+</ul>
+<h2 id="license">License</h2>
+<p>PEON is released under the MIT License. Free for personal and commercial use.</p>
 
 
 
@@ -2077,6 +1297,8 @@ curl<span class="w"> </span>-sSL<span class="w"> </span>https://raw.githubuserco
     
     
       <script src="./assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="./javascripts/peon.js"></script>
       
     
   </body>

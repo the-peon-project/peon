@@ -1,23 +1,18 @@
 # V Rising
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a V Rising game server.
 
 ![V Rising](../../images/game-logos/vrising.png)
 
 ## Official Documentation
 
-[Source Guide](https://github.com/StunlockStudios/vrising-dedicated-server-instructions)
+- [Dedicated server instructions](https://github.com/StunlockStudios/vrising-dedicated-server-instructions)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/vrising)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/vrising)
 
-## Features
+## Status
 
-- [ ] *None requested*
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] CHANGED :tools: Reworked with `steamcmd-winehq` release to confirm better deployment standard.
-- [x] INITIALISED :airplane: Initial build.
+Released. Reworked with the `steamcmd-winehq` release to follow the
+standard deployment pattern. No open feature requests.

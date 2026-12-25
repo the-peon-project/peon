@@ -2,27 +2,27 @@
 
 ![Palworld](../../images/game-logos/palworld.webp)
 
-## Before you start
+## Before You Start
 
 ### World Saves
 
-Your world saves will be stored in the path `./user` if you use the provided `docker-compose.yml`.
-You can find the Server Config in the Config subfolder and your saved game in the SaveGames subfolder.
-This will allow you to download/backup/move files around at your leisure.
+World saves are stored in the `./user` directory of the server when using
+the provided `docker-compose.yml`: server config in the `Config`
+subfolder, saved games in the `SaveGames` subfolder. You can download,
+back up or move them freely. All server files live in the server's local
+storage path:
 
-All of these files can be found and edited in the server's local storage path.
+```
+./peon/servers/<game_uid>/<server_name>/
+```
 
-`./peon/servers/[game_uid]/[server_name]/`
+## Stand-Alone Mode
 
-## Stand-alone mode
-
-[Guide on GitHub](https://github.com/the-peon-project/peon/tree/main/warplans/palworld#Guide)
-
-> Or... just use PEON. it should do all the heavy lifting for you.
+The recipe can be used without the rest of PEON:
+[stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/palworld#guide).
+Deploying through PEON handles the setup for you.
 
 ## Links
 
-If you want to dig a bit deeper, here are the links
-
-- [Development Docs](../../development/games/palworld.md)
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/palworld)
+- [Development docs](../../development/games/palworld.md)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/palworld)

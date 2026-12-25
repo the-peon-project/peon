@@ -1,23 +1,18 @@
 # Valheim
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Valheim game server.
 
 ![Valheim](../../images/game-logos/valheim.png)
 
 ## Official Documentation
 
-[Source Guide](https://valheim.fandom.com/wiki/Valheim_Dedicated_Server#Manual_Setup)
+- [Dedicated server guide](https://valheim.fandom.com/wiki/Valheim_Dedicated_Server#Manual_Setup)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/valheim)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/valheim)
 
-## Features
+## Status
 
-- [ ] *None requested*
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] CHANGED :tools: Reworked with `steamcmd` release to confirm better deployment standard.
-- [x] INITIALISED :airplane: Initial build.
+Released. Reworked with the `steamcmd` release to follow the standard
+deployment pattern. No open feature requests.

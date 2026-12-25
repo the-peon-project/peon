@@ -1,27 +1,30 @@
-# Introduction
+# Game Guides
 
-Here you can find out how to use the servers, as they are built.
+Per-game notes on running PEON game servers: prerequisites, world save
+locations, configuration and stand-alone use. Where possible these pages
+link to the official documentation rather than restating it.
 
-Please note that you will be linked to the official docs where possible, as we don't want to deviate from the original where possible.
+## Steam Login Token
 
-## Steam Things
+Some games (e.g. CS:GO, CS2, Sons of the Forest) require a Steam login
+token to register the server against Steam's servers when it is reachable
+outside your home LAN.
 
-### Login Token
-
-Some games require you to register a Token with Steam that is used to register against thier servers (e.g. CSGO).
-
-Go to [get my login token](https://steamcommunity.com/dev/managegameservers) to create one.
-
-Fill in the boxes below and click create. You will get a `login token` which is all you need.
-
-You can then set this in the `.env` file for the server, in the `./peon/servers/[game_uid]/[server_name]/` directory.
+1. Create one at
+   [Steam's game server login token page](https://steamcommunity.com/dev/managegameservers).
+2. Fill in the form and click **Create** — the `login token` is all you
+   need.
+3. Set it in the server's `.env` file, in the
+   `./peon/servers/<game_uid>/<server_name>/` directory.
 
 ![Game Server Login Token - Example](../../images/screenshots/steam_gslt.png)
 
-## Untested availability rollout
+## Rollout Stages
 
-PEON now tracks server rollout using explicit stages (`working`, `untested`, `planned`).
+PEON tracks game server rollout using explicit stages (`working`,
+`untested`, `planned`):
 
-- Full list: [Supported Games](../../games.md)
-- `untested` entries are intended for early adopters and may require per-title startup tuning before production use.
-- Public listing includes only self-hostable servers.
+- Full list: [game catalog](../../games.md)
+- `untested` entries are for early adopters and may require per-title
+  startup tuning before production use.
+- The catalog lists self-hostable servers only.

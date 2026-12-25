@@ -1,18 +1,23 @@
-# Quick Start Guide
+# Quick Start
 
-Welcome to PEON! This guide will help you get your first game server running in minutes.
+Get your first game server running with PEON.
 
-## What is PEON?
+## What Is PEON?
 
-PEON is a **Game Server as a Service (GSaaS)** platform that makes hosting game servers simple. Whether you're running Minecraft, Valheim, Palworld, or any other supported game, PEON handles the complexity for you.
+PEON is a Game Server as a Service (GSaaS) platform. It runs dedicated game
+servers as Docker containers and manages them through an orchestrator
+service, which you can drive from Discord, a web dashboard, the command
+line, or the REST API.
 
-### 🎯 Key Benefits
+> "Something need doing?" — the orchestrator's entire service pitch.
 
-- **Easy Setup**: Deploy servers with a few clicks
-- **Discord Integration**: Manage servers directly from Discord
-- **Multi-Game Support**: 20+ supported games and growing
-- **Resource Efficient**: Optimized container-based architecture
-- **Cross-Platform**: Works on Linux, Windows, and macOS
+### Key Points
+
+- Simple setup with Docker Compose
+- Discord integration with slash commands and interactive panels
+- A catalog of 100 self-hostable games, 28 confirmed working — see the
+  [game catalog](../games.md)
+- Resource-efficient container architecture
 
 ## Architecture Overview
 
@@ -27,15 +32,13 @@ graph TB
     E --> H[Game Server N]
 ```
 
-- **Discord Bot**: Modern slash-command interface for server management
-- **Orchestrator**: Core API that manages all game servers
-- **Container Runtime**: Secure, isolated environment for each game
-- **Web UI**: Browser-based management interface
-- **CLI**: Command-line tools for advanced users
+- **Discord Bot** — slash-command interface for server management
+- **Orchestrator** — core API that manages all game servers
+- **Container runtime** — Docker, one isolated container per game server
+- **Web UI** — browser-based management dashboard
+- **CLI** — command-line tools for the host
 
 ## Next Steps
 
-Choose your installation method:
-
-- **[🚀 Quick Install](installation.md)** - Docker Compose (recommended)
-- **[🎮 First Server](first-server.md)** - Deploy your first game server
+- [Installation](installation.md) — deploy PEON with Docker Compose
+- [First Server](first-server.md) — deploy your first game server

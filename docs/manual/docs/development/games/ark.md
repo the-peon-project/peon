@@ -1,23 +1,18 @@
 # Ark
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying an Ark game server.
 
 ![Ark](../../images/game-logos/ark.png)
 
 ## Official Documentation
 
-[Source Guide](https://ark.fandom.com/wiki/Dedicated_server_setup)
-[Command Line Arguments](https://ark.fandom.com/wiki/Server_configuration#Command_line_arguments)
+- [Dedicated server setup](https://ark.fandom.com/wiki/Dedicated_server_setup)
+- [Command line arguments](https://ark.fandom.com/wiki/Server_configuration#Command_line_arguments)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/ark)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/ark)
 
-## Features
+## Status
 
-- [ ] *None requested*
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released. No open feature requests.

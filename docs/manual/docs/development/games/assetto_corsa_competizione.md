@@ -1,27 +1,19 @@
 # Assetto Corsa Competizione
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying an Assetto Corsa Competizione game server.
 
 ![ACC](../../images/game-logos/assetto_corsa_competizione.png)
 
 ## Official Documentation
 
-[Server docs](https://steamdb.info/app/1430110/)
+- [Server docs](https://steamdb.info/app/1430110/)
+- [Steam store](https://store.steampowered.com/app/805550/Assetto_Corsa_Competizione/)
+- [Dedicated server how-to](https://www.acc-wiki.info/wiki/Server_Configuration) (unofficial)
 
-[Steam Store](https://store.steampowered.com/app/805550/Assetto_Corsa_Competizione/)
+## Recipe
 
-### Additional Info
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/assettocorsacompetizione)
 
-[How to](https://www.acc-wiki.info/wiki/Server_Configuration) stand up a dedicated server (unofficial)
+## Status
 
-## Code Repo
-
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/assettocorsacompetizione)
-
-## Features
-
-- [ ] *None requested*
-
----
-
-- [ ] INITIALISED :airplane: Initial build.
+In development — initial build not yet released. No open feature requests.

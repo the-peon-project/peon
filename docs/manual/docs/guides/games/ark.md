@@ -2,32 +2,32 @@
 
 ![Ark](../../images/game-logos/ark.png)
 
-## Before you start
+## Before You Start
 
 ### World Saves
 
-Your world saves will be stored in the path `./user` if you use the provided `docker-compose.yml`.
-This will allow you to download/backup/move files around at your leisure.
+World saves are stored in the `./user` directory of the server when using
+the provided `docker-compose.yml`, so you can download, back up or move
+them freely. All server files live in the server's local storage path:
 
-## Manually Configuring Settings
+```
+./peon/servers/<game_uid>/<server_name>/
+```
 
-You can go to the official docs to see what you can change. Just replace the config files with what you want and restart the server.
+## Configuration
 
-[Offical Guide](https://ark.fandom.com/wiki/Dedicated_server_setup)
+For settings beyond the plan's environment variables, consult the
+[official dedicated server guide](https://ark.fandom.com/wiki/Dedicated_server_setup).
+Replace the config files with what you want and restart the server. The
+files are editable in the server's local storage path shown above.
 
-All of these files can be found and edited in the server's local storage path.
+## Stand-Alone Mode
 
-`./peon/servers/[game_uid]/[server_name]/`
-
-## Stand-alone mode
-
-[Guide on GitHub](https://github.com/the-peon-project/peon/tree/main/warplans/ark#Guide)
-
-> Or... just use PEON. it should do all the heavy lifting for you.
+The recipe can be used without the rest of PEON:
+[stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/ark#guide).
+Deploying through PEON handles the setup for you.
 
 ## Links
 
-If you want to dig a bit deeper, here are the links
-
-- [Development Docs](../../development/games/ark.md)
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/ark)
+- [Development docs](../../development/games/ark.md)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/ark)

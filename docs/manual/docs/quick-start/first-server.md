@@ -1,229 +1,167 @@
 # Deploy Your First Server
 
-Let's create your first game server using PEON's Discord bot interface.
+This walkthrough creates a game server with PEON, using the Discord bot.
+The web dashboard and REST API offer the same operations.
+
+> "Off I go then..." — the peon, off to download your game files.
 
 ## Prerequisites
 
-- PEON installed and running ([Installation Guide](installation.md))
+- PEON installed and running ([installation guide](installation.md))
 - Discord bot configured and online
-- Admin permissions in your Discord server
+- Administrator permissions in your Discord server
 
-## Step 1: Access PEON Interface
+## 1. Set Up Your Discord Channels
 
-In your Discord server, use the slash command:
+The bot treats one channel as its control (admin) channel — the channel
+named by `CONTROL_CHANNEL` in `.env`, `peon` by default. Administrative
+commands such as `/create` only work there.
+
+For server-specific controls, create a channel per server named
+`game-servername` (for example `valheim-myvalheim`). Running `/peon` in
+such a channel opens a panel for that server.
+
+## 2. Register an Orchestrator (first time only)
+
+The bot reads its orchestrator list from
+`<deploy-dir>/config/peon.orchestrators.json` (mounted into the bot
+container). Add an entry for your orchestrator:
+
+```json
+[
+    {
+        "name": "Main Server",
+        "url": "http://peon.orc:5000",
+        "key": "your-peon-api-key"
+    }
+]
+```
+
+Use `http://peon.orc:5000` when the bot and orchestrator share the Docker
+network, otherwise your host's reachable address. The key is the
+`PEON_API_KEY` from your `.env`. Restart the bot container afterwards
+(`docker restart peon.bot.discord`).
+
+Confirm with `/list orchestrators` in the control channel.
+
+## 3. Browse Available Games
 
 ```
-/peon admin
+/list plans
 ```
 
-This opens the **administrator interface** with full controls.
+The full list, including rollout stages, is in the [game
+catalog](../games.md).
 
-*Administrator interface screenshot will be added in v3.1.0*
+## 4. Create the Server
 
-## Step 2: Register an Orchestrator (First Time Only)
-
-If this is your first time using PEON, you'll need to register your orchestrator:
-
-1. Click **"🏢 Register Orchestrator"**
-2. Fill in the modal:
-   - **Name**: `Main Server`
-   - **URL**: `http://peon.orc:5000` (or your server IP)
-   - **API Key**: Your configured API key from `.env`
-3. Click **Submit**
-
-✅ **Success**: You'll see "Orchestrator registered successfully!"
-
-## Step 3: Browse Available Games
-
-Click **"📚 Browse Plans"** to see all supported games:
-
-- 🧩 Minecraft
-- ⚔️ Valheim  
-- 🐾 Palworld
-- 🦕 ARK: Survival Evolved
-- 🔫 Counter-Strike 2
-- 🌟 Starbound
-- And many more!
-
-## Step 4: Create Your First Server
-
-### Method A: Using Admin Interface
-
-1. Click **"🏗️ Create Server"**
-2. Select your game (e.g., **Valheim**)
-3. Fill in server details:
-   - **Server Name**: `myvalheim` (no spaces)
-   - **Description**: `My first Valheim server`
-4. Click **Submit**
-
-### Method B: Using Slash Commands
-
-Use the quick create command:
+In the control channel:
 
 ```
 /create valheim myvalheim
 ```
 
-Optional with description:
+With an optional description:
+
 ```
-/create game_type:valheim server_name:myvalheim description:My awesome server
+/create valheim myvalheim description:My first server
 ```
 
-### Method C: Using the Web UI
+**Via the web dashboard:** open the dashboard, go to server management and
+click **Deploy**. Select a game plan, fill in the name and the configuration
+fields generated from that plan (defaults are pre-filled and required
+settings are validated), then click **Deploy Server**.
 
-1. Open your PEON Web UI host (for example `http://<your-host>:8080` when proxy mode is enabled).
-2. Go to **Server Management** and click **Deploy**.
-3. Select a game plan tile.
-4. Fill in:
-   - **Server Name**
-   - Dynamic **Configuration** fields generated from that game's plan
-5. Click **Deploy Server**.
+## 5. Monitor Creation
 
-The deploy form automatically pre-fills known defaults from each plan and validates required settings before submitting the deployment request.
+PEON downloads the game files, configures the server, creates the container
+and starts it. This takes a few minutes depending on the game's size.
 
-## Step 5: Monitor Server Creation
+## 6. Manage the Server
 
-PEON will:
-
-1. **Download** game files
-2. **Configure** server settings
-3. **Create** secure container
-4. **Start** the server
-
-This takes 2-10 minutes depending on game size.
-
-## Step 6: Manage Your Server
-
-### Quick Server Actions
+Quick actions from any channel:
 
 ```
 /server action:start server:valheim.myvalheim
-/server action:stop server:valheim.myvalheim  
+/server action:stop server:valheim.myvalheim
 /server action:restart server:valheim.myvalheim
 /server action:info server:valheim.myvalheim
 ```
 
-### Using Server Interface
+In the `valheim-myvalheim` channel, running `/peon` opens a
+server-specific panel with start, stop (with optional timer), restart, info,
+update, backup and delete controls. See the
+[Discord bot guide](../guides/50_bot_discord.md) for the full reference.
 
-In a channel named `valheim-myvalheim`, use:
+## 7. Connect to the Server
 
-```
-/peon
-```
-
-This gives you server-specific controls:
-
-- 🚀 **Start** - Boot up the server
-- 🛑 **Stop** - Shutdown server (with optional timer)
-- 🔄 **Restart** - Quick restart
-- 📊 **Info** - View server status
-- ⬆️ **Update** - Update game files
-- 📦 **Backup** - Download server backup
-
-## Step 7: Connect to Your Server
-
-### Find Server Details
-
-Use the info command to get connection details:
+Get the connection details with:
 
 ```
 /server action:info server:valheim.myvalheim
 ```
 
-This shows:
-- **Server IP**: Your host IP address
-- **Port**: Assigned port (e.g., 2456)
-- **Status**: Running/Stopped
-- **Players**: Current player count
+This shows the host IP, assigned port, status and player count. For
+Valheim, join from the game client: **Join Game → Add server**, then enter
+`your-server-ip:2456`.
 
-### Connect from Game Client
+## Common Operations
 
-**Example for Valheim:**
-1. Open Valheim
-2. Go to "Join Game" → "Add server"
-3. Enter: `your-server-ip:2456`
-4. Connect and enjoy!
+**Scheduled stops**
 
-## Common Server Operations
-
-### Scheduled Server Stops
-
-Stop server in 30 minutes:
 ```
 /server action:stop server:valheim.myvalheim timer:30m
-```
-
-Stop at specific time:
-```
 /server action:stop server:valheim.myvalheim timer:22:00
 ```
 
-### Server Updates
+**Updates**
 
-Update game files:
 ```
 /server action:update server:valheim.myvalheim mode:server
-```
-
-Full container update:
-```
 /server action:update server:valheim.myvalheim mode:full
 ```
 
-### Backups
+Modes: `server` (game files), `image` (container image), `full` (both),
+`reinit` (wipe server data, then full).
 
-Create and download backup:
+**Backups**
+
 ```
 /server action:backup server:valheim.myvalheim
 ```
 
 ## Next Steps
 
-### Create More Servers
-
-You can run multiple servers of the same or different games:
-
-```
-/create minecraft survival-world
-/create palworld pals-paradise  
-/create ark dino-island
-```
-
-### Organize with Channels
-
-Create dedicated Discord channels for each server:
-- `#valheim-myvalheim`
-- `#minecraft-survival-world`
-- `#palworld-pals-paradise`
-
-### Explore Advanced Features
-
-- **[User Guide](../guides/index.md)** - Comprehensive feature documentation
-- **[REST API](../guides/02_rest_api.md)** - Programmatic server management
-- **[Web UI](../development/04_webui.md)** - Browser-based interface
+- Run more servers of the same or different games:
+  `/create palworld pals-paradise`
+- Give each server its own Discord channel named `game-servername` for
+  automatic context detection
+- Explore the [user guides](../guides/index.md),
+  [REST API](../guides/02_rest_api.md) and
+  [web dashboard docs](../development/04_webui.md)
 
 ## Troubleshooting
 
-### Server Won't Start
+**Server won't start**
 
-1. Check available resources: `docker stats`
-2. Verify ports aren't in use: `netstat -tulpn`
-3. Review server logs in orchestrator
+1. Check host resources: `docker stats`
+2. Verify the game's ports are free: `netstat -tulpn`
+3. Review the orchestrator logs: `docker logs peon.orc`
 
-### Can't Connect to Server
+**Can't connect to the server**
 
-1. Verify server is running: `/server action:info`
-2. Check firewall settings on host
-3. Confirm port forwarding if needed
+1. Verify the server is running: `/server action:info`
+2. Check the host firewall
+3. Confirm port forwarding if the host is behind a router
 
-### Discord Commands Not Working
+**Discord commands not working**
 
-1. Ensure bot has proper permissions
-2. Check bot is online in Discord
-3. Try re-inviting bot with updated permissions
+1. Check the bot's permissions
+2. Confirm the bot is online
+3. Re-invite the bot with updated permissions if needed
 
-### Need Help?
+## Need Help?
 
-- 💬 [Discord Community](https://discord.gg/KJFVyayH8g)
-- 🐛 [GitHub Issues](https://github.com/the-peon-project/peon/issues)
-- 📖 [Full Documentation](../guides/index.md)
+- [Discord Community](https://discord.gg/KJFVyayH8g)
+- [GitHub Issues](https://github.com/the-peon-project/peon/issues)
+- [Full documentation](../guides/index.md)

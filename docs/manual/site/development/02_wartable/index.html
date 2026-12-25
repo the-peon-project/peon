@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -868,10 +870,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Projects">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -879,11 +880,6 @@
       </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -899,10 +895,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#software-stack-diagram" class="md-nav__link">
+  <a href="#software-stack" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Software Stack Diagram
+        Software Stack
       </span>
     </span>
   </a>
@@ -1635,7 +1631,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1665,7 +1661,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1691,7 +1687,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1744,7 +1740,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1835,7 +1831,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1858,346 +1854,166 @@
 
 
 <h1 id="war-table">War Table</h1>
-<p>The <strong>War Table</strong> module works in conjunction with the Orchestrator to provide the relevant tools for the game containers.</p>
-<p>This project handles the tools that are shared between game containers.</p>
-<p>All wartable image builds stamp the login banner in <code>media/motd</code> and bake the requested <code>VERSION</code> into the image so downstream servers can report their build number.</p>
-<p>The WineHQ and Proton base images currently track Debian trixie package metadata, so their Dockerfiles refresh apt indexes before package installs.</p>
+<p>The War Table module works in conjunction with the orchestrator to provide
+the tools that game containers run on. It holds the code shared between
+game containers.</p>
+<p>All War Table image builds stamp the login banner in <code>media/motd</code> and bake
+the requested <code>VERSION</code> into the image so downstream servers can report
+their build number. The WineHQ and Proton base images track Debian trixie
+package metadata, so their Dockerfiles refresh apt indexes before package
+installs.</p>
 <h2 id="projects">Projects</h2>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/wartable/containers/steamcmd"><em>Contained Steam</em></a> (steamcmd) are scripts to automate/update <code>steamcmd</code> and the game server files (within a <code>steamcmd</code>-based docker container), as part of the PEON automation services.</p>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/wartable/containers/steamcmd-wine"><em>Steamed Wine</em></a> (steamcmd+winhq) is a custom container to facilitate game servers that are only built for Windows OS, within the PEON tool suite.</p>
-<h3 id="modes">Modes</h3>
-<p>Modes are just unique names that help the recipe inform the server which mechanism must be followed with the automation of services. <em>Hopefully, this will stay a short-list</em></p>
+<ul>
+<li><strong>Contained Steam</strong> (<code>steamcmd</code>) — scripts to automate and update
+  <code>steamcmd</code> and the game server files inside a steamcmd-based Docker
+  container, as part of the PEON automation services.
+  <a href="https://github.com/the-peon-project/peon/tree/main/wartable/containers/steamcmd">Source</a></li>
+<li><strong>Steamed Wine</strong> (<code>steamcmd-wine</code>) — a custom container for game servers
+  built only for Windows.
+  <a href="https://github.com/the-peon-project/peon/tree/main/wartable/containers/steamcmd-wine">Source</a></li>
+<li><strong>Steamed Proton</strong> (<code>steamcmd-proton</code>) — steamcmd with the Proton layer,
+  closer to Steam's own emulation.</li>
+</ul>
+<h2 id="modes">Modes</h2>
+<p>Modes are the names recipes use to tell the orchestrator which mechanism
+must automate the services.</p>
 <table>
 <thead>
 <tr>
 <th>Mode</th>
-<th>Release Notes</th>
-<th>Container Tag</th>
+<th>Product</th>
+<th>Container tag</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>steamcmd</code></td>
-<td><a href="http://docs.warcamp.org/development/02_wartable/#contained-steam">Contained Steam</a></td>
+<td><a href="#contained-steam">Contained Steam</a></td>
 <td><a href="https://hub.docker.com/r/umlatt/steamcmd">umlatt/steamcmd</a></td>
 </tr>
 <tr>
 <td><code>steamwine</code></td>
-<td><a href="http://docs.warcamp.org/development/02_wartable/#steamed-wine">Steamed Wine</a></td>
+<td><a href="#steamed-wine">Steamed Wine</a></td>
 <td><a href="https://hub.docker.com/r/umlatt/steamcmd-winehq">umlatt/steamcmd-winehq</a></td>
 </tr>
 <tr>
 <td><code>steamproton</code></td>
-<td><a href="http://docs.warcamp.org/development/02_wartable/#steamed-proton">Steamed Proton</a></td>
+<td><a href="#steamed-proton">Steamed Proton</a></td>
 <td><a href="https://hub.docker.com/r/umlatt/steamcmd-proton">umlatt/steamcmd-proton</a></td>
 </tr>
 </tbody>
 </table>
-<hr />
 <h2 id="design-objectives">Design Objectives</h2>
 <ol>
-<li>Only scripts/code are to be stored here. Large file pulls should be done from other sources.</li>
-<li>Attempt to keep the code pool as generic as possible to maximize code reuse/supportability.</li>
-<li>If something already exists and is open source, do not rewrite it needlessly.</li>
+<li>Only scripts/code are stored here; large file pulls come from other
+   sources.</li>
+<li>Keep the code pool as generic as possible to maximize reuse and
+   supportability.</li>
+<li>If something already exists and is open source, do not rewrite it
+   needlessly.</li>
 </ol>
-<hr />
-<h2 id="software-stack-diagram">Software Stack Diagram</h2>
-<p><em>*This may change as technologies &amp; skills evolve.</em></p>
+<h2 id="software-stack">Software Stack</h2>
+<p><em>*This may change as technologies and skills evolve.</em></p>
 <p><img alt="Software Stack" src="../../images/diagrams/diagram_wartable.png" /></p>
-<hr />
 <h2 id="navigation">Navigation</h2>
-<p>Links to various project-related resources.</p>
 <p><a href="https://github.com/the-peon-project/peon/tree/main/wartable"><img alt="GitHub" src="../../images/buttons/button_github.svg" /></a>
 <a href="https://github.com/the-peon-project/peon/issues/new/choose"><img alt="GitHub" src="../../images/buttons/button_bug.svg" /></a>
-<a href="../../development/02_wartable/#release-notes"><img alt="GitHub" src="../../images/buttons/button_changelog.svg" /></a></p>
-<hr />
+<a href="#release-notes"><img alt="GitHub" src="../../images/buttons/button_changelog.svg" /></a></p>
 <h2 id="roadmap">Roadmap</h2>
-<p>Here you can see what the future holds.</p>
 <ul>
-<li>[ ] ADDED :new: <code>steamcmd</code> non-anonymous user login with steamapp authenticator flow</li>
+<li><code>steamcmd</code>: non-anonymous user login with the Steam authenticator flow</li>
 </ul>
-<hr />
 <h2 id="release-notes">Release Notes</h2>
-<hr />
 <h3 id="contained-steam">Contained Steam</h3>
 <p>A PEON implementation of vanilla <code>SteamCMD</code>.</p>
-<p><strong>1.3.1</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Base image <code>dist-upgrade</code>d to current Debian trixie stable (openssl, gnutls, krb5, curl security updates)</li>
-</ul>
-<p><strong>1.3.1</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Base image <code>dist-upgrade</code>d to current Debian trixie stable; <code>winehq-stable</code> re-resolved to latest (wine 11.0)</li>
-</ul>
-<p><strong>1.3.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Switched to debian-trixie base</li>
-</ul>
-<p><strong>1.2.17</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a generic self-healing update flow that retries once after backing up and clearing stale <code>steamapps</code> metadata (<code>appmanifest_&lt;steam_id&gt;.acf</code>, <code>downloading</code>, <code>temp</code>).</li>
-</ul>
-<p><strong>1.2.16</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a work around for a broken steam download cache to force a re-validate on update mode.</li>
-</ul>
-<p><strong>1.2.15</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Built against latest code release</li>
-</ul>
-<p><strong>1.2.14</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Built against latest code release</li>
-</ul>
-<p><strong>1.2.13</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Build version removed, responsibility given to Orc.</li>
-</ul>
-<p><strong>1.2.12</strong></p>
-<ul>
-<li>[x] ADDED :new: Build version to API response</li>
-<li>[x] CHANGE :tools: Made public IP detection dynamic</li>
-</ul>
-<p><strong>1.2.10</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated to latest OS/package combinations.</li>
-</ul>
-<p><strong>1.2.9</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated to latest OS/package combinations.</li>
-</ul>
-<p><strong>1.2.8</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Fixed <code>.initialized</code> flag.</li>
-</ul>
-<p><strong>1.2.7</strong></p>
-<ul>
-<li>[x] ADDED :new: Added environment variable <code>LOG_PATH</code> for redirecting outputs to the docker log</li>
-</ul>
-<p><strong>1.2.6</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Rebuilt off of the latest available source image.</li>
-</ul>
-<p><strong>1.2.5</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Rebuilt off of the latest available source image.</li>
-</ul>
-<p><strong>1.2.4</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Added error details as a parameter into <code>/</code>init/shared`</li>
-</ul>
-<p><strong>1.2.1</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Updated to the latest version of <code>steamcmd</code></li>
-</ul>
-<p><strong>1.2.0</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Reworked the container image to use less ambiguous mount options for files.</li>
-<li>[x] ADDED :new: Additional outputs to state file</li>
-<li>[x] ADDED :new: Fail on missing <code>/actions</code> folder (not being mounted)</li>
-</ul>
-<p><strong>1.1.4</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Maintenance release. Rebuilt image to latest base software release.</li>
-</ul>
-<p><strong>1.1.3</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Changed environment variable <code>STEAMID</code> to <code>STEAM_ID</code> to match builder.</li>
-</ul>
-<p><strong>1.1.2</strong></p>
-<ul>
-<li>[x] ADDED :new: Set server state to <code>OFFLINE</code> on shutdown (SIGTERM sent to PID 1)</li>
-<li>[x] LOGGING :speech_balloon: changed the step header prefix to <code>[*]</code></li>
-</ul>
-<p><strong>1.1.1</strong></p>
-<ul>
-<li>[x] LOGGING :speech_balloon: changed the step header prefix to <code>[o]</code></li>
-<li>[x] BUGFIX :beetle: fixed a permissions issue on boot.</li>
-</ul>
-<p><strong>1.1.0</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] CHANGED :tools: reworked the entire deployment flow for better permissions and deeper PEON integration</li>
-<li>[x] CHANGED :tools: PEON-specific files now live in <code>/home/steam/peon</code> and do not need multiple volume mounts.</li>
-<li>[x] ADDED :new: A container env var that links (if exists) the relevant save data to the <code>/home/steam/peon/download</code> directory.</li>
-</ul>
-<p><strong>1.0.6</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Set init scripts to run as root. Only the <code>server_start</code> script is run as <code>steam</code> user.</li>
-<li>[x] ADDED :new: Login banner</li>
-</ul>
-<p><strong>1.0.5</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Set default server save path to <code>/home/steam/data</code> to match most recipes.</li>
-</ul>
-<p><strong>1.0.3</strong></p>
-<ul>
-<li>[x] ADDED :new: Made <code>server_start</code> script generic (interpreter directive such as #!/bin/bash = bash script, etc.)</li>
-<li>[x] CHANGED :tools: Reworked the naming to allow for generic container use.</li>
-</ul>
-<p><strong>1.0.2</strong></p>
-<ul>
-<li>[x] ADDED :new: Init scripts to ensure the server is updated to the latest build on boot.</li>
-</ul>
-<p><strong>1.0.0</strong></p>
-<ul>
-<li>[x] INITIALISED :airplane: Initial commit</li>
-</ul>
-<hr />
+<p><strong>1.3.1</strong> — base image <code>dist-upgrade</code>d to Debian trixie stable (openssl,
+gnutls, krb5, curl security updates).</p>
+<p><strong>1.3.0</strong> — switched to debian-trixie base.</p>
+<p><strong>1.2.17</strong> — generic self-healing update flow: retries once after backing
+up and clearing stale <code>steamapps</code> metadata.</p>
+<p><strong>1.2.16</strong> — workaround for a broken Steam download cache; forces a
+re-validate on update mode.</p>
+<p><strong>1.2.15</strong> — built against the latest code release.</p>
+<p><strong>1.2.14</strong> — built against the latest code release.</p>
+<p><strong>1.2.13</strong> — build version removed; responsibility moved to the Orc.</p>
+<p><strong>1.2.12</strong> — build version in the API response; dynamic public IP
+detection.</p>
+<p><strong>1.2.10</strong> — updated OS/package combinations.</p>
+<p><strong>1.2.9</strong> — updated OS/package combinations.</p>
+<p><strong>1.2.8</strong> — fixed the <code>.initialized</code> flag.</p>
+<p><strong>1.2.7</strong> — added <code>LOG_PATH</code> environment variable for redirecting output
+to the Docker log.</p>
+<p><strong>1.2.6</strong> — rebuilt off the latest source image.</p>
+<p><strong>1.2.5</strong> — rebuilt off the latest source image.</p>
+<p><strong>1.2.4</strong> — added error details as a parameter into <code>init/shared</code>.</p>
+<p><strong>1.2.1</strong> — updated to the latest <code>steamcmd</code>.</p>
+<p><strong>1.2.0</strong> — Impact release. Reworked mount options; additional outputs to
+the state file; fails on a missing <code>/actions</code> folder.</p>
+<p><strong>1.1.4</strong> — maintenance release; rebuilt against the latest base software.</p>
+<p><strong>1.1.3</strong> — environment variable <code>STEAMID</code> renamed to <code>STEAM_ID</code>.</p>
+<p><strong>1.1.2</strong> — server state set to <code>OFFLINE</code> on shutdown; log step header
+prefix changed.</p>
+<p><strong>1.1.1</strong> — log step header prefix changed; fixed a boot permissions issue.</p>
+<p><strong>1.1.0</strong> — Impact release. Reworked the deployment flow for permissions
+and deeper PEON integration; PEON-specific files now live in
+<code>/home/steam/peon</code>; optional link of save data into the download directory.</p>
+<p><strong>1.0.6</strong> — init scripts run as root; only <code>server_start</code> runs as the
+<code>steam</code> user; login banner added.</p>
+<p><strong>1.0.5</strong> — default server save path set to <code>/home/steam/data</code>.</p>
+<p><strong>1.0.3</strong> — generic <code>server_start</code> script (interpreter directive);
+naming reworked for generic container use.</p>
+<p><strong>1.0.2</strong> — init scripts ensure the server updates on boot.</p>
+<p><strong>1.0.0</strong> — initial commit.</p>
 <h3 id="steamed-wine">Steamed Wine</h3>
-<p>A PEON implementation of vanilla <code>SteamCMD</code> with a <code>WINEHQ</code> implementation to support Windows native servers.</p>
-<p>Current builds track the Debian trixie package set.</p>
-<p><strong>1.3.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Switched to debian-trixie base</li>
-</ul>
-<p><strong>1.2.17</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a generic self-healing update flow that retries once after backing up and clearing stale <code>steamapps</code> metadata (<code>appmanifest_&lt;steam_id&gt;.acf</code>, <code>downloading</code>, <code>temp</code>).</li>
-</ul>
-<p><strong>1.2.16</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a work around for a broken steam download cache to force a re-validate on update mode.</li>
-</ul>
-<p><strong>1.2.15</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Built against latest code release</li>
-</ul>
-<p><strong>1.2.14</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Built against latest code release</li>
-</ul>
-<p><strong>1.2.13</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Build version removed, responsibility given to Orc.</li>
-</ul>
-<p><strong>1.2.12</strong></p>
-<ul>
-<li>[x] ADDED :new: Build version to API response</li>
-<li>[x] CHANGE :tools: Made public IP detection dynamic</li>
-</ul>
-<p><strong>1.2.10</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated to latest OS/package combinations.</li>
-</ul>
-<p><strong>1.2.9</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated to latest OS/package combinations.</li>
-</ul>
-<p><strong>1.2.8</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Fixed <code>.initialized</code> flag.</li>
-</ul>
-<p><strong>1.2.7</strong></p>
-<ul>
-<li>[x] ADDED :new: Added environment variable <code>LOG_PATH</code> for redirecting outputs to the docker log</li>
-</ul>
-<p><strong>1.2.6</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Rebuilt off of the latest available source image.</li>
-</ul>
-<p><strong>1.2.5</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Rebuilt off of the latest available source image.</li>
-<li>[x] ADDED :new: Packages <code>lib32gcc1-s1</code> and <code>libstdc++6</code> which should further enhance 32-bit application support.</li>
-</ul>
-<p><strong>1.2.4</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Added error details as a parameter into <code>/</code>init/shared`</li>
-</ul>
-<p><strong>1.2.1</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Updated to the latest version of <code>steamcmd</code></li>
-</ul>
-<p><strong>1.2.0</strong></p>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Reworked the container image to use less ambiguous mount options for files.</li>
-<li>[x] ADDED :new: Additional outputs to state file</li>
-<li>[x] ADDED :new: Fail on missing <code>/actions</code> folder (not being mounted)</li>
-</ul>
-<p><strong>1.1.4</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Maintenance release. Rebuilt image to latest base software release.</li>
-</ul>
-<p><strong>1.1.3</strong></p>
-<ul>
-<li>[x] CHANGED :tools: Changed environment variable <code>STEAMID</code> to <code>STEAM_ID</code> to match builder.</li>
-</ul>
-<p><strong>1.1.2</strong></p>
-<ul>
-<li>[x] ADDED :new: Set server state to <code>OFFLINE</code> on shutdown (SIGTERM sent to PID 1)</li>
-<li>[x] LOGGING :speech_balloon: changed the step header prefix to <code>[*]</code></li>
-</ul>
-<p><strong>1.1.1</strong></p>
-<ul>
-<li>[x] LOGGING :speech_balloon: changed the step header prefix to <code>[o]</code></li>
-<li>[x] BUGFIX :beetle: fixed a permissions issue on boot.</li>
-</ul>
-<p><strong>1.1.0</strong></p>
-<ul>
-<li>[ ] ADDED :new: Add init scripts to mirror changes to PEON</li>
-</ul>
-<p><strong>1.0.0</strong></p>
-<ul>
-<li>[x] ADDED :new: WINE deployed</li>
-<li>[x] TESTED :pencil: WINE with VRising server.</li>
-<li>[x] INITIALISED :airplane: Initial commit</li>
-</ul>
+<p>A PEON implementation of vanilla <code>SteamCMD</code> with WineHQ, supporting
+Windows-native servers. Current builds track the Debian trixie package
+set.</p>
+<p><strong>1.3.1</strong> — base image <code>dist-upgrade</code>d to Debian trixie stable;
+<code>winehq-stable</code> re-resolved to the latest (Wine 11.0).</p>
+<p><strong>1.3.0</strong> — switched to debian-trixie base.</p>
+<p><strong>1.2.17</strong> — generic self-healing update flow: retries once after backing
+up and clearing stale <code>steamapps</code> metadata.</p>
+<p><strong>1.2.16</strong> — workaround for a broken Steam download cache.</p>
+<p><strong>1.2.15</strong> — built against the latest code release.</p>
+<p><strong>1.2.14</strong> — built against the latest code release.</p>
+<p><strong>1.2.13</strong> — build version removed; responsibility moved to the Orc.</p>
+<p><strong>1.2.12</strong> — build version in the API response; dynamic public IP
+detection.</p>
+<p><strong>1.2.10</strong> — updated OS/package combinations.</p>
+<p><strong>1.2.9</strong> — updated OS/package combinations.</p>
+<p><strong>1.2.8</strong> — fixed the <code>.initialized</code> flag.</p>
+<p><strong>1.2.7</strong> — added <code>LOG_PATH</code> environment variable.</p>
+<p><strong>1.2.6</strong> — rebuilt off the latest source image.</p>
+<p><strong>1.2.5</strong> — rebuilt off the latest source image; added <code>lib32gcc-s1</code> and
+<code>libstdc++6</code> for 32-bit application support.</p>
+<p><strong>1.2.4</strong> — added error details as a parameter into <code>init/shared</code>.</p>
+<p><strong>1.2.1</strong> — updated to the latest <code>steamcmd</code>.</p>
+<p><strong>1.2.0</strong> — Impact release. Reworked mount options; additional state-file
+outputs; fails on a missing <code>/actions</code> folder.</p>
+<p><strong>1.1.4</strong> — maintenance release.</p>
+<p><strong>1.1.3</strong> — <code>STEAMID</code> renamed to <code>STEAM_ID</code>.</p>
+<p><strong>1.1.2</strong> — <code>OFFLINE</code> state on shutdown; log prefix changed.</p>
+<p><strong>1.1.1</strong> — log prefix changed; fixed a boot permissions issue.</p>
+<p><strong>1.1.0</strong> — planned: init scripts to mirror changes to PEON.</p>
+<p><strong>1.0.0</strong> — Wine deployed; tested with a V Rising server.</p>
 <h3 id="steamed-proton">Steamed Proton</h3>
-<p>A PEON implementation of vanilla <code>SteamCMD</code> with the Proton layer added to more closely mirror steams emulation layers.</p>
-<p>Current builds track the Debian trixie package set.</p>
-<p><strong>1.3.1</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Base image <code>dist-upgrade</code>d to current Debian trixie stable</li>
-<li>[x] CHANGE :tools: Moved to proton GE 11.7</li>
-</ul>
-<p><strong>1.3.0</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Switched to debian-trixie base</li>
-<li>[x] CHANGE :tools: Moved to proton GE 11.5</li>
-</ul>
-<p><strong>1.2.17</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a generic self-healing update flow that retries once after backing up and clearing stale <code>steamapps</code> metadata (<code>appmanifest_&lt;steam_id&gt;.acf</code>, <code>downloading</code>, <code>temp</code>).</li>
-</ul>
-<p><strong>1.2.16</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Added a work around for a broken steam download cache to force a re-validate on update mode.</li>
-</ul>
-<p><strong>1.2.15</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Change the version number to be in sync with the other steamcmd based builds</li>
-<li>[x] CHANGE :tools: Built against latest code release (GE's proton 10.32)</li>
-</ul>
-<p><strong>1.0.5</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated latest version of the Proton 10.12</li>
-</ul>
-<p><strong>1.0.4</strong></p>
-<ul>
-<li>[x] BUGFIX :beetle: Fixed a hard coded pathing issue for the Proton tools</li>
-</ul>
-<p><strong>1.0.3</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Updated latest version of the Proton 10.4</li>
-</ul>
-<p><strong>1.0.2</strong></p>
-<ul>
-<li>[x] CHANGE :tools: Build version removed, responsibility given to Orc.</li>
-</ul>
-<p><strong>1.0.1</strong></p>
-<ul>
-<li>[x] ADDED :new: Build version to API response</li>
-<li>[x] CHANGE :tools: Made public IP detection dynamic</li>
-</ul>
-<p><strong>1.0.0</strong></p>
-<ul>
-<li>[x] ADDED :new: Proton+WINE deployed</li>
-<li>[x] TESTED :pencil: Proton with Enshrouded server.</li>
-<li>[x] INITIALISED :airplane: Initial commit</li>
-</ul>
+<p>A PEON implementation of vanilla <code>SteamCMD</code> with the Proton layer, closer
+to Steam's emulation layers. Current builds track the Debian trixie
+package set.</p>
+<p><strong>1.3.1</strong> — base image <code>dist-upgrade</code>d to Debian trixie stable; moved to
+Proton GE 11.7.</p>
+<p><strong>1.3.0</strong> — switched to debian-trixie base; moved to Proton GE 11.5.</p>
+<p><strong>1.2.17</strong> — generic self-healing update flow.</p>
+<p><strong>1.2.16</strong> — workaround for a broken Steam download cache.</p>
+<p><strong>1.2.15</strong> — version number synchronised with the other steamcmd builds;
+built against the latest code release (Proton GE 10.32).</p>
+<p><strong>1.0.5</strong> — updated to Proton 10.12.</p>
+<p><strong>1.0.4</strong> — fixed a hard-coded pathing issue for the Proton tools.</p>
+<p><strong>1.0.3</strong> — updated to Proton 10.4.</p>
+<p><strong>1.0.2</strong> — build version removed; responsibility moved to the Orc.</p>
+<p><strong>1.0.1</strong> — build version in the API response; dynamic public IP
+detection.</p>
+<p><strong>1.0.0</strong> — Proton + Wine deployed; tested with an Enshrouded server.</p>
 
 
 
@@ -2332,6 +2148,8 @@
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

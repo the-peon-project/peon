@@ -1,34 +1,30 @@
 # Duke Nukem 3D (EDuke32)
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Duke Nukem 3D (EDuke32) game server.
 
 ![Duke Nukem 3D](../../images/game-logos/dukenukem.png)
 
 ## Official Documentation
 
-[EDuke32 Wiki](https://wiki.eduke32.com/wiki/Main_Page)
+- [EDuke32 wiki](https://wiki.eduke32.com/wiki/Main_Page)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem)
 
 ## Technical Details
 
-- **Container Image**: `umlatt/steamcmd`
-- **Steam App ID**: `434050`
-- **Default Port**: `23513/udp`
+- **Container image**: `umlatt/steamcmd`
+- **Steam app id**: `434050`
+- **Default port**: `23513/udp`
 - **Mode**: `steamcmd`
-- **Requires**: Legal copy of `DUKE3D.GRP` game data
+- **Requires**: a legal copy of `DUKE3D.GRP` game data
 
-## Features
+## Status
 
-- [ ] *None requested*
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released. No open feature requests.
 
 ## Credits
 
-This war plan was contributed by [dman1901](https://github.com/dman1901).
+This war plan was contributed by
+[dman1901](https://github.com/dman1901).

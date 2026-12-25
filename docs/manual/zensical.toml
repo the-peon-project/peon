@@ -4,14 +4,17 @@ site_url = "https://the-peon-project.github.io"
 repo_url = "https://github.com/the-peon-project"
 copyright = """&copy; 2024 <a href="https://github.com/the-peon-project" target="_blank" rel="noopener">The PEON Project</a>"""
 
+extra_css = ["stylesheets/peon.css"]
+extra_javascript = ["javascripts/peon.js"]
+
 nav = [
     {"Home" = "index.md"},
-    {"🚀 Quick Start" = [
+    {"Quick Start" = [
         {"Getting Started" = "quick-start/index.md"},
         {"Installation" = "quick-start/installation.md"},
         {"First Server" = "quick-start/first-server.md"},
     ]},
-    {"📖 User Guide" = [
+    {"User Guide" = [
         {"Overview" = "guides/index.md"},
         {"Discord Bot" = "guides/50_bot_discord.md"},
         {"REST API" = "guides/02_rest_api.md"},
@@ -33,8 +36,8 @@ nav = [
             {"Starbound" = "guides/games/starbound.md"},
         ]},
     ]},
-    {"🎮 Games" = "games.md"},
-    {"🛠️ Development" = [
+    {"Games" = "games.md"},
+    {"Development" = [
         {"Overview" = "development/index.md"},
         {"Architecture" = "development/00_peon.md"},
         {"Orchestrator" = "development/01_orchestrator.md"},
@@ -61,12 +64,12 @@ nav = [
             {"V Rising" = "development/games/vrising.md"},
         ]},
     ]},
-    {"🔗 API Reference" = [
+    {"API Reference" = [
         {"REST API" = "api/index.md"},
     ]},
-    {"❓ FAQ" = "faq.md"},
-    {"ℹ️ About" = "about.md"},
-    {"🆘 Support" = [
+    {"FAQ" = "faq.md"},
+    {"About" = "about.md"},
+    {"Support" = [
         {"Discord" = "https://discord.gg/KJFVyayH8g"},
         {"GitHub Issues" = "https://github.com/the-peon-project/peon/issues"},
     ]},

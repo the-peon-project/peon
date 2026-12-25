@@ -1,0 +1,146 @@
+/* ============================================================================
+   PEON theme extras — subtle game-like micro-interactions.
+   Loaded after the theme stylesheet. All motion is decorative: it degrades
+   gracefully and is disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --peon-green: 102, 187, 106;     /* #66bb6a — material green lighten-1 */
+  --peon-green-deep: 56, 142, 60;  /* #388e3c */
+}
+
+/* --- Themed scrollbar ----------------------------------------------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--peon-green), 0.30);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--peon-green), 0.55); }
+
+/* --- Text selection -------------------------------------------------------- */
+::selection { background: rgba(var(--peon-green), 0.35); }
+
+/* --- Page entrance: staggered rise (replays on instant-navigation swaps) --- */
+@keyframes peon-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.md-content h2 { animation: peon-rise 0.45s ease backwards; }
+.md-content h2:nth-of-type(1) { animation-delay: 0.04s; }
+.md-content h2:nth-of-type(2) { animation-delay: 0.09s; }
+.md-content h2:nth-of-type(3) { animation-delay: 0.14s; }
+.md-content h2:nth-of-type(4) { animation-delay: 0.19s; }
+.md-content h2:nth-of-type(5) { animation-delay: 0.24s; }
+.md-content h2:nth-of-type(n+6) { animation-delay: 0.29s; }
+.md-content table,
+.md-content .admonition,
+.md-content blockquote { animation: peon-rise 0.45s ease 0.12s backwards; }
+
+/* --- H1 glow ---------------------------------------------------------------- */
+.md-content h1 { text-shadow: 0 0 28px rgba(var(--peon-green), 0.28); }
+
+/* --- PEON logo pulse (home / about hero) ------------------------------------ */
+@keyframes peon-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(var(--peon-green), 0.20)); }
+  50%      { filter: drop-shadow(0 0 20px rgba(var(--peon-green), 0.55)); }
+}
+.md-content img[src*="PEON_L2R_large"],
+.md-content img[src*="PEON_R2L_medium"] {
+  animation: peon-pulse 4.5s ease-in-out infinite;
+}
+
+/* --- Links: glow on hover ---------------------------------------------------- */
+.md-content a { transition: text-shadow 0.2s ease, color 0.2s ease; }
+.md-content a:hover { text-shadow: 0 0 9px rgba(var(--peon-green), 0.55); }
+
+/* --- Badge / icon images: gentle lift ---------------------------------------- */
+.md-content a img { transition: transform 0.2s ease, filter 0.2s ease; }
+.md-content a img:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 4px 10px rgba(var(--peon-green), 0.35));
+}
+
+/* --- Tables: themed header + row highlight ----------------------------------- */
+.md-content th { background: rgba(var(--peon-green), 0.07); }
+.md-content tbody tr { transition: background 0.15s ease; }
+.md-content tbody tr:hover { background: rgba(var(--peon-green), 0.08); }
+
+/* --- Admonitions: hover glow + lift ------------------------------------------- */
+.md-content .admonition { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.md-content .admonition:hover {
+  box-shadow: 0 6px 22px rgba(var(--peon-green), 0.16);
+  transform: translateY(-1px);
+}
+
+/* --- Code blocks: hover border glow ------------------------------------------- */
+.md-content .highlight {
+  transition: box-shadow 0.25s ease;
+  border-radius: 6px;
+}
+.md-content .highlight:hover {
+  box-shadow: 0 0 0 1px rgba(var(--peon-green), 0.35),
+              0 4px 18px rgba(var(--peon-green), 0.12);
+}
+
+/* --- Blockquotes: orcish scroll panels (peon quotes) ---------------------------
+   Selector matches the theme's [dir=ltr] .md-typeset blockquote specificity
+   (0,2,1) and wins on source order, since extra_css loads after the theme. */
+.md-content blockquote,
+.md-content .md-typeset blockquote {
+  border-left: 3px solid rgba(var(--peon-green), 0.65);
+  background: linear-gradient(90deg, rgba(var(--peon-green), 0.08), transparent 75%);
+  padding: 0.55em 1em;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+/* --- Navigation: hover + active glow ------------------------------------------ */
+.md-nav__link { transition: text-shadow 0.2s ease, color 0.2s ease; }
+.md-nav__link:hover { text-shadow: 0 0 7px rgba(var(--peon-green), 0.45); }
+.md-nav__link--active { text-shadow: 0 0 8px rgba(var(--peon-green), 0.40); }
+
+/* --- Search input focus glow ---------------------------------------------------- */
+.md-search__input:focus { box-shadow: 0 0 0 2px rgba(var(--peon-green), 0.35); }
+
+/* --- Konami toast ---------------------------------------------------------------- */
+.peon-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  max-width: 320px;
+  padding: 12px 18px;
+  background: rgba(27, 46, 28, 0.95);
+  color: #d7ecd9;
+  border: 1px solid rgba(var(--peon-green), 0.55);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(var(--peon-green), 0.25);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  animation: peon-toast-in 0.3s ease;
+}
+@keyframes peon-toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Light-mode tuning ----------------------------------------------------------- */
+[data-md-color-scheme="default"] .md-content h1 {
+  text-shadow: 0 0 24px rgba(var(--peon-green-deep), 0.18);
+}
+[data-md-color-scheme="default"] .md-content th {
+  background: rgba(var(--peon-green-deep), 0.06);
+}
+
+/* --- Reduced motion: collapse all animation --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

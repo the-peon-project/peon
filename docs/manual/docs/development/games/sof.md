@@ -1,23 +1,18 @@
 # Sons of the Forest
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Sons of the Forest game server.
 
 ![SOF](../../images/game-logos/sof.png)
 
 ## Official Documentation
 
-[Source Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2993525398)
+- [Dedicated server guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2993525398)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/sof)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/sof)
 
-## Features
+## Status
 
-- [ ] ADDED :new: Advanced server customization enabled (get/put config files in place)
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] ADDED :new: Basic server customization enabled (environment variables)
-- [x] INITIALISED :airplane: Initial build.
+Released. Basic customization (environment variables) is supported;
+config-file customization (get/put) is not yet implemented.

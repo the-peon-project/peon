@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../../" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1106,12 +1108,12 @@
   <a href="#before-you-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Before you start
+        Before You Start
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Before you start">
+    <nav class="md-nav" aria-label="Before You Start">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1173,7 +1175,7 @@
   <a href="#stand-alone-mode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Stand-alone mode
+        Stand-Alone Mode
       </span>
     </span>
   </a>
@@ -1350,7 +1352,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1419,7 +1421,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1478,7 +1480,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1508,7 +1510,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1534,7 +1536,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1587,7 +1589,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1668,7 +1670,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -1748,21 +1750,25 @@
 
 <h1 id="duke-nukem-3d-eduke32">Duke Nukem 3D (EDuke32)</h1>
 <p><img alt="Duke Nukem 3D" src="../../../images/game-logos/dukenukem.png" /></p>
-<h2 id="before-you-start">Before you start</h2>
+<h2 id="before-you-start">Before You Start</h2>
 <h3 id="game-data-required">Game Data Required</h3>
-<p>You <strong>must</strong> provide a legal copy of <code>DUKE3D.GRP</code> from your Duke Nukem 3D installation. Place it in the server's <code>data/</code> directory before starting.</p>
-<p>You can obtain <code>DUKE3D.GRP</code> from:</p>
+<p>You <strong>must</strong> provide a legal copy of <code>DUKE3D.GRP</code> from your Duke Nukem 3D
+installation and place it in the server's <code>data/</code> directory before
+starting. You can obtain <code>DUKE3D.GRP</code> from:</p>
 <ul>
 <li><a href="https://store.steampowered.com/app/434050/">Duke Nukem 3D: 20th Anniversary World Tour</a> on Steam</li>
 <li>An original Duke Nukem 3D CD-ROM</li>
 </ul>
 <p>!!! warning "Legal Requirement"
-    A legitimate copy of <code>DUKE3D.GRP</code> is required. The server will not start without it.</p>
+    A legitimate copy of <code>DUKE3D.GRP</code> is required. The server will not
+    start without it.</p>
 <h3 id="multiplayer-notes">Multiplayer Notes</h3>
 <ul>
-<li>EDuke32 multiplayer is considered <strong>experimental</strong>. Network propagation of destructible walls and doors may not work perfectly.</li>
-<li>Default port is <strong>23513/udp</strong>.</li>
-<li>Clients must connect using <a href="https://www.eduke32.com/">EDuke32</a> with matching game data.</li>
+<li>EDuke32 multiplayer is <strong>experimental</strong>; network propagation of
+  destructible walls and doors may not work perfectly.</li>
+<li>The default port is <strong>23513/udp</strong>.</li>
+<li>Clients must connect using <a href="https://www.eduke32.com/">EDuke32</a> with
+  matching game data.</li>
 </ul>
 <h2 id="configuration">Configuration</h2>
 <h3 id="environment-variables">Environment Variables</h3>
@@ -1797,20 +1803,20 @@
 </tr>
 </tbody>
 </table>
-<h2 id="stand-alone-mode">Stand-alone mode</h2>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem#Guide">Guide on GitHub</a></p>
-<blockquote>
-<p>Or... just use PEON. It should do all the heavy lifting for you.</p>
-</blockquote>
+<h2 id="stand-alone-mode">Stand-Alone Mode</h2>
+<p>The recipe can be used without the rest of PEON:
+<a href="https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem#guide">stand-alone guide</a>.
+Deploying through PEON handles the setup for you.</p>
 <h2 id="links">Links</h2>
-<p>If you want to dig a bit deeper, here are the links:</p>
 <ul>
-<li><a href="../../../development/games/dukenukem/">Development Docs</a></li>
-<li><a href="https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem">GitHub Project</a></li>
-<li><a href="https://www.eduke32.com/">EDuke32 Official Site</a></li>
+<li><a href="../../../development/games/dukenukem/">Development docs</a></li>
+<li><a href="https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem">GitHub project</a></li>
+<li><a href="https://www.eduke32.com/">EDuke32 official site</a></li>
 </ul>
 <h2 id="credits">Credits</h2>
-<p>This war plan was contributed by <a href="https://github.com/dman1901">dman1901</a>. Thank you for your contribution to the PEON project! :tada:</p>
+<p>This war plan was contributed by
+<a href="https://github.com/dman1901">dman1901</a>. Thank you for your contribution
+to the PEON project.</p>
 
 
 
@@ -1945,6 +1951,8 @@
     
     
       <script src="../../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../../javascripts/peon.js"></script>
       
     
   </body>

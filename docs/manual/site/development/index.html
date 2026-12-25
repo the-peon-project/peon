@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="././" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1466,7 +1468,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1496,7 +1498,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1522,7 +1524,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1575,7 +1577,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1666,7 +1668,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1688,513 +1690,147 @@
   
 
 
-<h1 id="developer-documentation">🛠️ Developer Documentation</h1>
-<p>Complete development guide for contributing to and extending the PEON project.</p>
-<p>!!! info "Developer Community"
-    Join our <a href="https://discord.com/invite/KJFVyayH8g">Discord development channel</a> for real-time collaboration and support!</p>
-<h2 id="quick-start-for-developers">🚀 Quick Start for Developers</h2>
-<h3 id="development-environment-setup">Development Environment Setup</h3>
-<ol>
-<li>
-<p><strong>Clone the repository</strong>
-   <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
-<span class="nb">cd</span><span class="w"> </span>peon
-</code></pre></div></p>
-</li>
-<li>
-<p><strong>Install dependencies</strong>
-   <div class="highlight"><pre><span></span><code><span class="c1"># Docker and Docker Compose required</span>
-sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>docker.io<span class="w"> </span>docker-compose<span class="w"> </span>git
-
-<span class="c1"># Add user to docker group</span>
-sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
-</code></pre></div></p>
-</li>
-<li>
-<p><strong>Start development environment</strong>
-   <div class="highlight"><pre><span></span><code><span class="c1"># Deploy PEON stack</span>
-./deploy_peon.sh
-
-<span class="c1"># Verify installation</span>
-docker<span class="w"> </span>ps
-</code></pre></div></p>
-</li>
-<li>
-<p><strong>Access development tools</strong></p>
-</li>
-<li><strong>Orchestrator API</strong>: <code>http://localhost:5000</code></li>
-<li><strong>Web UI</strong>: <code>http://localhost:3000</code>  </li>
-<li><strong>Documentation</strong>: <code>http://localhost:8000</code></li>
-</ol>
-<h3 id="first-contribution">First Contribution</h3>
-<ol>
-<li><strong><a href="00_peon/">Architecture Overview</a></strong> - Understand the system design</li>
-<li><strong><a href="01_orchestrator/">Local Development</a></strong> - Set up your environment  </li>
-<li><strong><a href="../api/">API Development</a></strong> - Work with the REST API</li>
-<li><strong><a href="50_bot_discord/">Discord Bot</a></strong> - Extend Discord functionality</li>
-<li><strong><a href="../guides/games/">Game Integration</a></strong> - Add new game support</li>
-</ol>
-<h2 id="system-architecture">📐 System Architecture</h2>
-<p>PEON uses a modular microservices architecture designed for scalability and maintainability.</p>
-<p><img alt="PEON Architecture" src="../images/diagrams/architecture_master.png" /></p>
-<h3 id="core-components">Core Components</h3>
+<h1 id="development">Development</h1>
+<p>Guide to the PEON codebase: architecture, components, and contributing.</p>
+<h2 id="repository-layout">Repository Layout</h2>
+<p>PEON is developed as a monorepo at
+<a href="https://github.com/the-peon-project/peon">github.com/the-peon-project/peon</a>:</p>
 <table>
 <thead>
 <tr>
-<th>Component</th>
-<th>Purpose</th>
-<th>Technology</th>
+<th>Path</th>
+<th>Contents</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong><a href="01_orchestrator/">Orchestrator</a></strong></td>
-<td>Core API and server management</td>
-<td>Python, FastAPI</td>
+<td><code>services/orc</code></td>
+<td>Orchestrator — the core API service (Python, FastAPI)</td>
 </tr>
 <tr>
-<td><strong><a href="50_bot_discord/">Discord Bot</a></strong></td>
-<td>User interface and notifications</td>
-<td>Python, Discord.py v2</td>
+<td><code>services/webui</code></td>
+<td>Web dashboard (FastAPI backend, React frontend)</td>
 </tr>
 <tr>
-<td><strong><a href="04_webui/">Web UI</a></strong></td>
-<td>Browser-based management console</td>
-<td>FastAPI, React, nginx</td>
+<td><code>services/bot-discord</code></td>
+<td>Discord bot (Python, discord.py v2)</td>
 </tr>
 <tr>
-<td><strong><a href="02_wartable/">War Table</a></strong></td>
-<td>Shared services and infrastructure</td>
-<td>Docker, Docker Compose</td>
+<td><code>cli</code></td>
+<td>Host administration CLI (Bash)</td>
 </tr>
 <tr>
-<td><strong><a href="../guides/games/">War Plans</a></strong></td>
-<td>Game server configurations</td>
-<td>JSON, Shell scripts</td>
+<td><code>warplans</code></td>
+<td>Game server recipes</td>
+</tr>
+<tr>
+<td><code>wartable</code></td>
+<td>Shared container images and tooling</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td>This documentation (built with Zensical)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="communication-flow">Communication Flow</h3>
+<h2 id="architecture">Architecture</h2>
+<p><img alt="PEON Architecture" src="../images/diagrams/architecture_master.png" /></p>
+<p>Every game server operation goes through the orchestrator's REST API. The
+Discord bot, web dashboard and CLI are clients of that API; the
+orchestrator drives Docker to create and manage game server containers,
+built on War Table images from War Plan recipes.</p>
+<p>Component pages:</p>
 <ul>
-<li><strong>🟠 REST API</strong> - HTTP/JSON communication between components</li>
-<li><strong>🔴 Docker Socket</strong> - Container management and monitoring  </li>
-<li><strong>🟢 Discord Gateway</strong> - Real-time Discord integration</li>
-<li><strong>🔵 WebSocket</strong> - Live updates in web interface</li>
+<li><a href="00_peon/">Architecture overview</a></li>
+<li><a href="01_orchestrator/">Orchestrator</a></li>
+<li><a href="02_wartable/">War Table</a></li>
+<li><a href="03_warplans/">War Plans</a></li>
+<li><a href="04_webui/">Web UI</a></li>
+<li><a href="05_cli/">CLI</a></li>
+<li><a href="50_bot_discord/">Discord Bot</a></li>
 </ul>
-<h2 id="development-guides">🏗️ Development Guides</h2>
-<h3 id="backend-development">Backend Development</h3>
-<h4 id="core-services">Core Services</h4>
-<ul>
-<li><strong><a href="01_orchestrator/">Orchestrator Development</a></strong> - Main API service</li>
-<li><strong><a href="02_wartable/">War Table Services</a></strong> - Shared infrastructure</li>
-<li><strong><a href="../api/">Authentication &amp; Security</a></strong> - API security implementation</li>
-</ul>
-<h4 id="integration-development">Integration Development</h4>
-<ul>
-<li><strong><a href="50_bot_discord/">Discord Bot Extensions</a></strong> - Add new Discord commands</li>
-<li><strong><a href="04_webui/">Web UI Features</a></strong> - Browser interface development</li>
-<li><strong><a href="../api/#webhooks">Webhook System</a></strong> - External service integration</li>
-</ul>
-<h3 id="frontend-development">Frontend Development</h3>
-<h4 id="user-interfaces">User Interfaces</h4>
-<ul>
-<li><strong><a href="50_bot_discord/">Discord Bot UI</a></strong> - Slash commands and interactions</li>
-<li><strong><a href="04_webui/">Web Dashboard</a></strong> - Browser-based management</li>
-<li><strong><a href="../api/">API Documentation</a></strong> - Developer-facing docs</li>
-</ul>
-<h4 id="game-integration">Game Integration</h4>
-<ul>
-<li><strong><a href="../guides/games/">War Plan Creation</a></strong> - New game server recipes  </li>
-<li><strong><a href="02_wartable/">Container Images</a></strong> - Custom game containers</li>
-<li><strong><a href="../api/#game-catalog">Configuration Schemas</a></strong> - Game-specific settings</li>
-</ul>
-<h2 id="development-tools">🔧 Development Tools</h2>
-<h3 id="code-quality">Code Quality</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Python linting and formatting</span>
-pip<span class="w"> </span>install<span class="w"> </span>black<span class="w"> </span>flake8<span class="w"> </span>mypy
-black<span class="w"> </span>.<span class="w"> </span>--check
-flake8<span class="w"> </span>.
-mypy<span class="w"> </span>.
-
-<span class="c1"># JavaScript/TypeScript (Web UI)</span>
-npm<span class="w"> </span>install<span class="w"> </span>eslint<span class="w"> </span>prettier
-npm<span class="w"> </span>run<span class="w"> </span>lint
-npm<span class="w"> </span>run<span class="w"> </span>format
-</code></pre></div>
-<h3 id="testing-framework">Testing Framework</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Unit tests</span>
-python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/
-
-<span class="c1"># Integration tests  </span>
-python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/integration/
-
-<span class="c1"># End-to-end tests</span>
-python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/e2e/
-</code></pre></div>
-<h3 id="debugging-tools">Debugging Tools</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Enable debug mode</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PEON_DEBUG</span><span class="o">=</span><span class="nb">true</span>
-
-<span class="c1"># View logs</span>
-docker<span class="w"> </span>logs<span class="w"> </span>peon.orc
-docker<span class="w"> </span>logs<span class="w"> </span>peon.bot.discord
-
-<span class="c1"># Interactive debugging</span>
-python<span class="w"> </span>-m<span class="w"> </span>pdb<span class="w"> </span>app/main.py
-</code></pre></div>
-<h2 id="code-standards">📚 Code Standards</h2>
-<h3 id="python-style-guide">Python Style Guide</h3>
-<ul>
-<li><strong>PEP 8</strong> compliance with 88-character line limit</li>
-<li><strong>Type hints</strong> required for all public functions</li>
-<li><strong>Docstrings</strong> following Google style</li>
-<li><strong>Error handling</strong> with custom exception classes</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-
-<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">ServerNotFoundError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Raised when specified server cannot be found."""</span>
-    <span class="k">pass</span>
-
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_server</span><span class="p">(</span><span class="n">server_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">GameServer</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Retrieve server by ID.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        server_id: Unique server identifier</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        GameServer instance or None if not found</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ServerNotFoundError: If server doesn't exist</span>
-<span class="sd">    """</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="k">await</span> <span class="n">db</span><span class="o">.</span><span class="n">get_server</span><span class="p">(</span><span class="n">server_id</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Server not found: </span><span class="si">{</span><span class="n">server_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ServerNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Server </span><span class="si">{</span><span class="n">server_id</span><span class="si">}</span><span class="s2"> not found"</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="git-workflow">Git Workflow</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Feature development</span>
-git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature/discord-slash-commands
-git<span class="w"> </span>add<span class="w"> </span>.
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: add server management slash commands"</span>
-git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature/discord-slash-commands
-
-<span class="c1"># Create pull request via GitHub</span>
-<span class="c1"># Automated testing runs on PR creation</span>
-</code></pre></div>
-<h3 id="commit-message-format">Commit Message Format</h3>
-<div class="highlight"><pre><span></span><code>type(scope): brief description
-
-[optional body]
-
-[optional footer]
-</code></pre></div>
-<p><strong>Types:</strong> <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>test</code>, <code>chore</code><br />
-<strong>Scopes:</strong> <code>api</code>, <code>discord</code>, <code>webui</code>, <code>docs</code>, <code>tests</code></p>
-<h2 id="game-development">🎮 Game Development</h2>
-<h3 id="adding-new-games">Adding New Games</h3>
-<ol>
-<li><strong>Research requirements</strong></li>
-<li>Server software and dependencies</li>
-<li>Configuration options and defaults</li>
-<li>Network ports and protocols</li>
-<li>
-<p>Resource requirements</p>
-</li>
-<li>
-<p><strong>Create war plan</strong>
-   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>peon/warplans
-mkdir<span class="w"> </span>my-game
-cp<span class="w"> </span>template/plan.json<span class="w"> </span>my-game/
-<span class="c1"># Edit configuration</span>
-</code></pre></div></p>
-</li>
-<li>
-<p><strong>Test deployment</strong>
-   <div class="highlight"><pre><span></span><code><span class="c1"># Local testing</span>
+<h2 id="development-environment">Development Environment</h2>
+<p>Docker and Docker Compose are required. Clone the repository and deploy the
+stack:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
+<span class="nb">cd</span><span class="w"> </span>peon
 ./deploy_peon.sh
-
-<span class="c1"># Create test server via API</span>
-curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>localhost:5000/api/v1/servers<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name":"test","game":"my-game"}'</span>
-</code></pre></div></p>
-</li>
-<li>
-<p><strong>Submit for review</strong>
-   <div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>warplans/my-game/
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: add support for My Game"</span>
-git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature/my-game-support
-</code></pre></div></p>
-</li>
+</code></pre></div>
+<p>Then access the services:</p>
+<ul>
+<li>Orchestrator API: <code>http://localhost:5000</code> (OpenAPI docs at <code>/docs</code>)</li>
+<li>Web UI: <code>http://localhost</code> (port per <code>PEON_WEBUI_HOST_PORT</code>, default 80)</li>
+<li>Documentation container: port 8000, when enabled with <code>--documentation</code></li>
+</ul>
+<p>For per-service source development, see the component pages above.</p>
+<h2 id="testing">Testing</h2>
+<p>The orchestrator ships a committed pytest suite (<code>services/orc/tests/</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>services/orc
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/
+</code></pre></div>
+<h2 id="code-standards">Code Standards</h2>
+<ul>
+<li>Python follows PEP 8, with type hints on public functions and
+  Google-style docstrings.</li>
+<li>Commit messages use the <code>type(scope): description</code> form, e.g.
+  <code>feat(api): add server update modes</code>.</li>
+<li>Changelog entries on the component pages use the prefixes Added,
+  Changed, Fixed and Removed.</li>
+</ul>
+<h2 id="contributing">Contributing</h2>
+<ol>
+<li>Join the conversation on <a href="https://discord.gg/KJFVyayH8g">Discord</a> or
+   <a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a>.</li>
+<li>Pick an issue, or open one first for larger changes.</li>
+<li>Create a feature branch, make the change, and test it.</li>
+<li>Open a pull request with a clear description of what and why.</li>
 </ol>
-<h3 id="container-development">Container Development</h3>
-<p>Custom game containers for complex deployments:</p>
-<div class="highlight"><pre><span></span><code><span class="c"># Example game server container</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:20.04</span>
-
-<span class="c"># Install game server</span>
-<span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>game-server-package<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
-
-<span class="c"># Configure server</span>
-<span class="k">COPY</span><span class="w"> </span>config/<span class="w"> </span>/opt/gameserver/config/
-<span class="k">COPY</span><span class="w"> </span>entrypoint.sh<span class="w"> </span>/entrypoint.sh
-
-<span class="k">EXPOSE</span><span class="w"> </span><span class="s">7777/udp</span>
-<span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"/entrypoint.sh"</span><span class="p">]</span>
-</code></pre></div>
-<h2 id="testing-strategy">🧪 Testing Strategy</h2>
-<h3 id="unit-testing">Unit Testing</h3>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">app.services</span><span class="w"> </span><span class="kn">import</span> <span class="n">GameServerService</span>
-
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">server_service</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">GameServerService</span><span class="p">()</span>
-
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_create_server</span><span class="p">(</span><span class="n">server_service</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Test server creation with valid parameters."""</span>
-    <span class="n">server</span> <span class="o">=</span> <span class="k">await</span> <span class="n">server_service</span><span class="o">.</span><span class="n">create_server</span><span class="p">(</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"test-server"</span><span class="p">,</span>
-        <span class="n">game</span><span class="o">=</span><span class="s2">"valheim"</span>
-    <span class="p">)</span>
-
-    <span class="k">assert</span> <span class="n">server</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"test-server"</span>
-    <span class="k">assert</span> <span class="n">server</span><span class="o">.</span><span class="n">game</span> <span class="o">==</span> <span class="s2">"valheim"</span>
-    <span class="k">assert</span> <span class="n">server</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"creating"</span>
-</code></pre></div>
-<h3 id="integration-testing">Integration Testing</h3>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_api_server_lifecycle</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">"""Test complete server creation, start, stop cycle."""</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:5000"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="c1"># Create server</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/api/v1/servers"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"integration-test"</span><span class="p">,</span>
-            <span class="s2">"game"</span><span class="p">:</span> <span class="s2">"valheim"</span>
-        <span class="p">})</span>
-        <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">201</span>
-        <span class="n">server_id</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"id"</span><span class="p">]</span>
-
-        <span class="c1"># Start server</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/v1/servers/</span><span class="si">{</span><span class="n">server_id</span><span class="si">}</span><span class="s2">/start"</span><span class="p">)</span>
-        <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span>
-
-        <span class="c1"># Stop server</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"/api/v1/servers/</span><span class="si">{</span><span class="n">server_id</span><span class="si">}</span><span class="s2">/stop"</span><span class="p">)</span>
-        <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span>
-</code></pre></div>
-<h2 id="reference-materials">📖 Reference Materials</h2>
-<h3 id="terms-definitions">Terms &amp; Definitions</h3>
+<p>Useful contribution areas: bug fixes, new game plans
+(see <a href="games/">game server development</a>), features, and
+documentation.</p>
+<h2 id="terminology">Terminology</h2>
 <table>
 <thead>
 <tr>
 <th>Term</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Orchestrator</strong></td>
-<td>Core API service managing game servers</td>
-</tr>
-<tr>
-<td><strong>War Table</strong></td>
-<td>Shared infrastructure and container services</td>
-</tr>
-<tr>
-<td><strong>War Plan</strong></td>
-<td>Game server configuration and deployment recipe</td>
-</tr>
-<tr>
-<td><strong>Web UI</strong></td>
-<td>Browser-based management interface</td>
-</tr>
-<tr>
-<td><strong>War Camp</strong></td>
-<td>Docker host running PEON services</td>
-</tr>
-<tr>
-<td><strong>War Chief</strong></td>
-<td>Multi-cluster management component</td>
-</tr>
-</tbody>
-</table>
-<h3 id="development-symbols">Development Symbols</h3>
-<p>Used throughout changelogs and documentation:</p>
-<table>
-<thead>
-<tr>
-<th>Symbol</th>
 <th>Meaning</th>
-<th>Usage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>:zap:</td>
-<td><strong>Impact Release</strong></td>
-<td>Breaking changes across multiple components</td>
+<td>War Party</td>
+<td>The host server where game servers are deployed</td>
 </tr>
 <tr>
-<td>:airplane:</td>
-<td><strong>Project Init</strong></td>
-<td>New project or major component added</td>
+<td>War Camp</td>
+<td>A containerized game server</td>
 </tr>
 <tr>
-<td>:new:</td>
-<td><strong>Feature Added</strong></td>
-<td>New functionality implemented</td>
+<td>War Plan</td>
+<td>The recipe used to deploy a game server</td>
 </tr>
 <tr>
-<td>:bug:</td>
-<td><strong>Bug Fixed</strong></td>
-<td>Issue resolved</td>
+<td>Orc</td>
+<td>The orchestrator service</td>
 </tr>
 <tr>
-<td>:books:</td>
-<td><strong>Documentation</strong></td>
-<td>Docs updated or improved</td>
-</tr>
-<tr>
-<td>:art:</td>
-<td><strong>Code Quality</strong></td>
-<td>Refactoring, performance, or style improvements</td>
+<td>War Table</td>
+<td>The shared container tooling that game servers run on</td>
 </tr>
 </tbody>
 </table>
-<h3 id="api-versioning">API Versioning</h3>
-<table>
-<thead>
-<tr>
-<th>Version</th>
-<th>Status</th>
-<th>Features</th>
-<th>End of Life</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>v1.0</strong></td>
-<td>Stable</td>
-<td>Basic server management</td>
-<td>Active</td>
-</tr>
-<tr>
-<td><strong>v1.1</strong></td>
-<td>Beta</td>
-<td>Advanced monitoring</td>
-<td>2024 Q2</td>
-</tr>
-<tr>
-<td><strong>v2.0</strong></td>
-<td>Planning</td>
-<td>Multi-cluster support</td>
-<td>2024 Q3</td>
-</tr>
-</tbody>
-</table>
-<h2 id="contributing">🤝 Contributing</h2>
-<h3 id="development-process">Development Process</h3>
-<ol>
-<li><strong>Join the community</strong> - <a href="https://discord.com/invite/KJFVyayH8g">Discord development channel</a></li>
-<li><strong>Pick an issue</strong> - Check <a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a></li>
-<li><strong>Set up environment</strong> - Follow <a href="#development-environment-setup">development setup</a></li>
-<li><strong>Create feature branch</strong> - Use descriptive branch names</li>
-<li><strong>Write tests</strong> - Maintain high code coverage  </li>
-<li><strong>Submit PR</strong> - Include detailed description and testing notes</li>
-<li><strong>Code review</strong> - Collaborate with maintainers</li>
-<li><strong>Deploy and celebrate</strong> 🎉</li>
-</ol>
-<h3 id="contribution-types">Contribution Types</h3>
-<table>
-<thead>
-<tr>
-<th>Type</th>
-<th>Examples</th>
-<th>Getting Started</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Bug Fixes</strong></td>
-<td>Fix API errors, UI issues</td>
-<td><a href="https://github.com/the-peon-project/peon/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Good First Issues</a></td>
-</tr>
-<tr>
-<td><strong>New Games</strong></td>
-<td>Add game server support</td>
-<td><a href="../guides/games/">War Plan Guide</a></td>
-</tr>
-<tr>
-<td><strong>Features</strong></td>
-<td>Discord commands, API endpoints</td>
-<td><a href="https://github.com/the-peon-project/peon/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement">Feature Requests</a></td>
-</tr>
-<tr>
-<td><strong>Documentation</strong></td>
-<td>Guides, API docs, tutorials</td>
-<td><a href="https://github.com/the-peon-project/peon/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation">Doc Issues</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="recognition">Recognition</h3>
-<p>Active contributors receive:
-- <strong>GitHub contributor badge</strong><br />
-- <strong>Discord contributor role</strong>
-- <strong>Special thanks in releases</strong>
-- <strong>Priority support</strong> for their projects</p>
-<h2 id="development-support">🆘 Development Support</h2>
-<h3 id="getting-help">Getting Help</h3>
+<h2 id="changelog-conventions">Changelog Conventions</h2>
+<p>Component pages record releases with these prefixes:</p>
 <ul>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Discord #dev-support</a></strong> - Real-time help</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/discussions">GitHub Discussions</a></strong> - Architecture questions</li>
-<li><strong><a href="https://stackoverflow.com/questions/tagged/peon">Stack Overflow</a></strong> - Code-specific questions</li>
+<li><strong>Added</strong> — new functionality</li>
+<li><strong>Changed</strong> — modification to existing behaviour or architecture</li>
+<li><strong>Fixed</strong> — bug resolved</li>
+<li><strong>Removed</strong> — something cut from the codebase</li>
+<li><strong>Security</strong>, <strong>Logging</strong>, <strong>Tested</strong> — as the names suggest</li>
 </ul>
-<h3 id="useful-resources">Useful Resources</h3>
-<ul>
-<li><strong><a href="https://github.com/the-peon-project/peon/wiki">Development Wiki</a></strong> - Additional guides</li>
-<li><strong><a href="../api/">API Reference</a></strong> - Complete API documentation  </li>
-<li><strong><a href="https://discordpy.readthedocs.io/">Discord.py Documentation</a></strong> - Discord bot framework</li>
-<li><strong><a href="https://docs.docker.com/">Docker Documentation</a></strong> - Container development</li>
-</ul>
-<hr />
-<p>Ready to contribute? <strong><a href="#development-environment-setup">Set up your development environment →</a></strong>
-| CHANGED | :tools: <code>:tools:</code> | When a modification to the existing codebase/architecture has been carried out |
-| OPTIMISED | :alarm_clock: <code>:alarm_clock:</code> | When a portion of the codebase has been improved visually or with regards to performance |
-| REMOVED | :scissors: <code>:scissors:</code> | When something is removed/cut from the codebase |
-| BUGFIX | :beetle: <code>:beetle:</code> | When a bug has been identified and resolved |
-| LOGGING| :speech_balloon: <code>:speech_balloon:</code> | When logging is added/enhanced/improved |
-| TESTED | :pencil: <code>:pencil:</code> | When a test task is planned &amp; executed |
-| SECURITY | :unlock: <code>:unlock:</code> | When some security modifications have been added |
-| BLOCKED | :no_entry_sign: <code>:no_entry_sign:</code> | When something is stuck due to external requirements |</p>
-<hr />
-<h2 id="tools-technologies">Tools &amp; Technologies</h2>
-<p>Below, is a list of the various tools and technologies leveraged in the development process for the PEON project.</p>
-<h3 id="ascii-text-art-style">ASCII Text Art Style</h3>
-<p>Things like the <code>motd</code> file will use the ascii text art style <code>Delta Corps Priest 1</code>. A nice alternative (non-ansi) is <code>Elite</code></p>
-<h3 id="documentation">Documentation</h3>
-<h4 id="material-for-mkdocs">Material for MkDocs</h4>
-<p><a href="https://squidfunk.github.io/mkdocs-material/">Project Link</a></p>
-<p>We are using <code>mkdocs-material</code> as the basis for our documentation framework, as it is markdown compliant and requires minimal maintenance to provide aesthetically pleasing documentation.</p>
-<h5 id="logosymbol-search">Logo/Symbol Search</h5>
-<p>If you need to find a logo/symbol that exists in the <code>mkdocs-material</code> platform a useful link is <a href="https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/">here</a></p>
-<hr />
-<h3 id="diagram-design">Diagram Design</h3>
-<h4 id="python-diagrams">Python Diagrams</h4>
-<p><a href="https://diagrams.mingrammer.com/docs/getting-started/examples">Project Link</a></p>
-<p>We are using the <em>diagrams</em> module for Python. It offers the ability to dynamically generate diagrams programmatically. <em>There is a built-in (Material for MkDocs) programmatic diagram software, however, initial investigations did not appear to provide as aesthetic a design as Python Diagrams</em></p>
+<p>Releases that change interfaces across multiple components are marked
+<strong>Impact Release</strong>.</p>
 
 
 
@@ -2329,6 +1965,8 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
     
     
       <script src="../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../javascripts/peon.js"></script>
       
     
   </body>

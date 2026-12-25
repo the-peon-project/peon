@@ -1,34 +1,33 @@
-# Counter Strike: Global Offensive
+# Counter-Strike: Global Offensive
 
 ![CS:GO](../../images/game-logos/csgo.png)
 
-## Before you start
+## Before You Start
 
 ### Game Server Login Token
 
-If you wish to run this server outside of your private network (required by Steam for any servers running outside of your home LAN), you will need to get a game server login token.
+Steam requires a game server login token (GSLT) for servers reachable
+outside your home LAN. Register one and set it in the server's `.env`
+file — see [login token setup](./index.md#steam-login-token).
 
-[Registering Game Server Login Token](./index.md#login-token)
+## Configuration
 
-## Manually Configuring Settings
+For settings beyond the plan's environment variables, consult the
+[official dedicated server guide](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive/Dedicated_Servers#Advanced_Configuration).
+Replace the config files with what you want and restart the server. The
+files are editable in the server's local storage path:
 
-You can go to the official docs to see what you can change. Just replace the config files with what you want and restart the server.
+```
+./peon/servers/<game_uid>/<server_name>/
+```
 
-[Offical Guide](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive/Dedicated_Servers#Advanced_Configuration)
+## Stand-Alone Mode
 
-All of these files can be found and edited in the server's local storage path.
-
-`./peon/servers/[game_uid]/[server_name]/`
-
-## Stand-alone mode
-
-[Guide on GitHub](https://github.com/the-peon-project/peon/tree/main/warplans/csgo#Guide)
-
-> Or... just use PEON. it should do all the heavy lifting for you.
+The recipe can be used without the rest of PEON:
+[stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/csgo#guide).
+Deploying through PEON handles the setup for you.
 
 ## Links
 
-If you want to dig a bit deeper, here are the links
-
-- [Development Docs](../../development/games/csgo.md)
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/csgo)
+- [Development docs](../../development/games/csgo.md)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/csgo)

@@ -1,230 +1,152 @@
 # REST API
 
-All orchestrators are managed/controlled directly with the REST API.
+All orchestrator operations go through the REST API. The Discord bot, web
+dashboard and CLI are clients of this same API.
 
-The orchestrator now exposes FastAPI OpenAPI docs directly. In a default PEON WebUI deployment, open the Swagger viewer through the WebUI sub-path:
+## Interactive Documentation
 
-`/api/proxy/{orchestrator_id}/docs`
+The orchestrator exposes FastAPI OpenAPI docs:
 
-This keeps API docs inside the main dashboard surface, and removes the need for a standalone Swagger UI container in default deployments.
+- Directly: `http://<orchestrator-host>:5000/docs`
+- Through the Web UI (default deployments):
+  `/api/proxy/{orchestrator_id}/docs`
 
----
+A [Postman collection](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json)
+and [Swagger specification](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json)
+ship with the repository, along with a
+[Bruno collection](https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno).
+The complete endpoint reference is in the [API Reference](../api/index.md).
 
-## RESTful API
+## Conventions
 
-We are using a RESTful API as it is quite easy and there are plenty of guides on how to use REST as a technology.
+- **Base URL**: `{{orchestrator_url}}:5000/api/v1/` — for example
+  `http://localhost:5000/api/v1/`
+- **Authentication**: every request carries the orchestrator's API key in
+  the `X-Api-Key` header. The key is set with `PEON_API_KEY` in the
+  orchestrator's `.env`.
+- **Payloads**: JSON.
+- **Server identifiers**: `GAME_UID.SERVERNAME` (for example
+  `valheim.myvalheim`). The game UID must exist in the orchestrator's plan
+  list; the server name is how the server is referenced afterwards.
+- **Versioning**: the API is at v1. Endpoints are kept stable; breaking
+  changes would be released as a new version.
 
-A [Postman collection file](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json) can be used for convenience.
-
----
-
-### Authorization
-
-We plan on supporting more and more authorization methods. Currently, the below list is what is supported.
-
-#### API-KEY
-
-The defaults are as below. Please change these in the `.env` file for the orchestrator.
-
-| header key | value |
-| - | - |
-| `X-Api-Key` | `my-super-secret-api-key` |
-
----
-
-### Basic Overview
-
-This API expects a JSON payload in *most* cases.
-
-#### Base URI/URL
-
-The base follows the standard below.
+### Authentication Example
 
 ```bash
-# structure
-{{peon_orchestrator_url}}:{{api_port}}/api/v1/
-
-# some valid examples include
-https://gameserver.cloud:5000/api/v1/
-http://192.168.20.2:5000/api/v1/
-http://localhost:5000/api/v1/
+curl -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/orchestrator
 ```
 
-We are currently on version `1.0` of the API. We will try to keep from having to change endpoints, however, if that has to happen we'll opt to create a new version.
+## Endpoints at a Glance
 
-#### Endpoints
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/orchestrator` | Orchestrator info |
+| GET | `/servers` | List all registered game servers |
+| PUT | `/servers` | Scan the servers folder and import available servers |
+| GET | `/server/{action}/{server_uid}` | Server details, stats, backup download, logs |
+| PUT | `/server/{action}/{server_uid}` | Create, update, start, stop, restart, describe |
+| DELETE | `/server/{action}/{server_uid}` | Destroy or eradicate a server |
+| GET | `/plans` | List local game plans |
+| PUT | `/plans` | Download the latest plan list from the project |
+| GET | `/plan/{game_uid}` | Get one plan's settings |
 
-The below endpoints are the current GA endpoints for the PEON Orchestrator
+## Examples
 
----
+### List Servers
 
-##### Servers
-
-Will list all game servers that are registered to the Orchestrator.
-
-```yaml
-    servers:
-        - [GET] List all servers registered to Orchestrator
-        - [PUT] Scan the servers folder and import any available servers
+```bash
+curl -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/servers
 ```
 
-###### Payload
+### Create a Server
 
-*No payload required*
+First query the game's plan to see which settings it exposes
+(`GET /api/v1/plan/valheim`). Settings without a default value are the ones
+you need to provide; the rest are optional.
 
-###### Example
-
-Creating a `Valheim` server
-
-URL
-
-```url
-http://orc.domain.com:5000/api/v1/servers
+```bash
+curl -X PUT \
+  -H "X-Api-Key: ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "SERVER_NAME": "",
+        "WORLD_NAME": "",
+        "PASSWORD": "",
+        "description": "A PEON game server for valheim."
+      }' \
+  http://localhost:5000/api/v1/server/create/valheim.myvalheim
 ```
 
-HEADERS
+Useful optional payload flags:
 
-```json
-{ "X-Api-Key" : "my-super-secret-api-key" }
+- `start_later: true` — create the server files without starting
+- `noclean: true` — keep the server folder if creation fails (otherwise it
+  is cleaned up automatically)
+
+### Server Lifecycle
+
+```bash
+# Start (optionally schedule a stop)
+curl -X PUT -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/start/valheim.myvalheim
+
+# Stop
+curl -X PUT -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/stop/valheim.myvalheim
+
+# Restart
+curl -X PUT -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/restart/valheim.myvalheim
+
+# Update (mode: server | image | full | reinit)
+curl -X PUT -H "X-Api-Key: ***" \
+  -H "Content-Type: application/json" \
+  -d '{"mode": "server"}' \
+  http://localhost:5000/api/v1/server/update/valheim.myvalheim
 ```
 
-PAYLOAD [BODY]
+### Get Details, Stats and Logs
 
-*N/A*
+```bash
+# Details
+curl -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/get/valheim.myvalheim
 
----
+# Details with performance statistics
+curl -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/stats/valheim.myvalheim
 
-##### Server
-
-Used for managing a specific server instance with a known `SERVERNAME`.
-
-```yaml
-    server/get/GAME_UID.SERVERNAME:
-        - [GET] Get details of a game server
-    server/stats/GAME_UID.SERVERNAME:
-        - [GET] Get details of a game server, with performance statistics
-    server/save/GAME_UID.SERVERNAME:
-        - [GET] Download a copy of the config and user files for a server.
-    server/create/GAME_UID.SERVERNAME:
-        - [PUT] Create a new game server
-        payload: { "description": "A PEON game server for ark.", "start_later" : true, "setting01" : "value01", "setting02" : "value02", "setting0N" : "value0N"} *description & start_later are optional. **All other settings can be found be querying the game servers's relevant plan.
-    server/start/GAME_UID.SERVERNAME:
-        - [PUT] Start a specific game server from the Orchestrator
-    server/stop/GAME_UID.SERVERNAME:
-        - [PUT] Stop a specific game server from the Orchestrator
-    server/restart/GAME_UID.SERVERNAME:
-        - [PUT] Restart a specific game server from the Orchestrator
-    server/description/GAME_UID.SERVERNAME:
-        - [PUT] Update the description of a specific game server from the Orchestrator
-    server/destroy/GAME_UID.SERVERNAME:
-        - [DEL] Removes a game container leaving the server and config files intact (optional flag to delete all files as well)
-        payload: { "eradicate" : "True" } *Optional (destructive data removal)
-    server/eradicate/GAME_UID.SERVERNAME:
-        - [DEL] Deletes all game data & config files
-        payload: { "eradicate" : "True" } *Required
+# Container logs (query params: lines, session_only)
+curl -H "X-Api-Key: ***" \
+  "http://localhost:5000/api/v1/server/logs/valheim.myvalheim?lines=100"
 ```
 
-###### Example
+### Download a Backup
 
-Creating a `Valheim` server
-*Query your Orc's API for the intended game's plan for the relevant settings (e.g. `/api/v1/plan/valheim`). Settings with empty `""` are required settings. The others are optional.
-
-URL
-
-```url
-http://orc.domain.com:5000/api/v1/server/create/{{GAME_UID}}.{{SERVERNAME}}
+```bash
+curl -H "X-Api-Key: ***" \
+  -OJ http://localhost:5000/api/v1/server/save/valheim.myvalheim
 ```
 
-The {{GAME_UID}} value needs to be available to your Orcestrator's plan list.
-The {{SERVERNAME}} value can be different from what is provided in the payload. This {{SERVERNAME}} value will form part of the game server's unique ID and will be how the server is referenced going forward.
+This packages the server's config and user files for download.
 
-HEADERS
+### Delete a Server
 
-```json
-{ "X-Api-Key" : "my-super-secret-api-key" }
+```bash
+# Remove the container, keep server and config files
+curl -X DELETE -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/destroy/valheim.myvalheim
+
+# Remove the container and all data files
+curl -X DELETE -H "X-Api-Key: ***" \
+  http://localhost:5000/api/v1/server/eradicate/valheim.myvalheim
 ```
 
-PAYLOAD [BODY]
+## See Also
 
-Only `JSON` payloads are currently supported.
-
-```json
-{
-    "SERVER_NAME": "",
-    "WORLD_NAME": "",
-    "PASSWORD": "",
-    "description": "A PEON game server for valheim."
-}
-```
-
----
-
-##### Plans
-
-Manage available game plans.
-
-```yaml
-    plans:
-        - [GET] List all local game plans.
-    plans:
-        - [PUT] Download latest game plan list from Peon Project.
-```
-
-###### Payload
-
-*No payload required*
-
-###### Example
-Listing the locally available game plans.
-
-URL
-
-```url
-http://orc.domain.com:5000/api/v1/plans
-```
-
-HEADERS
-
-```json
-{ "X-Api-Key" : "my-super-secret-api-key" }
-```
-
-PAYLOAD [BODY]
-
-*N/A*
-
----
-
-##### Plan
-
-Manage a specific game plan.
-
-```yaml
-    plan/GAME_UID:
-        - [GET] Get the required/optional settings for a specific game plan.
-```
-
-###### Payload
-
-*No payload required*
-
-###### Example
-Listing the locally available game plans.
-
-URL
-
-```url
-http://orc.domain.com:5000/api/v1/plan/{{GAME_UID}}
-```
-
-HEADERS
-
-```json
-{ "X-Api-Key" : "my-super-secret-api-key" }
-```
-
-PAYLOAD [BODY]
-
-*N/A*
-
----
+- [API Reference](../api/index.md) — full endpoint and action table
+- [Discord Bot Guide](50_bot_discord.md) — the same operations from Discord
+- [Web UI](../development/04_webui.md) — the same operations in the browser

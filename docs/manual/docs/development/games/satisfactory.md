@@ -1,22 +1,17 @@
 # Satisfactory
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Satisfactory game server.
 
 ![Satisfactory](../../images/game-logos/satisfactory.png)
 
 ## Official Documentation
 
-[Source Guide](https://satisfactory.fandom.com/wiki/Dedicated_servers)
+- [Dedicated servers](https://satisfactory.fandom.com/wiki/Dedicated_servers)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/satisfactory)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/satisfactory)
 
-## Features
+## Status
 
-- [ ] ADDED :new: Epic games integration
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released. Epic Games integration is not yet implemented.

@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="././" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1203,7 +1205,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1272,7 +1274,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1331,7 +1333,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1361,7 +1363,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1387,7 +1389,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1440,7 +1442,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1521,7 +1523,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -1544,100 +1546,70 @@
 
 
 <h1 id="user-guides">User Guides</h1>
-<p>Comprehensive guides for using the PEON platform effectively.</p>
-<h2 id="getting-started">🚀 Getting Started</h2>
-<h3 id="essential-guides">Essential Guides</h3>
+<p>Guides for using the PEON platform.</p>
+<h2 id="start-here">Start Here</h2>
 <ul>
-<li><strong><a href="50_bot_discord/">Discord Bot Guide</a></strong> - Master the modern Discord interface</li>
-<li><strong><a href="02_rest_api/">REST API Reference</a></strong> - Programmatic server management</li>
-<li><strong><a href="../games/">Supported Games</a></strong> - Complete catalog of available games</li>
+<li><a href="../quick-start/">Quick Start</a> — install PEON and deploy your
+  first server</li>
+<li><a href="50_bot_discord/">Discord Bot Guide</a> — commands and interactive
+  controls</li>
+<li><a href="02_rest_api/">REST API Guide</a> — programmatic server management</li>
+<li><a href="../games/">Game Catalog</a> — all listed games and their rollout stages</li>
 </ul>
-<h3 id="quick-references">Quick References</h3>
-<ul>
-<li><strong><a href="50_bot_discord/#complete-command-reference">Command Cheat Sheet</a></strong> - All Discord commands</li>
-<li><strong><a href="02_rest_api/#endpoints">API Endpoints</a></strong> - REST API reference</li>
-<li><strong><a href="50_bot_discord/#troubleshooting">Troubleshooting</a></strong> - Common issues and solutions</li>
-</ul>
-<h2 id="by-user-type">📚 By User Type</h2>
-<h3 id="for-players">For Players</h3>
-<p>Want to host servers for you and your friends?</p>
+<h2 id="by-task">By Task</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install and configure PEON</td>
+<td><a href="../quick-start/installation/">Installation</a></td>
+</tr>
+<tr>
+<td>Deploy a first server</td>
+<td><a href="../quick-start/first-server/">First Server</a></td>
+</tr>
+<tr>
+<td>Manage servers from Discord</td>
+<td><a href="50_bot_discord/">Discord Bot Guide</a></td>
+</tr>
+<tr>
+<td>Automate with the API</td>
+<td><a href="02_rest_api/">REST API Guide</a>, <a href="../api/">API Reference</a></td>
+</tr>
+<tr>
+<td>Manage through the browser</td>
+<td><a href="../development/04_webui/">Web UI</a></td>
+</tr>
+<tr>
+<td>Administer the host from the command line</td>
+<td><a href="../development/05_cli/">CLI</a></td>
+</tr>
+<tr>
+<td>Configure a specific game</td>
+<td><a href="games/">Game Guides</a></td>
+</tr>
+<tr>
+<td>Understand the architecture</td>
+<td><a href="../development/">Development Overview</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="game-guides">Game Guides</h2>
+<p>Per-game notes — world save locations, required tokens, configuration and
+stand-alone use — are under <a href="games/">Game Guides</a>.</p>
+<h2 id="getting-help">Getting Help</h2>
 <ol>
-<li><strong><a href="50_bot_discord/">Discord Bot Guide</a></strong> - Easy server management</li>
-<li><strong><a href="../quick-start/first-server/">First Server Tutorial</a></strong> - Step-by-step server creation</li>
-<li><strong><a href="games/">Game-Specific Guides</a></strong> - Optimized setups per game</li>
+<li>Check the <a href="../faq/">FAQ</a> — common questions are answered there.</li>
+<li>Run <code>/help</code> in Discord for a command overview, or <code>/debug test_connectivity</code>
+   for orchestrator connection problems.</li>
+<li>Search <a href="https://github.com/the-peon-project/peon/issues">existing issues</a>.</li>
+<li>Ask the community on <a href="https://discord.gg/KJFVyayH8g">Discord</a>.</li>
 </ol>
-<h3 id="for-communities">For Communities</h3>
-<p>Managing servers for gaming communities?</p>
-<ol>
-<li><strong><a href="50_bot_discord/">Advanced Discord Setup</a></strong> - Multi-server organization</li>
-<li><strong><a href="02_rest_api/">API Integration</a></strong> - Automated management</li>
-<li><strong><a href="../development/04_webui/">Web Interface</a></strong> - Browser-based controls</li>
-</ol>
-<h3 id="for-developers">For Developers</h3>
-<p>Building integrations with PEON?</p>
-<ol>
-<li><strong><a href="02_rest_api/">REST API Guide</a></strong> - Complete API documentation</li>
-<li><strong><a href="../development/">Development Setup</a></strong> - Local development environment</li>
-<li><strong><a href="../development/00_peon/">Component Architecture</a></strong> - System overview</li>
-</ol>
-<h2 id="game-specific-content">🎮 Game-Specific Content</h2>
-<h3 id="popular-games">Popular Games</h3>
-<ul>
-<li><strong><a href="games/valheim/">Valheim</a></strong> - Viking server configuration  </li>
-<li><strong><a href="games/palworld/">Palworld</a></strong> - Creature collection servers</li>
-<li><strong><a href="games/ark/">ARK: Survival Evolved</a></strong> - Dinosaur survival setup</li>
-</ul>
-<h3 id="all-supported-games">All Supported Games</h3>
-<p><strong><a href="../games/">View Complete Game Catalog →</a></strong></p>
-<h2 id="advanced-topics">🔧 Advanced Topics</h2>
-<h3 id="system-administration">System Administration</h3>
-<ul>
-<li><strong><a href="../quick-start/installation/">Installation &amp; Setup</a></strong> - Complete deployment guide</li>
-<li><strong><a href="../api/">API Security</a></strong> - Authentication and authorization</li>
-<li><strong><a href="../development/01_orchestrator/">Performance Optimization</a></strong> - Resource management</li>
-</ul>
-<h3 id="integration-automation">Integration &amp; Automation</h3>
-<ul>
-<li><strong><a href="../api/#webhooks">Webhook Integration</a></strong> - External service notifications</li>
-<li><strong><a href="50_bot_discord/">Backup Strategies</a></strong> - Data protection</li>
-<li><strong><a href="../development/01_orchestrator/">Monitoring &amp; Alerts</a></strong> - System health</li>
-</ul>
-<h2 id="reference-materials">📖 Reference Materials</h2>
-<h3 id="quick-links">Quick Links</h3>
-<ul>
-<li><strong><a href="50_bot_discord/#complete-command-reference">Command Reference</a></strong> - All Discord commands</li>
-<li><strong><a href="02_rest_api/">API Endpoints</a></strong> - REST API methods</li>
-<li><strong><a href="../development/">Configuration Options</a></strong> - Environment variables</li>
-<li><strong><a href="../api/">Error Codes</a></strong> - API error reference</li>
-</ul>
-<h3 id="external-resources">External Resources</h3>
-<ul>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Discord Server</a></strong> - Community support</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a></strong> - Bug reports</li>
-<li><strong><a href="https://hub.docker.com/u/umlatt">Docker Hub</a></strong> - Container images</li>
-</ul>
-<h2 id="need-help">🆘 Need Help?</h2>
-<ol>
-<li><strong>Check the relevant guide</strong> - Most questions are covered in depth</li>
-<li><strong>Try the Discord bot</strong> - Use <code>/help</code> for quick assistance</li>
-<li><strong>Search existing issues</strong> - Someone may have had the same problem</li>
-<li><strong>Join our community</strong> - Get help from other users</li>
-<li><strong>Report bugs</strong> - Help us improve the platform</li>
-</ol>
-<p><strong><a href="https://discord.gg/KJFVyayH8g">Join Discord Community →</a></strong></p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon
-</code></pre></div>
-<h3 id="2-download-the-latest-release">2. Download the latest release</h3>
-<blockquote>
-<p>:warning: If you want to deploy a Discord bot, you need to first create a <code>DISCORD TOKEN</code>. You can follow the steps at <a href="https://realpython.com/how-to-make-a-discord-bot-python/#how-to-make-a-discord-bot-in-the-developer-portal">this link</a></p>
-</blockquote>
-<p>You can now deploy PEON with the following.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>peon
-./deploy_peon.sh
-</code></pre></div>
-<h2 id="peon-usage">PEON Usage</h2>
-<div class="highlight"><pre><span></span><code>peon
-</code></pre></div>
 
 
 
@@ -1772,6 +1744,8 @@
     
     
       <script src="../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../javascripts/peon.js"></script>
       
     
   </body>

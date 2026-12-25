@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1203,7 +1205,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1272,7 +1274,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1331,7 +1333,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1361,7 +1363,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1387,7 +1389,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1440,7 +1442,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1521,7 +1523,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -1599,22 +1601,31 @@
   
 
 
-<h1 id="introduction">Introduction</h1>
-<p>Here you can find out how to use the servers, as they are built.</p>
-<p>Please note that you will be linked to the official docs where possible, as we don't want to deviate from the original where possible.</p>
-<h2 id="steam-things">Steam Things</h2>
-<h3 id="login-token">Login Token</h3>
-<p>Some games require you to register a Token with Steam that is used to register against thier servers (e.g. CSGO).</p>
-<p>Go to <a href="https://steamcommunity.com/dev/managegameservers">get my login token</a> to create one.</p>
-<p>Fill in the boxes below and click create. You will get a <code>login token</code> which is all you need.</p>
-<p>You can then set this in the <code>.env</code> file for the server, in the <code>./peon/servers/[game_uid]/[server_name]/</code> directory.</p>
+<h1 id="game-guides">Game Guides</h1>
+<p>Per-game notes on running PEON game servers: prerequisites, world save
+locations, configuration and stand-alone use. Where possible these pages
+link to the official documentation rather than restating it.</p>
+<h2 id="steam-login-token">Steam Login Token</h2>
+<p>Some games (e.g. CS:GO, CS2, Sons of the Forest) require a Steam login
+token to register the server against Steam's servers when it is reachable
+outside your home LAN.</p>
+<ol>
+<li>Create one at
+   <a href="https://steamcommunity.com/dev/managegameservers">Steam's game server login token page</a>.</li>
+<li>Fill in the form and click <strong>Create</strong> — the <code>login token</code> is all you
+   need.</li>
+<li>Set it in the server's <code>.env</code> file, in the
+   <code>./peon/servers/&lt;game_uid&gt;/&lt;server_name&gt;/</code> directory.</li>
+</ol>
 <p><img alt="Game Server Login Token - Example" src="../../images/screenshots/steam_gslt.png" /></p>
-<h2 id="untested-availability-rollout">Untested availability rollout</h2>
-<p>PEON now tracks server rollout using explicit stages (<code>working</code>, <code>untested</code>, <code>planned</code>).</p>
+<h2 id="rollout-stages">Rollout Stages</h2>
+<p>PEON tracks game server rollout using explicit stages (<code>working</code>,
+<code>untested</code>, <code>planned</code>):</p>
 <ul>
-<li>Full list: <a href="../../games/">Supported Games</a></li>
-<li><code>untested</code> entries are intended for early adopters and may require per-title startup tuning before production use.</li>
-<li>Public listing includes only self-hostable servers.</li>
+<li>Full list: <a href="../../games/">game catalog</a></li>
+<li><code>untested</code> entries are for early adopters and may require per-title
+  startup tuning before production use.</li>
+<li>The catalog lists self-hostable servers only.</li>
 </ul>
 
 
@@ -1750,6 +1761,8 @@
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

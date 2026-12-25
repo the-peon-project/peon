@@ -1,26 +1,18 @@
 # Palworld
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Palworld game server.
 
 ![Palworld](../../images/game-logos/palworld.webp)
 
 ## Official Documentation
 
-[Source Guide](https://pimylifeup.com/ubuntu-palworld-dedicated-server/)
+- [Dedicated server guide](https://pimylifeup.com/ubuntu-palworld-dedicated-server/)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/palworld)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/palworld)
 
-## Features
+## Status
 
----
-
-### 2024/02/10
-
-- [x] ADDED :new: Ability to modify server settings (as of 10 Feb 2024)
-
-### 2024/02/7
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released. Server settings can be modified through the plan. No open feature
+requests.

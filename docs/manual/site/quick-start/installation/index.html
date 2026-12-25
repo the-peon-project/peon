@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -228,7 +230,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -545,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -567,7 +569,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🚀 Quick Start
+  Quick Start
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -651,18 +653,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quick-install-docker-compose" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quick Install (Docker Compose)
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Quick Install (Docker Compose)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#1-download-peon" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -672,42 +662,37 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-configure-environment" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#2-configure-the-environment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Configure Environment
+        2. Configure the environment
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#3-start-peon-services" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#3-start-peon" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Start PEON Services
+        3. Start PEON
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#4-verify-installation" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#4-verify" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        4. Verify Installation
+        4. Verify
       </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -720,95 +705,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Discord Bot Setup">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-create-discord-application" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        1. Create Discord Application
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-set-bot-permissions" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2. Set Bot Permissions
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-invite-bot-to-server" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        3. Invite Bot to Server
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-test-bot" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        4. Test Bot
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#manual-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Manual Installation
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Manual Installation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-a-individual-containers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Option A: Individual Containers
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-b-native-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Option B: Native Installation
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -820,21 +716,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Troubleshooting">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#common-issues" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Common Issues
-      </span>
-    </span>
-  </a>
-  
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#getting-help" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -842,11 +726,6 @@
       </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -941,7 +820,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -973,7 +852,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1042,7 +921,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1101,7 +980,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1131,7 +1010,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1157,7 +1036,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1210,7 +1089,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1289,7 +1168,7 @@
           
   
   <span class="md-ellipsis">
-    🚀 Quick Start
+    Quick Start
   </span>
 
         </a>
@@ -1311,35 +1190,35 @@
   
 
 
-<h1 id="installation-guide">Installation Guide</h1>
-<p>Get PEON running on your system in minutes with Docker Compose.</p>
+<h1 id="installation">Installation</h1>
+<p>Deploy PEON with Docker Compose.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-<li><strong>Docker</strong>: Version 20.10 or higher</li>
-<li><strong>Docker Compose</strong>: Version 2.0 or higher</li>
-<li><strong>System Requirements</strong>: 4GB RAM, 2 CPU cores minimum</li>
+<li>Docker 20.10 or higher, with Docker Compose v2</li>
+<li>A Linux host (Ubuntu 20.04+ recommended), ~4 GB RAM and 2 CPU cores minimum</li>
 </ul>
-<p>!!! tip "System Check"
-    Run these commands to verify your system:
-    <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>--version
+<p>Verify with:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>--version
 docker<span class="w"> </span>compose<span class="w"> </span>version
-</code></pre></div></p>
-<h2 id="quick-install-docker-compose">Quick Install (Docker Compose)</h2>
-<h3 id="1-download-peon">1. Download PEON</h3>
+</code></pre></div>
+<h2 id="1-download-peon">1. Download PEON</h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
 <span class="nb">cd</span><span class="w"> </span>peon
 </code></pre></div>
-<h3 id="2-configure-environment">2. Configure Environment</h3>
+<h2 id="2-configure-the-environment">2. Configure the environment</h2>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.sample<span class="w"> </span>.env
-nano<span class="w"> </span>.env<span class="w">  </span><span class="c1"># Edit configuration</span>
+nano<span class="w"> </span>.env
 </code></pre></div>
-<p><strong>Key Environment Variables:</strong></p>
-<div class="highlight"><pre><span></span><code># Orchestrator Configuration
-PEON_API_KEY=your_secure_api_key_here
-PEON_DIRECTORY=/root/peon
+<p>Key variables:</p>
+<div class="highlight"><pre><span></span><code># Orchestrator
+PEON_API_KEY=***
+PEON_DIRECTORY=/home/myuser/peon
 
-# Optional shared cache proxy for game downloads and updates
-PEON_CACHE_ENABLED=true
+# Discord bot (optional — skip if you will not run the bot)
+DISCORD_TOKEN=***
+
+# Optional shared cache for SteamCMD and proxy-aware downloads
+PEON_CACHE_ENABLED=false
 PEON_CACHE_URL=http://host.docker.internal:3128
 PEON_CACHE_BYPASS=localhost,127.0.0.1,host.docker.internal,peon.orc,peon.webui,peon.db
 
@@ -1348,127 +1227,142 @@ PEON_PROXY_ENABLED=false
 PEON_PROXY_DOMAIN=server.example.com
 PEON_PROXY_EMAIL=ops@example.com
 PEON_WEBUI_HOST_PORT=80
-
-# Discord Bot Configuration
-DISCORD_TOKEN=your_discord_bot_token_here
 </code></pre></div>
-<h3 id="3-start-peon-services">3. Start PEON Services</h3>
+<h2 id="3-start-peon">3. Start PEON</h2>
+<p>Run the deployment script. With no arguments it presents an interactive
+menu; with flags it runs non-interactively:</p>
 <div class="highlight"><pre><span></span><code>./deploy_peon.sh
 </code></pre></div>
-<p>To run non-interactively with HTTPS reverse proxy enabled:</p>
-<div class="highlight"><pre><span></span><code>./deploy_peon.sh<span class="w"> </span>--orchestrator<span class="w"> </span>--webui<span class="w"> </span>--proxy<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--proxy-domain<span class="w"> </span>server.example.com<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--proxy-email<span class="w"> </span>ops@example.com
+<div class="highlight"><pre><span></span><code>./deploy_peon.sh<span class="w"> </span>--orchestrator<span class="w"> </span>--webui<span class="w"> </span>--dbot<span class="w"> </span>&lt;token&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--proxy<span class="w"> </span>--proxy-domain<span class="w"> </span>server.example.com<span class="w"> </span>--proxy-email<span class="w"> </span>ops@example.com
 </code></pre></div>
-<p>This will start:</p>
+<p>Script options:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o, --orchestrator</code></td>
+<td>Enable the orchestrator</td>
+</tr>
+<tr>
+<td><code>-k, --apikey &lt;key&gt;</code></td>
+<td>Set a custom orchestrator API key</td>
+</tr>
+<tr>
+<td><code>-w, --webui</code></td>
+<td>Enable the web UI (and its database)</td>
+</tr>
+<tr>
+<td><code>-p, --proxy</code></td>
+<td>Enable the reverse proxy with automatic Let's Encrypt certificates</td>
+</tr>
+<tr>
+<td><code>-m, --proxy-domain &lt;domain&gt;</code></td>
+<td>Public domain for the reverse proxy</td>
+</tr>
+<tr>
+<td><code>-e, --proxy-email &lt;email&gt;</code></td>
+<td>Email for Let's Encrypt registration</td>
+</tr>
+<tr>
+<td><code>-c, --cache</code></td>
+<td>Enable the shared download cache proxy</td>
+</tr>
+<tr>
+<td><code>-d, --documentation</code></td>
+<td>Enable the documentation container</td>
+</tr>
+<tr>
+<td><code>-1, --dbot &lt;token&gt;</code></td>
+<td>Enable the Discord bot (token required)</td>
+</tr>
+<tr>
+<td><code>-h, --help</code></td>
+<td>Show help</td>
+</tr>
+</tbody>
+</table>
+<p>Depending on what you enable, the stack starts:</p>
 <ul>
-<li><strong>Orchestrator</strong>: Core API service (port 5000)</li>
-<li><strong>Cache Proxy</strong>: Shared HTTP cache for SteamCMD and other proxy-aware downloads (port 3128, when enabled)</li>
-<li><strong>Discord Bot</strong>: Slash command interface</li>
-<li><strong>Web UI</strong>: Browser interface (port 80 by default, port 8080 when reverse proxy is enabled)</li>
-<li><strong>Reverse Proxy</strong>: Caddy with automatic Let's Encrypt certificates (ports 80/443, when enabled)</li>
+<li><strong>Orchestrator</strong> — core API service, port 5000</li>
+<li><strong>Web UI + database</strong> — browser interface, port <code>PEON_WEBUI_HOST_PORT</code>
+  (default 80)</li>
+<li><strong>Discord bot</strong> — slash-command interface</li>
+<li><strong>Cache proxy</strong> — shared download cache, port 3128 (when enabled)</li>
+<li><strong>Reverse proxy</strong> — Caddy on ports 80/443 (when enabled)</li>
 </ul>
-<p>When the cache proxy is enabled, newly generated game server manifests receive standard proxy environment variables and a <code>host.docker.internal</code> host-gateway alias. Downloads that honor <code>HTTP_PROXY</code> or <code>HTTPS_PROXY</code> will reuse cached content locally instead of fetching every update from the internet again.</p>
-<h3 id="4-verify-installation">4. Verify Installation</h3>
-<p>Check that all services are running:</p>
+<p>When the cache proxy is enabled, generated game server manifests receive
+standard proxy environment variables, so downloads that honour
+<code>HTTP_PROXY</code>/<code>HTTPS_PROXY</code> reuse cached content instead of re-fetching from
+the internet on every update.</p>
+<h2 id="4-verify">4. Verify</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
 </code></pre></div>
-<p>You should see:
-<div class="highlight"><pre><span></span><code>NAME               SERVICE      STATUS       PORTS
-peon.orc           orc         running      0.0.0.0:5000-&gt;5000/tcp
-peon.bot.discord   bot         running      
-peon.webui         webapp      running      0.0.0.0:80-&gt;80/tcp
-</code></pre></div></p>
+<p>All enabled services should be running. API documentation:</p>
+<ul>
+<li>Web UI backend: <code>http://localhost/docs</code></li>
+<li>Orchestrator docs through the Web UI sub-path:
+  <code>http://localhost/api/proxy/{orchestrator_id}/docs</code></li>
+</ul>
 <p>:::warning{title="Updating containers: keep the service aliases"}
-The reverse proxy (and the Web UI / Discord bot) reach each other by <strong>Docker Compose service name</strong> (<code>webapp</code>, <code>orc</code>, …), which Compose registers as a DNS alias on the shared network. If you ever recreate a container with a plain <code>docker run</code> instead of <code>docker compose</code>, those aliases are dropped and the proxy will return <strong>502</strong> even though every container is healthy. Re-add an alias with:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>connect<span class="w"> </span>--alias<span class="w"> </span>webapp<span class="w"> </span>--ip<span class="w"> </span>&lt;container-ip&gt;<span class="w"> </span>peon_zugnet<span class="w"> </span>peon.webui
-</code></pre></div>
-<p>See the <a href="../../faq/">FAQ — I get a 502 (Bad Gateway) from the web UI</a> for diagnosis and the full fix.
+The reverse proxy (and the Web UI / Discord bot) reach each other by
+Docker Compose service name (<code>webapp</code>, <code>orc</code>, …), which Compose registers
+as a DNS alias on the shared network. Recreating a container with a plain
+<code>docker run</code> instead of <code>docker compose</code> drops those aliases, and the proxy
+will return 502 even though every container is healthy. Re-add the alias
+with <code>docker network connect --alias webapp …</code> — see the
+<a href="../../faq/#i-get-a-502-bad-gateway-from-the-web-ui">FAQ</a> for the full fix.
 :::</p>
-<p>For API documentation:</p>
-<ul>
-<li>WebUI API docs: <code>http://localhost/docs</code></li>
-<li>Orchestrator docs through WebUI sub-path: <code>http://localhost/api/proxy/{orchestrator_id}/docs</code></li>
-</ul>
 <h2 id="discord-bot-setup">Discord Bot Setup</h2>
-<h3 id="1-create-discord-application">1. Create Discord Application</h3>
 <ol>
-<li>Go to <a href="https://discord.com/developers/applications">Discord Developer Portal</a></li>
-<li>Click "New Application"</li>
-<li>Name your application (e.g., "PEON Game Server Bot")</li>
-<li>Go to "Bot" section</li>
-<li>Click "Add Bot"</li>
-<li>Copy the bot token to your <code>.env</code> file</li>
+<li>Create an application in the
+   <a href="https://discord.com/developers/applications">Discord Developer Portal</a>
+   and add a bot.</li>
+<li>Copy the bot token into <code>.env</code> (<code>DISCORD_TOKEN</code>).</li>
+<li>Grant the bot these permissions: Send Messages, Use Slash Commands,
+   Embed Links, Attach Files, Read Message History, Use External Emojis.
+   Permission integer: <code>137443262464</code>.</li>
+<li>Invite it with your client ID:</li>
 </ol>
-<h3 id="2-set-bot-permissions">2. Set Bot Permissions</h3>
-<p>Your bot needs these permissions:
-- Send Messages
-- Use Slash Commands
-- Embed Links
-- Attach Files
-- Read Message History
-- Use External Emojis</p>
-<p><strong>Permission Integer</strong>: <code>137443262464</code></p>
-<h3 id="3-invite-bot-to-server">3. Invite Bot to Server</h3>
-<p>Use this URL (replace CLIENT_ID):
 <div class="highlight"><pre><span></span><code>https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&amp;permissions=137443262464&amp;scope=bot%20applications.commands
-</code></pre></div></p>
-<h3 id="4-test-bot">4. Test Bot</h3>
-<p>In your Discord server, type:
-<div class="highlight"><pre><span></span><code>/peon
-</code></pre></div></p>
-<p>You should see the PEON interface!</p>
-<h2 id="manual-installation">Manual Installation</h2>
-<h3 id="option-a-individual-containers">Option A: Individual Containers</h3>
-<p>Run each component separately:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Orchestrator</span>
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--name<span class="w"> </span>peon.orc<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-p<span class="w"> </span><span class="m">5000</span>:5000<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">LOCAL_API_KEY</span><span class="o">=</span>your_api_key<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/config:/app/config<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/data:/home/peon<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>umlatt/peon.orc:latest
-
-<span class="c1"># Discord Bot</span>
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--name<span class="w"> </span>peon.bot.discord<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">DISCORD_TOKEN</span><span class="o">=</span>your_token<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">LOCAL_API_KEY</span><span class="o">=</span>your_api_key<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/config:/app/config<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>umlatt/peon.bot.discord:latest
-
-<span class="c1"># Web UI</span>
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--name<span class="w"> </span>peon.webui<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">REACT_APP_BACKEND_URL</span><span class="o">=</span>http://localhost<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>umlatt/peon.webui:latest
 </code></pre></div>
-<h3 id="option-b-native-installation">Option B: Native Installation</h3>
-<p>!!! warning "Advanced Users Only"
-    Native installation requires managing Python dependencies and system services manually.</p>
-<p>See the <a href="../../development/">development documentation</a> for native installation instructions.</p>
+<ol>
+<li>In your Discord server, run <code>/peon</code> — the PEON interface should appear.</li>
+</ol>
+<p>For bot configuration and commands, see the <a href="../../guides/50_bot_discord/">Discord bot guide</a>.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<h3 id="common-issues">Common Issues</h3>
-<p><strong>Bot not responding:</strong>
-- Check Discord token in <code>.env</code> file
-- Verify bot permissions in Discord server
-- Check bot container logs: <code>docker logs peon.bot.discord</code></p>
-<p><strong>API errors:</strong>
-- Verify orchestrator is running: <code>curl http://localhost:5000/api/v1/orchestrator</code>
-- Check API key configuration
-- Review orchestrator logs: <code>docker logs peon.orc</code></p>
-<p><strong>Container startup issues:</strong>
-- Ensure Docker daemon is running
-- Check available disk space
-- Verify port availability</p>
-<h3 id="getting-help">Getting Help</h3>
+<p><strong>Bot not responding</strong></p>
 <ul>
-<li>📖 <a href="../../guides/">User Guide</a></li>
-<li>🐛 <a href="https://github.com/the-peon-project/peon/issues">Report Issues</a></li>
-<li>💬 <a href="https://discord.gg/KJFVyayH8g">Discord Community</a></li>
+<li>Check <code>DISCORD_TOKEN</code> in <code>.env</code></li>
+<li>Verify the bot's permissions in your Discord server</li>
+<li>Check the logs: <code>docker logs peon.bot.discord</code></li>
 </ul>
+<p><strong>API errors</strong></p>
+<ul>
+<li>Verify the orchestrator is running:
+  <code>curl http://localhost:5000/api/v1/orchestrator -H "X-Api-Key: &lt;key&gt;"</code></li>
+<li>Check the API key configuration</li>
+<li>Review the logs: <code>docker logs peon.orc</code></li>
+</ul>
+<p><strong>Container startup issues</strong></p>
+<ul>
+<li>Ensure the Docker daemon is running</li>
+<li>Check available disk space</li>
+<li>Verify the required ports are free</li>
+</ul>
+<h2 id="getting-help">Getting Help</h2>
+<ul>
+<li><a href="../../guides/">User Guides</a></li>
+<li><a href="https://github.com/the-peon-project/peon/issues">Report Issues</a></li>
+<li><a href="https://discord.gg/KJFVyayH8g">Discord Community</a></li>
+</ul>
+<p>For running components from source or advanced setups, see the
+<a href="../../development/">development documentation</a>.</p>
 
 
 
@@ -1603,6 +1497,8 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

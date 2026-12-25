@@ -1,13 +1,14 @@
-# 🎮 Self-Hostable Game Servers
+# Game Catalog
 
-This catalog includes only self-hostable game servers and tracks rollout stage per plan.
+PEON supports self-hostable game servers only. Each plan is tracked at an
+explicit rollout stage.
 
 - Working: **28**
 - Untested: **72**
 - Planned: **0**
 - Total listed: **100**
 
-## Server Catalog
+## Catalog
 
 | Game | Game UID | Stage | Quick Deploy |
 |------|----------|-------|--------------|
@@ -112,8 +113,9 @@ This catalog includes only self-hostable game servers and tracks rollout stage p
 | Valheim | `valheim` | `working` | `/create valheim` |
 | Windrose | `windrose` | `working` | `/create windrose` |
 
-## Stage definitions
+## Stage Definitions
 
-- `working`: implemented and considered operational in PEON.
-- `untested`: plan scaffold is implemented but still needs game-specific validation.
-- `planned`: reserved for future entries not yet implemented.
+- `working` — implemented and considered operational in PEON.
+- `untested` — the plan exists but has not yet received game-specific
+  validation; early adopters may need per-title startup tuning.
+- `planned` — reserved for entries not yet implemented.

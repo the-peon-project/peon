@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../../" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1133,12 +1135,12 @@
   <a href="#before-you-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Before you start
+        Before You Start
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Before you start">
+    <nav class="md-nav" aria-label="Before You Start">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1158,10 +1160,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#manually-configuring-settings" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Manually Configuring Settings
+        Configuration
       </span>
     </span>
   </a>
@@ -1172,7 +1174,7 @@
   <a href="#stand-alone-mode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Stand-alone mode
+        Stand-Alone Mode
       </span>
     </span>
   </a>
@@ -1311,7 +1313,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1380,7 +1382,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1439,7 +1441,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1469,7 +1471,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1495,7 +1497,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1548,7 +1550,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1629,7 +1631,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -1709,25 +1711,26 @@
 
 <h1 id="ark">Ark</h1>
 <p><img alt="Ark" src="../../../images/game-logos/ark.png" /></p>
-<h2 id="before-you-start">Before you start</h2>
+<h2 id="before-you-start">Before You Start</h2>
 <h3 id="world-saves">World Saves</h3>
-<p>Your world saves will be stored in the path <code>./user</code> if you use the provided <code>docker-compose.yml</code>.
-This will allow you to download/backup/move files around at your leisure.</p>
-<h2 id="manually-configuring-settings">Manually Configuring Settings</h2>
-<p>You can go to the official docs to see what you can change. Just replace the config files with what you want and restart the server.</p>
-<p><a href="https://ark.fandom.com/wiki/Dedicated_server_setup">Offical Guide</a></p>
-<p>All of these files can be found and edited in the server's local storage path.</p>
-<p><code>./peon/servers/[game_uid]/[server_name]/</code></p>
-<h2 id="stand-alone-mode">Stand-alone mode</h2>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/warplans/ark#Guide">Guide on GitHub</a></p>
-<blockquote>
-<p>Or... just use PEON. it should do all the heavy lifting for you.</p>
-</blockquote>
+<p>World saves are stored in the <code>./user</code> directory of the server when using
+the provided <code>docker-compose.yml</code>, so you can download, back up or move
+them freely. All server files live in the server's local storage path:</p>
+<div class="highlight"><pre><span></span><code>./peon/servers/&lt;game_uid&gt;/&lt;server_name&gt;/
+</code></pre></div>
+<h2 id="configuration">Configuration</h2>
+<p>For settings beyond the plan's environment variables, consult the
+<a href="https://ark.fandom.com/wiki/Dedicated_server_setup">official dedicated server guide</a>.
+Replace the config files with what you want and restart the server. The
+files are editable in the server's local storage path shown above.</p>
+<h2 id="stand-alone-mode">Stand-Alone Mode</h2>
+<p>The recipe can be used without the rest of PEON:
+<a href="https://github.com/the-peon-project/peon/tree/main/warplans/ark#guide">stand-alone guide</a>.
+Deploying through PEON handles the setup for you.</p>
 <h2 id="links">Links</h2>
-<p>If you want to dig a bit deeper, here are the links</p>
 <ul>
-<li><a href="../../../development/games/ark/">Development Docs</a></li>
-<li><a href="https://github.com/the-peon-project/peon/tree/main/warplans/ark">GitHub Project</a></li>
+<li><a href="../../../development/games/ark/">Development docs</a></li>
+<li><a href="https://github.com/the-peon-project/peon/tree/main/warplans/ark">GitHub project</a></li>
 </ul>
 
 
@@ -1863,6 +1866,8 @@ This will allow you to download/backup/move files around at your leisure.</p>
     
     
       <script src="../../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../../javascripts/peon.js"></script>
       
     
   </body>

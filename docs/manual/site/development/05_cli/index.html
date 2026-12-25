@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -967,7 +969,7 @@
   <a href="#interactive-mode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Interactive mode
+        Interactive Mode
       </span>
     </span>
   </a>
@@ -978,27 +980,10 @@
   <a href="#non-interactive-mode" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Non-Interactive mode
+        Non-Interactive Mode
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Non-Interactive mode">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#supported-flags" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Supported Flags
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -1008,10 +993,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#roadmap" class="md-nav__link">
+  <a href="#companion-tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Roadmap
+        Companion Tools
       </span>
     </span>
   </a>
@@ -1602,7 +1587,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1632,7 +1617,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1658,7 +1643,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1711,7 +1696,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1802,7 +1787,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1825,43 +1810,89 @@
 
 
 <h1 id="cli">CLI</h1>
-<p>A handy CLI to manage PEON services remotely (as well as to provide extended access/control)</p>
+<p>A command-line tool to manage PEON services on the host, with extended
+access and control.</p>
 <h2 id="installation">Installation</h2>
-<p>If not installed via the installation script, the CLI (<code>peon/cli/</code>) can be installed manually.</p>
+<p>If not installed by the deployment script, install manually from <code>cli/</code> in
+the monorepo:</p>
 <ol>
-<li>Copy the <code>cli/</code> folder from the <code>peon</code> monorepo into your preferred path.</li>
-<li>Create a folder/file <code>./config/peon_dir</code> in the root path of that <code>cli/</code> folder.</li>
-<li>Input the full path of the <code>peon</code> installation directory (e.g. <code>/home/myuser/peon</code>) into the <code>peon_dir</code> file in the <code>cli/</code> folder.</li>
-<li>Add the <code>cli/bin</code> folder to your path (if you wish)</li>
+<li>Copy the <code>cli/</code> folder to your preferred path.</li>
+<li>Create the file <code>./config/peon_dir</code> inside that folder.</li>
+<li>Put the full path of the PEON installation directory (e.g.
+   <code>/home/myuser/peon</code>) into the <code>peon_dir</code> file.</li>
+<li>Add <code>cli/bin</code> to your PATH, if you wish.</li>
 </ol>
 <h2 id="usage">Usage</h2>
-<h3 id="interactive-mode">Interactive mode</h3>
-<p>The peon cli offers an interactive mode for administration services
-Just run <code>./peon</code></p>
-<h3 id="non-interactive-mode">Non-Interactive mode</h3>
-<p>Some standard CLI tools can be executed programmatically using flags.
-Just run <code>./peon [flags]</code></p>
-<h4 id="supported-flags">Supported Flags</h4>
-<div class="highlight"><pre><span></span><code><span class="w">    </span>-h<span class="p">|</span>--help<span class="w">       </span>Display<span class="w"> </span>this<span class="w"> </span><span class="o">(</span>H<span class="o">)</span>elp<span class="w"> </span>information.
-<span class="w">    </span>-t<span class="p">|</span>--status<span class="w">     </span>S<span class="o">(</span>t<span class="o">)</span>atus<span class="w"> </span>of<span class="w"> </span>all<span class="w"> </span>containers
-<span class="w">    </span>-l<span class="p">|</span>--list<span class="w">       </span><span class="o">(</span>L<span class="o">)</span>ist<span class="w"> </span>running<span class="w"> </span>GAME<span class="w"> </span>containers.
-<span class="w">    </span>-m<span class="p">|</span>--metrics<span class="w">    </span>Performance<span class="w"> </span>statistics/<span class="o">(</span>M<span class="o">)</span>etrics<span class="w"> </span><span class="k">for</span><span class="w"> </span>ALL<span class="w"> </span>running<span class="w"> </span>containers.
-<span class="w">    </span>-c<span class="p">|</span>--capacity<span class="w">   </span>Show<span class="w"> </span>storage<span class="w"> </span>space<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="o">(</span>C<span class="o">)</span>apacity<span class="w"> </span>usage<span class="w"> </span><span class="k">for</span><span class="w"> </span>all<span class="w"> </span>docker<span class="w"> </span>components.
-<span class="w">    </span>-u<span class="p">|</span>--update<span class="w">     </span><span class="o">(</span>U<span class="o">)</span>pdates<span class="w"> </span>infrastrcture<span class="w"> </span>containers.
-<span class="w">    </span>-d<span class="p">|</span>--redeploy<span class="w">   </span>Re<span class="o">(</span>d<span class="o">)</span>eploy<span class="w"> </span>the<span class="w"> </span>infrastructure<span class="w"> </span>containers.<span class="w"> </span>
-<span class="w">    </span>-s<span class="p">|</span>--start<span class="w">      </span><span class="o">(</span>S<span class="o">)</span>tarts<span class="w"> </span>infrastrcture<span class="w"> </span>conatiners.
-<span class="w">    </span>-p<span class="p">|</span>--stop<span class="w">       </span>Sto<span class="o">(</span>p<span class="o">)</span>s<span class="w"> </span>infrastrcture<span class="w"> </span>containers.
-<span class="w">    </span>-r<span class="p">|</span>--restart<span class="w">    </span><span class="o">(</span>R<span class="o">)</span>estarts<span class="w"> </span>infrastrcture<span class="w"> </span>containers.
-<span class="w">    </span>-k<span class="p">|</span>--kill<span class="w">       </span><span class="o">(</span>K<span class="o">)</span>ill<span class="w"> </span>ALL<span class="w"> </span>running<span class="w"> </span>containers.
-</code></pre></div>
-<h2 id="roadmap">Roadmap</h2>
-<p>Here you can see what the future holds.</p>
-<hr />
-<h2 id="release-notes">Release Notes</h2>
-<p><strong>1.0.0</strong></p>
+<h3 id="interactive-mode">Interactive Mode</h3>
+<p>Run <code>./peon</code> with no arguments for the interactive administration menu
+(list all containers, PEON application containers, game containers).</p>
+<h3 id="non-interactive-mode">Non-Interactive Mode</h3>
+<p>Run <code>./peon [flags]</code> to execute an action and exit:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-h, --help</code></td>
+<td>Show help</td>
+</tr>
+<tr>
+<td><code>-t, --status</code></td>
+<td>Status of all containers</td>
+</tr>
+<tr>
+<td><code>-l, --list</code></td>
+<td>List running game containers</td>
+</tr>
+<tr>
+<td><code>-m, --metrics</code></td>
+<td>Performance statistics for all running containers</td>
+</tr>
+<tr>
+<td><code>-c, --capacity</code></td>
+<td>Storage space and capacity usage for all Docker components</td>
+</tr>
+<tr>
+<td><code>-u, --update</code></td>
+<td>Update infrastructure containers</td>
+</tr>
+<tr>
+<td><code>-d, --redeploy</code></td>
+<td>Redeploy the infrastructure containers</td>
+</tr>
+<tr>
+<td><code>-s, --start</code></td>
+<td>Start infrastructure containers</td>
+</tr>
+<tr>
+<td><code>-p, --stop</code></td>
+<td>Stop infrastructure containers</td>
+</tr>
+<tr>
+<td><code>-r, --restart</code></td>
+<td>Restart infrastructure containers</td>
+</tr>
+<tr>
+<td><code>-k, --kill</code></td>
+<td>Kill all running containers</td>
+</tr>
+</tbody>
+</table>
+<p>Infrastructure compose actions always target the PEON installation root.</p>
+<h2 id="companion-tools">Companion Tools</h2>
+<p>The <code>cli/bin</code> folder also ships:</p>
 <ul>
-<li>[x] CHANGE :tools: Removed <code>peon_dir</code> file from build. </li>
+<li><code>connect</code> — shell into a PEON container (restricted to <code>peon.*</code>
+  containers; <code>--any</code> overrides)</li>
+<li><code>logs</code> — tail a container's logs (same restriction; <code>--any</code> overrides)</li>
+<li><code>test_port</code> — test connectivity to <code>&lt;host&gt; &lt;port&gt;</code></li>
 </ul>
+<h2 id="release-notes">Release Notes</h2>
+<p><strong>1.0.0</strong> — removed the <code>peon_dir</code> file from the build.</p>
 
 
 
@@ -1996,6 +2027,8 @@ Just run <code>./peon [flags]</code></p>
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

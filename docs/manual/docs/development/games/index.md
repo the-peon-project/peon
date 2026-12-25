@@ -1,119 +1,106 @@
-# Introduction
+# Game Server Development
 
-Here are the notes on the game server development.
+Notes on developing PEON game server recipes (war plans).
 
 ## Resources
 
-### Dedicated Server Possibilities
-
-#### Steam
-
-An active development list can be found [here](https://developer.valvesoftware.com/wiki/Dedicated_Servers_List)
+- [Steam dedicated servers list](https://developer.valvesoftware.com/wiki/Dedicated_Servers_List)
+  — active list of Steam dedicated servers
 
 ## Development Guidelines
 
 ### Standardization
 
-The aim is to figure out how to standardize the deployment of servers such that creating and deploying new servers is as simple as possible.
+The aim is to standardize server deployment so that creating and deploying
+new servers is as simple as possible.
 
-#### Hierarchy of importance
+### Decision Hierarchy
 
-When a technical decision needs to be made, the below list indicates how the outcome should be decided best. *For example_, if a particular architecture is easy_ to implement, but at the cost of user functionality, then try to identify a better solution.*
+When a technical decision needs to be made, weigh these in order:
 
-- User simplicity: The overriding deciding factor will always be, what would make the experience better for the user.
-- Developer Simplicity: The second highest priority is making extending the platform's functionality should be paramount to the design decision.
-- Default Builds: If possible, default to the `umlatt/steamcmd`/`umlatt/steamcmd-wine`-based container image/s that have been built with PEON in mind. This should reduce the need for custom work for the rest of the platform. *Even if that means opening up a ticket against the relevant project so that we can improve it accordingly.
+1. **User simplicity** — what makes the experience better for the user.
+2. **Developer simplicity** — how easy the change is to extend and maintain.
+3. **Default builds** — prefer the PEON-oriented container images
+   (`umlatt/steamcmd`, `umlatt/steamcmd-winehq`, `umlatt/steamcmd-proton`);
+   open tickets against those projects to improve them rather than forking.
 
-> *Don't be afraid to discard excellent code, just because its excellent. Good code can always find another home. A poor use of good code is a poor use of time.*
+### Rollout Stages
 
-### Untested rollout status
+The game catalog uses explicit rollout stages (`working`, `untested`,
+`planned`):
 
-The game catalog now uses explicit rollout stages (`working`, `untested`, `planned`).
+- Product-facing list: [game catalog](../../games.md)
+- Before a title is promoted to `working`, its dedicated-server app id,
+  startup command and game-specific port/storage behaviour need
+  validation.
+- Product docs list self-hostable servers only.
 
-- Product-facing list: [Supported Games](../../games.md)
-- Engineering expectation: each `untested` title needs dedicated-server app-id verification, startup command validation, and game-specific port/storage hardening before promotion to `working`.
-- Product docs intentionally list only self-hostable servers.
+## War Plan Structure
 
-### Directory Structure
+Each war plan lives in its own directory under `warplans/`:
 
-```bash
-./data/             # DIR: This is where the game server binaries/files are stored
-./peon/             # DIR: This is for PEON status information files
-./upload/           # DIR: *This is a folder where custom settings files can be uploaded so that they can be implemented.
-./user/             # DIR: *This should be mapped to any user data that needs to be retained (such as a 'world save')
-.env                # FILE: This is the main configuration mechanism. All customizations should be implemented here.
-docker-compose.yml  # FILE: This defines the game server build. No hard coding of settings is to be done here (unless they are unchangeable)
-settings.json       # FILE: *This file will be the main mechanism the orchestrator will use to understand the mapping of the server to the host. (Such as custom/changeable files and so on) 
-sever_start         # FILE: This file defines which command and how to run it, in order for the unique server instance to start.
+```
+warplans/<game_uid>/
+├── plan.json      # the recipe
+├── README.md      # stand-alone usage guide
+├── actions/       # lifecycle scripts (server_start, init_custom, ...)
+└── logo.png       # game logo (hydrated into the Web UI catalog)
 ```
 
-*\*These are not always used.*
+### plan.json
 
-### Settings File
-
-:warning: The `settings.json` file is required for all recipes (when being used by PEON) as it provides the relevant directive to PEON, to handle the container appropriately.
-
-#### metadata
-
-The information about the plan as well as indicating to PEON which deployment paradigm must be followed
-
-| Key | Example | Description |
-| - | - | - |
-| `gid` | `csgo` | the **PEON** game id (this value is what PEON uses to manage the appropriate game resources) |
-| `version` | `1.0.1` | The current PEON build based on the release notes |
-| `mode` | `steamcmd` | Informs the Orchestrator which container and therefore paradigm must be used to handle the resource. The only mode possibilities are defined by what is supported by PEON currently. [WarTable/Modes](http://docs.warcamp.org/development/02_wartable/#modes)|
-
-#### env_vars
-
-These are environment variables that are supplied to the relevant container. (They are pushed into the `.env` file for the server)
-
-The environment variable name is provided as a key, with its value being a collection of settings.
-
-Each environment variable is made up of three component settings.
-
-| Key |  Description |
-| - | - |
-| `default` |  This is the default setting, as defined by the plan (and will not be changed) |
-| `value` |  This is the new setting (it will override what is in default within the container)s |
-| `optional` | This indicates whether or not this value is required by the plan. |
-
-*If there are no special `env_vars` to provide, you may leave this section out.*
-
-#### files
-
-These are for locating the game server's specific config files. This should allow fine-grained control over the server's functioning for more advanced users.
-
-The key, in files, is the filename, with the values containing file metadata.
-
-| Key |  Description |
-| - | - |
-| `path` |  This indicates the path, within the container, where the file should/does reside. |
-| `sample` |  This indicates that there is a default file in that location (which can then be retrieved for the user to configure) |
-| `default` | This indicates to PEON whether the server is running a user-modified file or the default file. |
-
-*If there are no special `config_files` to provide, you may leave this section out.*
-
-#### Example
+The recipe the orchestrator uses to generate the server's
+docker-compose manifest. Example (Valheim):
 
 ```json
 {
-    "metadata" : {
-        "gid" : "csgo",
-        "version" : "1.0.0",
-        "mode" : "steamcmd"
+    "metadata": {
+        "game_uid": "valheim",
+        "warcamp": "default",
+        "version": "1.0.0",
+        "description": "A Valheim game server for PEON.",
+        "mode": "steamcmd",
+        "hostname": "peon.warcamp.valheim",
+        "image": "umlatt/steamcmd"
     },
-    "env_vars" : {
-        "STEAM_GSLT"     : { "default" : 0,             "value" : null, "optional" : true },
-        "CSGO_GAME_TYPE" : { "default" : 0,             "value" : null, "optional" : true },
-        "CSGO_GAME_MODE" : { "default" : 0,             "value" : null, "optional" : true },
-        "CSGO_MAP_GROUP" : { "default" : "mg_active",   "value" : null, "optional" : true },
-        "CSGO_MAP"       : { "default" : "de_dust2",    "value" : null, "optional" : true }
+    "ports": [
+        [{ "PORT": ["2456", "udp"] }],
+        [{ "PORT": ["2457", "udp"] }],
+        [{ "PORT": ["2458", "udp"] }]
+    ],
+    "environment": {
+        "STEAM_ID": "896660",
+        "SERVER_NAME": null,
+        "WORLD_NAME": null,
+        "PASSWORD": null
     },
-    "files" : {
-        "autoexec.cfg"          : { "path" : "/home/steam/server_files/csgo/cfg/autoexec.cfg", "sample" : null, "default" : true},
-        "server.cfg"            : { "path" : "/home/steam/server_files/csgo/cfg/server.cfg", "sample" : null,  "default" : true},
-        "gamemodes.txt"         : { "path" : "/home/steam/server_files/csgo/gamemodes.txt", "sample" : "/home/steam/server_files/csgo/gamemodes.txt",  "default" : true},
-        "gamemodes_server.txt"  : { "path" : "/home/steam/server_files/csgo/gamemodes_server.txt", "sample" : "gamemodes_server.txt.example",  "default" : true}
+    "volumes": {
+        "~!/actions": "/actions",
+        "~!/data": "/home/steam/steamcmd/data",
+        "~!/config": "/home/steam/config",
+        "~!/user": "/home/steam/.config/unity3d/IronGate/Valheim"
     }
 }
 ```
+
+| Section | Purpose |
+|---------|---------|
+| `metadata` | Plan identity and deployment paradigm: `game_uid` (the PEON game id), `version`, `description`, `mode` (see [War Table modes](../02_wartable.md#modes)), `hostname`, `image` |
+| `ports` | Port groups exposed by the server. Each entry maps a key to `[value, protocol]`; the key name doubles as an environment variable. Use `tcp/udp` to map both protocols |
+| `environment` | Default environment variables for the container. Values left `null` are supplied by the user at deploy time |
+| `volumes` | Host-to-container path mappings. A `~!` prefix resolves against the server's directory on the host |
+
+### Deployed Server Layout
+
+When the orchestrator creates a server it builds
+`servers/<game_uid>/<server_name>/` containing:
+
+| Path | Purpose |
+|------|---------|
+| `actions/` | Lifecycle scripts copied from the plan |
+| `config/` | Server configuration files |
+| `data/` | Game server binaries and files |
+| `user/` | User data to retain (e.g. world saves) |
+
+Customization should go through the plan's environment variables and config
+files rather than hard-coded settings in the generated compose file.

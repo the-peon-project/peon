@@ -2,6 +2,6 @@
 
 ![ACC](../../images/game-logos/assetto_corsa_competizione.png)
 
-## *IN DEVELOPMENT*
+This guide is in development.
 
-[Development Page](../../development/games/assetto_corsa_competizione.md)
+- [Development page](../../development/games/assetto_corsa_competizione.md)

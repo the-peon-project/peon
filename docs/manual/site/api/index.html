@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -320,7 +322,7 @@
         <a href="../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="././" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -708,7 +710,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -770,7 +772,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -801,7 +803,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -827,7 +829,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -880,7 +882,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -955,7 +957,7 @@
           
   
   <span class="md-ellipsis">
-    🔗 API Reference
+    API Reference
   </span>
 
         </a>
@@ -977,551 +979,268 @@
   
 
 
-<h1 id="api-reference">🔗 API Reference</h1>
-<p>Complete reference for the PEON REST API, enabling programmatic server management and automation.</p>
-<p>!!! info "API Version"
-    This documentation covers <strong>PEON API v1</strong> - the current stable version.</p>
-<pre><code>**Base URL**: `http://your-peon-instance:5000/api/v1`
-</code></pre>
-<h2 id="quick-start">🚀 Quick Start</h2>
-<h3 id="authentication">Authentication</h3>
-<p>All API requests require authentication using API tokens:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer YOUR_TOKEN"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>http://localhost:5000/api/v1/servers
-</code></pre></div>
-<h3 id="basic-server-operations">Basic Server Operations</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># List all servers</span>
-GET<span class="w"> </span>/api/v1/servers
-
-<span class="c1"># Create new server  </span>
-POST<span class="w"> </span>/api/v1/servers
-<span class="o">{</span>
-<span class="w">  </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"MyServer"</span>,
-<span class="w">  </span><span class="s2">"game"</span>:<span class="w"> </span><span class="s2">"valheim"</span>,<span class="w"> </span>
-<span class="w">  </span><span class="s2">"config"</span>:<span class="w"> </span><span class="o">{}</span>
-<span class="o">}</span>
-
-<span class="c1"># Start server</span>
-POST<span class="w"> </span>/api/v1/servers/<span class="o">{</span>server_id<span class="o">}</span>/start
-
-<span class="c1"># Stop server</span>
-POST<span class="w"> </span>/api/v1/servers/<span class="o">{</span>server_id<span class="o">}</span>/stop
-</code></pre></div>
-<h2 id="endpoints">📋 Endpoints</h2>
-<h3 id="server-management">Server Management</h3>
-<h4 id="list-servers">List Servers</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/servers</span>
-</code></pre></div>
-<p><strong>Response:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim_001"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Viking Adventures"</span><span class="p">,</span><span class="w"> </span>
-<span class="w">      </span><span class="nt">"game"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"players"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"max_players"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T10:30:00Z"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"last_activity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T15:45:00Z"</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<h4 id="create-server">Create Server</h4>
-<div class="highlight"><pre><span></span><code><span class="err">POST /api/v1/servers</span>
-</code></pre></div>
-<p><strong>Request Body:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Server"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"game"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"max_players"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret123"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"world_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Valhalla"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"difficulty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<p><strong>Response:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim_002"</span><span class="p">,</span><span class="w"> </span>
-<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Server"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"creating"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"estimated_ready"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T10:35:00Z"</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<h4 id="get-server-details">Get Server Details</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/servers/{server_id}</span>
-</code></pre></div>
-<p><strong>Response:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim_001"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Viking Adventures"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"game"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span><span class="w"> </span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"players"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"current"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Player1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Player2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Player3"</span><span class="p">]</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"connection"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.100"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">2456</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"required"</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"cpu_percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">45.2</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"memory_mb"</span><span class="p">:</span><span class="w"> </span><span class="mi">2048</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"disk_gb"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mi">14400</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"last_backup"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T06:00:00Z"</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<h4 id="server-actions">Server Actions</h4>
-<div class="highlight"><pre><span></span><code><span class="err">POST /api/v1/servers/{server_id}/start</span>
-<span class="err">POST /api/v1/servers/{server_id}/stop  </span>
-<span class="err">POST /api/v1/servers/{server_id}/restart</span>
-<span class="err">POST /api/v1/servers/{server_id}/backup</span>
-<span class="err">DELETE /api/v1/servers/{server_id}</span>
-</code></pre></div>
-<h3 id="game-catalog">Game Catalog</h3>
-<h4 id="list-available-games">List Available Games</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/games</span>
-</code></pre></div>
-<p><strong>Response:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"games"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Valheim"</span><span class="p">,</span><span class="w"> </span>
-<span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Viking survival adventure"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stable"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"default_config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"max_players"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"difficulty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"pvp"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"config_schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"max_players"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"world_name"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dedicate"</span><span class="p">}</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<h4 id="get-game-configuration-schema">Get Game Configuration Schema</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/games/{game_id}/config</span>
-</code></pre></div>
-<h3 id="system-information">System Information</h3>
-<h4 id="system-status">System Status</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/system/status</span>
-</code></pre></div>
-<p><strong>Response:</strong>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.0.0"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"servers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"running"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"stopped"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"cpu_cores"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"cpu_percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">32.5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"memory_total_gb"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"memory_used_gb"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.4</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"disk_total_gb"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"disk_used_gb"</span><span class="p">:</span><span class="w"> </span><span class="mf">156.8</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div></p>
-<h4 id="system-health-check">System Health Check</h4>
-<div class="highlight"><pre><span></span><code><span class="err">GET /api/v1/system/health</span>
-</code></pre></div>
-<h2 id="authentication_1">🔐 Authentication</h2>
-<h3 id="token-based-authentication">Token-Based Authentication</h3>
-<p>PEON uses Bearer tokens for API authentication:</p>
-<div class="highlight"><pre><span></span><code><span class="err">Authorization: Bearer YOUR_API_TOKEN</span>
-</code></pre></div>
-<h3 id="generating-tokens">Generating Tokens</h3>
-<p>Tokens are generated through the web interface or orchestrator configuration:</p>
-<ol>
-<li><strong>Web UI</strong>: Navigate to Settings → API Tokens</li>
-<li><strong>Config File</strong>: Add to <code>config/api_tokens.json</code></li>
-<li><strong>Environment Variable</strong>: Set <code>PEON_API_TOKEN</code></li>
-</ol>
-<h3 id="token-scopes">Token Scopes</h3>
-<p>Different tokens can have different permissions:</p>
+<h1 id="api-reference">API Reference</h1>
+<p>Reference for the PEON orchestrator REST API (v1). For concepts and worked
+examples, see the <a href="../guides/02_rest_api/">REST API guide</a>.</p>
 <ul>
-<li><strong><code>read</code></strong> - View servers and system status</li>
-<li><strong><code>write</code></strong> - Create, modify, and delete servers</li>
-<li><strong><code>admin</code></strong> - Full system administration access</li>
+<li><strong>Base URL</strong>: <code>{{orchestrator_url}}:5000/api/v1/</code></li>
+<li><strong>Authentication</strong>: <code>X-Api-Key</code> header on every request (key set via
+  <code>PEON_API_KEY</code> in the orchestrator's <code>.env</code>)</li>
+<li><strong>Payloads</strong>: JSON</li>
+<li><strong>Interactive docs</strong>: FastAPI OpenAPI at <code>/docs</code> on the orchestrator, or
+  through the Web UI at <code>/api/proxy/{orchestrator_id}/docs</code></li>
 </ul>
-<h2 id="response-formats">📊 Response Formats</h2>
-<h3 id="success-responses">Success Responses</h3>
-<p>All successful API calls return JSON with consistent structure:</p>
+<h2 id="server-identifiers">Server Identifiers</h2>
+<p>A server UID has the form <code>GAME_UID.SERVERNAME</code>, e.g. <code>valheim.myvalheim</code>.
+The game UID must exist in the orchestrator's plan list. Providing only
+<code>GAME_UID</code> on create uses the host's default war camp name.</p>
+<h2 id="endpoints">Endpoints</h2>
+<h3 id="orchestrator">Orchestrator</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/orchestrator</code></td>
+<td>Orchestrator info</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servers-collection">Servers (collection)</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/servers</code></td>
+<td>List all game servers registered to the orchestrator</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/servers</code></td>
+<td>Scan the servers folder and import any available servers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="server-single">Server (single)</h3>
+<p><code>/server/{action}/{server_uid}</code></p>
+<p><strong>GET actions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get</code></td>
+<td>Server details</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>Server details with performance statistics</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>Download a copy of the server's config and user files</td>
+</tr>
+<tr>
+<td><code>logs</code></td>
+<td>Container logs. Query params: <code>lines</code> (default 200), <code>session_only</code> (default true)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PUT actions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create</code></td>
+<td>Create a new game server, then start it unless <code>start_later</code> is set</td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>Update the server. Payload <code>{"mode": "server\|image\|full\|reinit"}</code> (default <code>full</code>)</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>Start the server; can schedule an automated stop</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>Stop the server, or schedule a delayed stop</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>Restart the server</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Update the description. Payload <code>{"description": "..."}</code></td>
+</tr>
+<tr>
+<td><code>skip</code></td>
+<td>No-op; bypass additional actions when required</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DELETE actions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destroy</code></td>
+<td>Remove the server container, keeping server and config files. Payload <code>{"eradicate": true}</code> also deletes the files</td>
+</tr>
+<tr>
+<td><code>eradicate</code></td>
+<td>Remove the container and all game data and config files</td>
+</tr>
+</tbody>
+</table>
+<h3 id="plans">Plans</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/plans</code></td>
+<td>List local game plans</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/plans</code></td>
+<td>Download the latest plan list from the PEON project (git sparse-checkout of the monorepo's <code>warplans/</code> directory)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plan/{game_uid}</code></td>
+<td>Get one plan, including its settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="create-payload">Create Payload</h2>
+<p>Settings come from the game's plan (<code>GET /plan/{game_uid}</code>). Settings the
+plan exposes without a default are required; the rest are optional.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* response data */</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T10:30:00Z"</span>
+<span class="w">    </span><span class="nt">"SERVER_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"WORLD_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"PASSWORD"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A PEON game server for valheim."</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="error-responses">Error Responses</h3>
-<p>Error responses include detailed information:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INVALID_GAME"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The specified game 'minecraft' is not supported"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"supported_games"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"valheim"</span><span class="p">,</span><span class="w"> </span><span class="s2">"palworld"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cs2"</span><span class="p">]</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T10:30:00Z"</span>
-<span class="p">}</span>
-</code></pre></div>
-<h3 id="http-status-codes">HTTP Status Codes</h3>
+<p>Optional flags accepted by <code>create</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_later</code></td>
+<td>Create the server files without starting the server</td>
+</tr>
+<tr>
+<td><code>noclean</code></td>
+<td>Keep the server folder if creation fails (default: clean up)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="update-modes">Update Modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server</code></td>
+<td>Update game files only</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Update the container image only</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>Update both image and game files</td>
+</tr>
+<tr>
+<td><code>reinit</code></td>
+<td>Delete server data (not user data), then run <code>full</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errors">Errors</h2>
+<p>Errors are returned as JSON with an HTTP status code:</p>
 <table>
 <thead>
 <tr>
 <th>Code</th>
 <th>Meaning</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>200</code></td>
-<td>OK</td>
-<td>Request successful</td>
-</tr>
-<tr>
-<td><code>201</code></td>
-<td>Created</td>
-<td>Resource created successfully</td>
+<td>Success</td>
 </tr>
 <tr>
 <td><code>400</code></td>
-<td>Bad Request</td>
-<td>Invalid request parameters</td>
+<td>Bad request (invalid action, missing argument, failed operation)</td>
 </tr>
 <tr>
 <td><code>401</code></td>
-<td>Unauthorized</td>
-<td>Authentication required</td>
-</tr>
-<tr>
-<td><code>403</code></td>
-<td>Forbidden</td>
-<td>Insufficient permissions</td>
+<td>Unauthorized (missing or wrong API key)</td>
 </tr>
 <tr>
 <td><code>404</code></td>
-<td>Not Found</td>
-<td>Resource not found</td>
-</tr>
-<tr>
-<td><code>409</code></td>
-<td>Conflict</td>
-<td>Resource already exists</td>
-</tr>
-<tr>
-<td><code>422</code></td>
-<td>Unprocessable Entity</td>
-<td>Validation failed</td>
+<td>Server, plan or action not found</td>
 </tr>
 <tr>
 <td><code>500</code></td>
-<td>Internal Server Error</td>
-<td>Server error occurred</td>
+<td>Internal server error</td>
 </tr>
 </tbody>
 </table>
-<h2 id="webhooks">🔄 Webhooks</h2>
-<h3 id="configuring-webhooks">Configuring Webhooks</h3>
-<p>Configure PEON to send notifications to external services:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"webhooks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"server_events"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://your-app.com/peon-webhook"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"server.created"</span><span class="p">,</span><span class="w"> </span><span class="s2">"server.started"</span><span class="p">,</span><span class="w"> </span><span class="s2">"server.stopped"</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"secret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"webhook_secret_key"</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<h3 id="webhook-events">Webhook Events</h3>
-<p>PEON sends webhooks for these events:</p>
-<table>
-<thead>
-<tr>
-<th>Event</th>
-<th>Description</th>
-<th>Payload</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>server.created</code></td>
-<td>New server created</td>
-<td>Server details</td>
-</tr>
-<tr>
-<td><code>server.started</code></td>
-<td>Server started</td>
-<td>Server status</td>
-</tr>
-<tr>
-<td><code>server.stopped</code></td>
-<td>Server stopped</td>
-<td>Server status</td>
-</tr>
-<tr>
-<td><code>server.deleted</code></td>
-<td>Server deleted</td>
-<td>Server ID</td>
-</tr>
-<tr>
-<td><code>system.maintenance</code></td>
-<td>System maintenance mode</td>
-<td>Maintenance details</td>
-</tr>
-</tbody>
-</table>
-<h3 id="webhook-payload-example">Webhook Payload Example</h3>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"server.started"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-15T10:30:00Z"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"server_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim_001"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Viking Adventures"</span><span class="p">,</span><span class="w"> </span>
-<span class="w">    </span><span class="nt">"game"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running"</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<h2 id="code-examples">💻 Code Examples</h2>
-<h3 id="python-example">Python Example</h3>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-
-<span class="n">API_BASE</span> <span class="o">=</span> <span class="s2">"http://localhost:5000/api/v1"</span>
-<span class="n">TOKEN</span> <span class="o">=</span> <span class="s2">"your_api_token"</span>
-
-<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">TOKEN</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
-
-<span class="c1"># Create server</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers"</span><span class="p">,</span> 
-    <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span>
-    <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"My Valheim Server"</span><span class="p">,</span>
-        <span class="s2">"game"</span><span class="p">:</span> <span class="s2">"valheim"</span><span class="p">,</span>
-        <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">"max_players"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
-            <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"vikings123"</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-<span class="p">)</span>
-
-<span class="n">server</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Created server: </span><span class="si">{</span><span class="n">server</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># Start server</span>
-<span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers/</span><span class="si">{</span><span class="n">server</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">/start"</span><span class="p">,</span> 
-              <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="javascript-example">JavaScript Example</h3>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">API_BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'http://localhost:5000/api/v1'</span><span class="p">;</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">TOKEN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'your_api_token'</span><span class="p">;</span>
-
-<span class="kd">const</span><span class="w"> </span><span class="nx">headers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="s1">'Authorization'</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">TOKEN</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
-<span class="w">  </span><span class="s1">'Content-Type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'application/json'</span>
-<span class="p">};</span>
-
-<span class="c1">// Create and start server</span>
-<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">createServer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">API_BASE</span><span class="si">}</span><span class="sb">/servers`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">headers</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
-<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Node.js Server'</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">game</span><span class="o">:</span><span class="w"> </span><span class="s1">'palworld'</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">max_players</span><span class="o">:</span><span class="w"> </span><span class="mf">16</span>
-<span class="w">      </span><span class="p">}</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="w">  </span><span class="p">});</span>
-
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Server created:'</span><span class="p">,</span><span class="w"> </span><span class="nx">server</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
-
-<span class="w">  </span><span class="c1">// Start the server</span>
-<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">API_BASE</span><span class="si">}</span><span class="sb">/servers/</span><span class="si">${</span><span class="nx">server</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/start`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">headers</span>
-<span class="w">  </span><span class="p">});</span>
-<span class="p">}</span>
-</code></pre></div>
-<h3 id="curl-examples">cURL Examples</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># List all servers</span>
-curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer YOUR_TOKEN"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>http://localhost:5000/api/v1/servers
-
-<span class="c1"># Create Palworld server</span>
-curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer YOUR_TOKEN"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"name":"Pal Paradise","game":"palworld","config":{"max_players":20}}'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>http://localhost:5000/api/v1/servers
-
-<span class="c1"># Get server status</span>
-curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer YOUR_TOKEN"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>http://localhost:5000/api/v1/servers/palworld_001
-
-<span class="c1"># Start server</span>
-curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer YOUR_TOKEN"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>http://localhost:5000/api/v1/servers/palworld_001/start
-</code></pre></div>
-<h2 id="advanced-usage">🔧 Advanced Usage</h2>
-<h3 id="batch-operations">Batch Operations</h3>
-<p>Create multiple servers efficiently:</p>
-<div class="highlight"><pre><span></span><code><span class="n">games</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'valheim'</span><span class="p">,</span> <span class="s1">'palworld'</span><span class="p">,</span> <span class="s1">'cs2'</span><span class="p">]</span>
-<span class="n">servers</span> <span class="o">=</span> <span class="p">[]</span>
-
-<span class="k">for</span> <span class="n">game</span> <span class="ow">in</span> <span class="n">games</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers"</span><span class="p">,</span>
-        <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span>
-        <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Community </span><span class="si">{</span><span class="n">game</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> Server"</span><span class="p">,</span>
-            <span class="s2">"game"</span><span class="p">:</span> <span class="n">game</span><span class="p">,</span>
-            <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"max_players"</span><span class="p">:</span> <span class="mi">32</span><span class="p">}</span>
-        <span class="p">}</span>
-    <span class="p">)</span>
-    <span class="n">servers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
-
-<span class="c1"># Start all servers</span>
-<span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
-    <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers/</span><span class="si">{</span><span class="n">server</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">/start"</span><span class="p">,</span>
-                 <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="monitoring-and-alerts">Monitoring and Alerts</h3>
-<p>Set up automated monitoring:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">monitor_servers</span><span class="p">():</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-        <span class="n">servers</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s1">'servers'</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">server</span> <span class="ow">in</span> <span class="n">servers</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">server</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'error'</span><span class="p">:</span>
-                <span class="n">send_alert</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Server </span><span class="si">{</span><span class="n">server</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> has errors!"</span><span class="p">)</span>
-
-        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>  <span class="c1"># Check every minute</span>
-</code></pre></div>
-<h3 id="configuration-templates">Configuration Templates</h3>
-<p>Use templates for consistent server deployment:</p>
-<div class="highlight"><pre><span></span><code><span class="n">TEMPLATES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'competitive_cs2'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'game'</span><span class="p">:</span> <span class="s1">'cs2'</span><span class="p">,</span>
-        <span class="s1">'config'</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">'max_players'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-            <span class="s1">'game_mode'</span><span class="p">:</span> <span class="s1">'competitive'</span><span class="p">,</span>
-            <span class="s1">'map'</span><span class="p">:</span> <span class="s1">'de_dust2'</span>
-        <span class="p">}</span>
-    <span class="p">},</span>
-    <span class="s1">'casual_valheim'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'game'</span><span class="p">:</span> <span class="s1">'valheim'</span><span class="p">,</span> 
-        <span class="s1">'config'</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">'max_players'</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-            <span class="s1">'difficulty'</span><span class="p">:</span> <span class="s1">'easy'</span><span class="p">,</span>
-            <span class="s1">'pvp'</span><span class="p">:</span> <span class="kc">False</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">create_from_template</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="n">server_name</span><span class="p">):</span>
-    <span class="n">template</span> <span class="o">=</span> <span class="n">TEMPLATES</span><span class="p">[</span><span class="n">template_name</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_BASE</span><span class="si">}</span><span class="s2">/servers"</span><span class="p">,</span>
-        <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span>
-        <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-            <span class="s1">'name'</span><span class="p">:</span> <span class="n">server_name</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">template</span>
-        <span class="p">}</span>
-    <span class="p">)</span>
-</code></pre></div>
-<h2 id="error-handling">🐛 Error Handling</h2>
-<h3 id="common-error-scenarios">Common Error Scenarios</h3>
-<p>Handle typical API errors gracefully:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">requests.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">RequestException</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">safe_api_call</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-
-    <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"Server not found"</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">409</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"Server already exists"</span><span class="p">)</span> 
-        <span class="k">elif</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">422</span><span class="p">:</span>
-            <span class="n">errors</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="p">{})</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Validation failed: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-    <span class="k">except</span> <span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="kc">None</span>
-</code></pre></div>
-<h3 id="rate-limiting">Rate Limiting</h3>
-<p>PEON implements rate limiting to prevent abuse:</p>
+<h2 id="client-resources">Client Resources</h2>
 <ul>
-<li><strong>100 requests per minute</strong> per API token</li>
-<li><strong>429 Too Many Requests</strong> when limit exceeded  </li>
-<li><strong>Retry-After</strong> header indicates wait time</li>
-</ul>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">rate_limited_request</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">429</span><span class="p">:</span>
-        <span class="n">retry_after</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'Retry-After'</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rate limited. Waiting </span><span class="si">{</span><span class="n">retry_after</span><span class="si">}</span><span class="s2"> seconds..."</span><span class="p">)</span>
-        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">retry_after</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">rate_limited_request</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">response</span>
-</code></pre></div>
-<h2 id="additional-resources">📚 Additional Resources</h2>
-<h3 id="development-tools">Development Tools</h3>
-<ul>
-<li><strong><a href="https://github.com/the-peon-project/peon/blob/main/docs/api/PEON_API.postman_collection.json">Postman Collection</a></strong> - Pre-configured API requests</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/blob/main/docs/api/openapi.yaml">OpenAPI Spec</a></strong> - Complete API specification</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/wiki/SDKs">SDKs and Libraries</a></strong> - Community-contributed API clients</li>
-</ul>
-<h3 id="community-resources">Community Resources</h3>
-<ul>
-<li><strong><a href="https://github.com/the-peon-project/peon-api-examples">API Examples Repository</a></strong> - Code samples and tutorials</li>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Discord #api-support</a></strong> - Get help from developers</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/blob/main/CHANGELOG.md">API Changelog</a></strong> - Version history and breaking changes</li>
-</ul>
-<hr />
-<h2 id="need-help">🆘 Need Help?</h2>
-<ul>
-<li><strong><a href="https://discord.gg/KJFVyayH8g">Discord Community</a></strong> - Real-time API support</li>
-<li><strong><a href="https://github.com/the-peon-project/peon/issues">GitHub Issues</a></strong> - Report API bugs</li>
-<li><strong><a href="https://stackoverflow.com/questions/tagged/peon-api">Stack Overflow</a></strong> - Community Q&amp;A</li>
+<li><a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json">Postman collection</a></li>
+<li><a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json">Swagger specification</a></li>
+<li><a href="https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno">Bruno collection</a></li>
 </ul>
 
 
@@ -1657,6 +1376,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
     
     
       <script src="../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../javascripts/peon.js"></script>
       
     
   </body>

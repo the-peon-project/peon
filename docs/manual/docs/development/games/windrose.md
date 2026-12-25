@@ -1,27 +1,23 @@
 # Windrose
 
-The PEON war plan that PEON uses to deploy your game server.
+The PEON war plan for deploying a Windrose game server.
 
 ## Official Documentation
 
-- [Windrose Dedicated Server Guide](https://playwindrose.com/dedicated-server-guide/)
+- [Windrose dedicated server guide](https://playwindrose.com/dedicated-server-guide/)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/windrose)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/windrose)
 
-## Runtime Notes
+## Technical Details
 
-- Dedicated server SteamCMD app id: `4129620`
-- Server launch binary: `WindroseServer.exe`
-- Dedicated server mode uses `steamcmd-proton` to keep PEON runtime state files populated for API surfaces
-- Default direct connection port: `7777` (`tcp/udp`)
+- **Steam app id**: `4129620`
+- **Server launch binary**: `WindroseServer.exe`
+- **Mode**: `steamcmd-proton`, keeping PEON runtime state files populated
+  for the API surfaces
+- **Default port**: `7777` (`tcp/udp`)
 
-## Features
+## Status
 
----
-
-### 2026/08/05
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released (2026-08-05). No open feature requests.

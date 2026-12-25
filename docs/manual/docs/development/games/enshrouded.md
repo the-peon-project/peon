@@ -1,23 +1,18 @@
 # Enshrouded
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying an Enshrouded game server.
 
 ![Enshrouded](../../images/game-logos/enshrouded.png)
 
 ## Official Documentation
 
-[Source Guide](https://pimylifeup.com/ubuntu-enshrouded-server/)
+- [Dedicated server guide](https://pimylifeup.com/ubuntu-enshrouded-server/)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/enshrouded)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/enshrouded)
 
-## Features
+## Status
 
-- [ ] *None requested*
-
----
-
-- [x] CHANGED :tools: Fixed a hard coded proton issue
-- [x] RELEASED :zap: Plan is available for use.
-- [x] INITIALISED :airplane: Initial build.
+Released. A hard-coded Proton path issue has been fixed. No open feature
+requests.

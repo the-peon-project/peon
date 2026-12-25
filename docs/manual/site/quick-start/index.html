@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -228,7 +230,7 @@
         <a href="././" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -545,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -567,7 +569,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🚀 Quick Start
+  Quick Start
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -683,7 +685,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -715,7 +717,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -784,7 +786,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -843,7 +845,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -873,7 +875,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -899,7 +901,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -952,7 +954,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1031,7 +1033,7 @@
           
   
   <span class="md-ellipsis">
-    🚀 Quick Start
+    Quick Start
   </span>
 
         </a>
@@ -1053,17 +1055,23 @@
   
 
 
-<h1 id="quick-start-guide">Quick Start Guide</h1>
-<p>Welcome to PEON! This guide will help you get your first game server running in minutes.</p>
-<h2 id="what-is-peon">What is PEON?</h2>
-<p>PEON is a <strong>Game Server as a Service (GSaaS)</strong> platform that makes hosting game servers simple. Whether you're running Minecraft, Valheim, Palworld, or any other supported game, PEON handles the complexity for you.</p>
-<h3 id="key-benefits">🎯 Key Benefits</h3>
+<h1 id="quick-start">Quick Start</h1>
+<p>Get your first game server running with PEON.</p>
+<h2 id="what-is-peon">What Is PEON?</h2>
+<p>PEON is a Game Server as a Service (GSaaS) platform. It runs dedicated game
+servers as Docker containers and manages them through an orchestrator
+service, which you can drive from Discord, a web dashboard, the command
+line, or the REST API.</p>
+<blockquote>
+<p>"Something need doing?" — the orchestrator's entire service pitch.</p>
+</blockquote>
+<h3 id="key-points">Key Points</h3>
 <ul>
-<li><strong>Easy Setup</strong>: Deploy servers with a few clicks</li>
-<li><strong>Discord Integration</strong>: Manage servers directly from Discord</li>
-<li><strong>Multi-Game Support</strong>: 20+ supported games and growing</li>
-<li><strong>Resource Efficient</strong>: Optimized container-based architecture</li>
-<li><strong>Cross-Platform</strong>: Works on Linux, Windows, and macOS</li>
+<li>Simple setup with Docker Compose</li>
+<li>Discord integration with slash commands and interactive panels</li>
+<li>A catalog of 100 self-hostable games, 28 confirmed working — see the
+  <a href="../games/">game catalog</a></li>
+<li>Resource-efficient container architecture</li>
 </ul>
 <h2 id="architecture-overview">Architecture Overview</h2>
 <pre class="mermaid"><code>graph TB
@@ -1075,17 +1083,16 @@
     E --&gt; G[Game Server 2]
     E --&gt; H[Game Server N]</code></pre>
 <ul>
-<li><strong>Discord Bot</strong>: Modern slash-command interface for server management</li>
-<li><strong>Orchestrator</strong>: Core API that manages all game servers</li>
-<li><strong>Container Runtime</strong>: Secure, isolated environment for each game</li>
-<li><strong>Web UI</strong>: Browser-based management interface</li>
-<li><strong>CLI</strong>: Command-line tools for advanced users</li>
+<li><strong>Discord Bot</strong> — slash-command interface for server management</li>
+<li><strong>Orchestrator</strong> — core API that manages all game servers</li>
+<li><strong>Container runtime</strong> — Docker, one isolated container per game server</li>
+<li><strong>Web UI</strong> — browser-based management dashboard</li>
+<li><strong>CLI</strong> — command-line tools for the host</li>
 </ul>
 <h2 id="next-steps">Next Steps</h2>
-<p>Choose your installation method:</p>
 <ul>
-<li><strong><a href="installation/">🚀 Quick Install</a></strong> - Docker Compose (recommended)</li>
-<li><strong><a href="first-server/">🎮 First Server</a></strong> - Deploy your first game server</li>
+<li><a href="installation/">Installation</a> — deploy PEON with Docker Compose</li>
+<li><a href="first-server/">First Server</a> — deploy your first game server</li>
 </ul>
 
 
@@ -1221,6 +1228,8 @@
     
     
       <script src="../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../javascripts/peon.js"></script>
       
     
   </body>

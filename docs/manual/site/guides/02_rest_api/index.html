@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -262,7 +264,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -279,7 +281,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../../development/" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -610,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -632,7 +634,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  📖 User Guide
+  User Guide
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -732,34 +734,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#restful-api" class="md-nav__link">
+  <a href="#interactive-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        RESTful API
+        Interactive Documentation
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="RESTful API">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#authorization" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Authorization
+        Conventions
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Authorization">
+    <nav class="md-nav" aria-label="Conventions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#api-key" class="md-nav__link">
+  <a href="#authentication-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        API-KEY
+        Authentication Example
       </span>
     </span>
   </a>
@@ -770,24 +771,35 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#basic-overview" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#endpoints-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Basic Overview
+        Endpoints at a Glance
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Basic Overview">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#base-uriurl" class="md-nav__link">
+  <a href="#list-servers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Base URI/URL
+        List Servers
       </span>
     </span>
   </a>
@@ -795,34 +807,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#endpoints" class="md-nav__link">
+  <a href="#create-a-server" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Endpoints
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Endpoints">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#servers" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Servers
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Servers">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#payload" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Payload
+        Create a Server
       </span>
     </span>
   </a>
@@ -830,10 +818,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#example" class="md-nav__link">
+  <a href="#server-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Example
+        Server Lifecycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-details-stats-and-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Get Details, Stats and Logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download-a-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Download a Backup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-a-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delete a Server
       </span>
     </span>
   </a>
@@ -844,125 +865,15 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#server" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Server
+        See Also
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Server">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Example
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#plans" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Plans
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Plans">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#payload_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Payload
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Example
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#plan" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Plan
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Plan">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#payload_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Payload
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Example
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1485,7 +1396,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -1554,7 +1465,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -1613,7 +1524,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1643,7 +1554,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1669,7 +1580,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1722,7 +1633,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1803,7 +1714,7 @@
           
   
   <span class="md-ellipsis">
-    📖 User Guide
+    User Guide
   </span>
 
         </a>
@@ -1826,154 +1737,173 @@
 
 
 <h1 id="rest-api">REST API</h1>
-<p>All orchestrators are managed/controlled directly with the REST API.</p>
-<p>The orchestrator now exposes FastAPI OpenAPI docs directly. In a default PEON WebUI deployment, open the Swagger viewer through the WebUI sub-path:</p>
-<p><code>/api/proxy/{orchestrator_id}/docs</code></p>
-<p>This keeps API docs inside the main dashboard surface, and removes the need for a standalone Swagger UI container in default deployments.</p>
-<hr />
-<h2 id="restful-api">RESTful API</h2>
-<p>We are using a RESTful API as it is quite easy and there are plenty of guides on how to use REST as a technology.</p>
-<p>A <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json">Postman collection file</a> can be used for convenience.</p>
-<hr />
-<h3 id="authorization">Authorization</h3>
-<p>We plan on supporting more and more authorization methods. Currently, the below list is what is supported.</p>
-<h4 id="api-key">API-KEY</h4>
-<p>The defaults are as below. Please change these in the <code>.env</code> file for the orchestrator.</p>
+<p>All orchestrator operations go through the REST API. The Discord bot, web
+dashboard and CLI are clients of this same API.</p>
+<h2 id="interactive-documentation">Interactive Documentation</h2>
+<p>The orchestrator exposes FastAPI OpenAPI docs:</p>
+<ul>
+<li>Directly: <code>http://&lt;orchestrator-host&gt;:5000/docs</code></li>
+<li>Through the Web UI (default deployments):
+  <code>/api/proxy/{orchestrator_id}/docs</code></li>
+</ul>
+<p>A <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json">Postman collection</a>
+and <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json">Swagger specification</a>
+ship with the repository, along with a
+<a href="https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno">Bruno collection</a>.
+The complete endpoint reference is in the <a href="../../api/">API Reference</a>.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li><strong>Base URL</strong>: <code>{{orchestrator_url}}:5000/api/v1/</code> — for example
+  <code>http://localhost:5000/api/v1/</code></li>
+<li><strong>Authentication</strong>: every request carries the orchestrator's API key in
+  the <code>X-Api-Key</code> header. The key is set with <code>PEON_API_KEY</code> in the
+  orchestrator's <code>.env</code>.</li>
+<li><strong>Payloads</strong>: JSON.</li>
+<li><strong>Server identifiers</strong>: <code>GAME_UID.SERVERNAME</code> (for example
+  <code>valheim.myvalheim</code>). The game UID must exist in the orchestrator's plan
+  list; the server name is how the server is referenced afterwards.</li>
+<li><strong>Versioning</strong>: the API is at v1. Endpoints are kept stable; breaking
+  changes would be released as a new version.</li>
+</ul>
+<h3 id="authentication-example">Authentication Example</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/orchestrator
+</code></pre></div>
+<h2 id="endpoints-at-a-glance">Endpoints at a Glance</h2>
 <table>
 <thead>
 <tr>
-<th>header key</th>
-<th>value</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>X-Api-Key</code></td>
-<td><code>my-super-secret-api-key</code></td>
+<td>GET</td>
+<td><code>/orchestrator</code></td>
+<td>Orchestrator info</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/servers</code></td>
+<td>List all registered game servers</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/servers</code></td>
+<td>Scan the servers folder and import available servers</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/server/{action}/{server_uid}</code></td>
+<td>Server details, stats, backup download, logs</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/server/{action}/{server_uid}</code></td>
+<td>Create, update, start, stop, restart, describe</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/server/{action}/{server_uid}</code></td>
+<td>Destroy or eradicate a server</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plans</code></td>
+<td>List local game plans</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/plans</code></td>
+<td>Download the latest plan list from the project</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plan/{game_uid}</code></td>
+<td>Get one plan's settings</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h3 id="basic-overview">Basic Overview</h3>
-<p>This API expects a JSON payload in <em>most</em> cases.</p>
-<h4 id="base-uriurl">Base URI/URL</h4>
-<p>The base follows the standard below.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># structure</span>
-<span class="o">{{</span>peon_orchestrator_url<span class="o">}}</span>:<span class="o">{{</span>api_port<span class="o">}}</span>/api/v1/
+<h2 id="examples">Examples</h2>
+<h3 id="list-servers">List Servers</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/servers
+</code></pre></div>
+<h3 id="create-a-server">Create a Server</h3>
+<p>First query the game's plan to see which settings it exposes
+(<code>GET /api/v1/plan/valheim</code>). Settings without a default value are the ones
+you need to provide; the rest are optional.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">        "SERVER_NAME": "",</span>
+<span class="s1">        "WORLD_NAME": "",</span>
+<span class="s1">        "PASSWORD": "",</span>
+<span class="s1">        "description": "A PEON game server for valheim."</span>
+<span class="s1">      }'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/create/valheim.myvalheim
+</code></pre></div>
+<p>Useful optional payload flags:</p>
+<ul>
+<li><code>start_later: true</code> — create the server files without starting</li>
+<li><code>noclean: true</code> — keep the server folder if creation fails (otherwise it
+  is cleaned up automatically)</li>
+</ul>
+<h3 id="server-lifecycle">Server Lifecycle</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Start (optionally schedule a stop)</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/start/valheim.myvalheim
 
-<span class="c1"># some valid examples include</span>
-https://gameserver.cloud:5000/api/v1/
-http://192.168.20.2:5000/api/v1/
-http://localhost:5000/api/v1/
+<span class="c1"># Stop</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/stop/valheim.myvalheim
+
+<span class="c1"># Restart</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/restart/valheim.myvalheim
+
+<span class="c1"># Update (mode: server | image | full | reinit)</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"mode": "server"}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/update/valheim.myvalheim
 </code></pre></div>
-<p>We are currently on version <code>1.0</code> of the API. We will try to keep from having to change endpoints, however, if that has to happen we'll opt to create a new version.</p>
-<h4 id="endpoints">Endpoints</h4>
-<p>The below endpoints are the current GA endpoints for the PEON Orchestrator</p>
-<hr />
-<h5 id="servers">Servers</h5>
-<p>Will list all game servers that are registered to the Orchestrator.</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">servers</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">List all servers registered to Orchestrator</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Scan the servers folder and import any available servers</span>
+<h3 id="get-details-stats-and-logs">Get Details, Stats and Logs</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Details</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/get/valheim.myvalheim
+
+<span class="c1"># Details with performance statistics</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/stats/valheim.myvalheim
+
+<span class="c1"># Container logs (query params: lines, session_only)</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"http://localhost:5000/api/v1/server/logs/valheim.myvalheim?lines=100"</span>
 </code></pre></div>
-<h6 id="payload">Payload</h6>
-<p><em>No payload required</em></p>
-<h6 id="example">Example</h6>
-<p>Creating a <code>Valheim</code> server</p>
-<p>URL</p>
-<div class="highlight"><pre><span></span><code>http://orc.domain.com:5000/api/v1/servers
+<h3 id="download-a-backup">Download a Backup</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-OJ<span class="w"> </span>http://localhost:5000/api/v1/server/save/valheim.myvalheim
 </code></pre></div>
-<p>HEADERS</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"X-Api-Key"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my-super-secret-api-key"</span><span class="w"> </span><span class="p">}</span>
+<p>This packages the server's config and user files for download.</p>
+<h3 id="delete-a-server">Delete a Server</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Remove the container, keep server and config files</span>
+curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/destroy/valheim.myvalheim
+
+<span class="c1"># Remove the container and all data files</span>
+curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:5000/api/v1/server/eradicate/valheim.myvalheim
 </code></pre></div>
-<p>PAYLOAD [BODY]</p>
-<p><em>N/A</em></p>
-<hr />
-<h5 id="server">Server</h5>
-<p>Used for managing a specific server instance with a known <code>SERVERNAME</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">server/get/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Get details of a game server</span>
-<span class="w">    </span><span class="nt">server/stats/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Get details of a game server, with performance statistics</span>
-<span class="w">    </span><span class="nt">server/save/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Download a copy of the config and user files for a server.</span>
-<span class="w">    </span><span class="nt">server/create/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Create a new game server</span>
-<span class="w">        </span><span class="nt">payload</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"description"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"A</span><span class="nv"> </span><span class="s">PEON</span><span class="nv"> </span><span class="s">game</span><span class="nv"> </span><span class="s">server</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">ark."</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"start_later"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"setting01"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="s">"value01"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"setting02"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="s">"value02"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"setting0N"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="s">"value0N"</span><span class="p p-Indicator">}</span><span class="w"> </span><span class="nv">*description</span><span class="w"> </span><span class="err">&amp;</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start_later are optional. **All other settings can be found be querying the game servers's relevant plan.</span>
-<span class="w">    </span><span class="nt">server/start/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Start a specific game server from the Orchestrator</span>
-<span class="w">    </span><span class="nt">server/stop/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Stop a specific game server from the Orchestrator</span>
-<span class="w">    </span><span class="nt">server/restart/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Restart a specific game server from the Orchestrator</span>
-<span class="w">    </span><span class="nt">server/description/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Update the description of a specific game server from the Orchestrator</span>
-<span class="w">    </span><span class="nt">server/destroy/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">DEL</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Removes a game container leaving the server and config files intact (optional flag to delete all files as well)</span>
-<span class="w">        </span><span class="nt">payload</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"eradicate"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="s">"True"</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="nv">*Optional</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">(destructive data removal)</span>
-<span class="w">    </span><span class="nt">server/eradicate/GAME_UID.SERVERNAME</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">DEL</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deletes all game data &amp; config files</span>
-<span class="w">        </span><span class="nt">payload</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"eradicate"</span><span class="nt"> </span><span class="p">:</span><span class="w"> </span><span class="s">"True"</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="nv">*Required</span>
-</code></pre></div>
-<h6 id="example_1">Example</h6>
-<p>Creating a <code>Valheim</code> server
-*Query your Orc's API for the intended game's plan for the relevant settings (e.g. <code>/api/v1/plan/valheim</code>). Settings with empty <code>""</code> are required settings. The others are optional.</p>
-<p>URL</p>
-<div class="highlight"><pre><span></span><code>http://orc.domain.com:5000/api/v1/server/create/{{GAME_UID}}.{{SERVERNAME}}
-</code></pre></div>
-<p>The {{GAME_UID}} value needs to be available to your Orcestrator's plan list.
-The {{SERVERNAME}} value can be different from what is provided in the payload. This {{SERVERNAME}} value will form part of the game server's unique ID and will be how the server is referenced going forward.</p>
-<p>HEADERS</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"X-Api-Key"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my-super-secret-api-key"</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
-<p>PAYLOAD [BODY]</p>
-<p>Only <code>JSON</code> payloads are currently supported.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"SERVER_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"WORLD_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"PASSWORD"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A PEON game server for valheim."</span>
-<span class="p">}</span>
-</code></pre></div>
-<hr />
-<h5 id="plans">Plans</h5>
-<p>Manage available game plans.</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plans</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">List all local game plans.</span>
-<span class="w">    </span><span class="nt">plans</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">PUT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Download latest game plan list from Peon Project.</span>
-</code></pre></div>
-<h6 id="payload_1">Payload</h6>
-<p><em>No payload required</em></p>
-<h6 id="example_2">Example</h6>
-<p>Listing the locally available game plans.</p>
-<p>URL</p>
-<div class="highlight"><pre><span></span><code>http://orc.domain.com:5000/api/v1/plans
-</code></pre></div>
-<p>HEADERS</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"X-Api-Key"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my-super-secret-api-key"</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
-<p>PAYLOAD [BODY]</p>
-<p><em>N/A</em></p>
-<hr />
-<h5 id="plan">Plan</h5>
-<p>Manage a specific game plan.</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">plan/GAME_UID</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">GET</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Get the required/optional settings for a specific game plan.</span>
-</code></pre></div>
-<h6 id="payload_2">Payload</h6>
-<p><em>No payload required</em></p>
-<h6 id="example_3">Example</h6>
-<p>Listing the locally available game plans.</p>
-<p>URL</p>
-<div class="highlight"><pre><span></span><code>http://orc.domain.com:5000/api/v1/plan/{{GAME_UID}}
-</code></pre></div>
-<p>HEADERS</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"X-Api-Key"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my-super-secret-api-key"</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
-<p>PAYLOAD [BODY]</p>
-<p><em>N/A</em></p>
-<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../../api/">API Reference</a> — full endpoint and action table</li>
+<li><a href="../50_bot_discord/">Discord Bot Guide</a> — the same operations from Discord</li>
+<li><a href="../../development/04_webui/">Web UI</a> — the same operations in the browser</li>
+</ul>
 
 
 
@@ -2108,6 +2038,8 @@ The {{SERVERNAME}} value can be different from what is provided in the payload. 
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

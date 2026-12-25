@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1466,7 +1468,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1496,7 +1498,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1522,7 +1524,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1575,7 +1577,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1666,7 +1668,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1744,148 +1746,133 @@
   
 
 
-<h1 id="introduction">Introduction</h1>
-<p>Here are the notes on the game server development.</p>
+<h1 id="game-server-development">Game Server Development</h1>
+<p>Notes on developing PEON game server recipes (war plans).</p>
 <h2 id="resources">Resources</h2>
-<h3 id="dedicated-server-possibilities">Dedicated Server Possibilities</h3>
-<h4 id="steam">Steam</h4>
-<p>An active development list can be found <a href="https://developer.valvesoftware.com/wiki/Dedicated_Servers_List">here</a></p>
+<ul>
+<li><a href="https://developer.valvesoftware.com/wiki/Dedicated_Servers_List">Steam dedicated servers list</a>
+  — active list of Steam dedicated servers</li>
+</ul>
 <h2 id="development-guidelines">Development Guidelines</h2>
 <h3 id="standardization">Standardization</h3>
-<p>The aim is to figure out how to standardize the deployment of servers such that creating and deploying new servers is as simple as possible.</p>
-<h4 id="hierarchy-of-importance">Hierarchy of importance</h4>
-<p>When a technical decision needs to be made, the below list indicates how the outcome should be decided best. <em>For example_, if a particular architecture is easy_ to implement, but at the cost of user functionality, then try to identify a better solution.</em></p>
+<p>The aim is to standardize server deployment so that creating and deploying
+new servers is as simple as possible.</p>
+<h3 id="decision-hierarchy">Decision Hierarchy</h3>
+<p>When a technical decision needs to be made, weigh these in order:</p>
+<ol>
+<li><strong>User simplicity</strong> — what makes the experience better for the user.</li>
+<li><strong>Developer simplicity</strong> — how easy the change is to extend and maintain.</li>
+<li><strong>Default builds</strong> — prefer the PEON-oriented container images
+   (<code>umlatt/steamcmd</code>, <code>umlatt/steamcmd-winehq</code>, <code>umlatt/steamcmd-proton</code>);
+   open tickets against those projects to improve them rather than forking.</li>
+</ol>
+<h3 id="rollout-stages">Rollout Stages</h3>
+<p>The game catalog uses explicit rollout stages (<code>working</code>, <code>untested</code>,
+<code>planned</code>):</p>
 <ul>
-<li>User simplicity: The overriding deciding factor will always be, what would make the experience better for the user.</li>
-<li>Developer Simplicity: The second highest priority is making extending the platform's functionality should be paramount to the design decision.</li>
-<li>Default Builds: If possible, default to the <code>umlatt/steamcmd</code>/<code>umlatt/steamcmd-wine</code>-based container image/s that have been built with PEON in mind. This should reduce the need for custom work for the rest of the platform. *Even if that means opening up a ticket against the relevant project so that we can improve it accordingly.</li>
+<li>Product-facing list: <a href="../../games/">game catalog</a></li>
+<li>Before a title is promoted to <code>working</code>, its dedicated-server app id,
+  startup command and game-specific port/storage behaviour need
+  validation.</li>
+<li>Product docs list self-hostable servers only.</li>
 </ul>
-<blockquote>
-<p><em>Don't be afraid to discard excellent code, just because its excellent. Good code can always find another home. A poor use of good code is a poor use of time.</em></p>
-</blockquote>
-<h3 id="untested-rollout-status">Untested rollout status</h3>
-<p>The game catalog now uses explicit rollout stages (<code>working</code>, <code>untested</code>, <code>planned</code>).</p>
-<ul>
-<li>Product-facing list: <a href="../../games/">Supported Games</a></li>
-<li>Engineering expectation: each <code>untested</code> title needs dedicated-server app-id verification, startup command validation, and game-specific port/storage hardening before promotion to <code>working</code>.</li>
-<li>Product docs intentionally list only self-hostable servers.</li>
-</ul>
-<h3 id="directory-structure">Directory Structure</h3>
-<div class="highlight"><pre><span></span><code>./data/<span class="w">             </span><span class="c1"># DIR: This is where the game server binaries/files are stored</span>
-./peon/<span class="w">             </span><span class="c1"># DIR: This is for PEON status information files</span>
-./upload/<span class="w">           </span><span class="c1"># DIR: *This is a folder where custom settings files can be uploaded so that they can be implemented.</span>
-./user/<span class="w">             </span><span class="c1"># DIR: *This should be mapped to any user data that needs to be retained (such as a 'world save')</span>
-.env<span class="w">                </span><span class="c1"># FILE: This is the main configuration mechanism. All customizations should be implemented here.</span>
-docker-compose.yml<span class="w">  </span><span class="c1"># FILE: This defines the game server build. No hard coding of settings is to be done here (unless they are unchangeable)</span>
-settings.json<span class="w">       </span><span class="c1"># FILE: *This file will be the main mechanism the orchestrator will use to understand the mapping of the server to the host. (Such as custom/changeable files and so on) </span>
-sever_start<span class="w">         </span><span class="c1"># FILE: This file defines which command and how to run it, in order for the unique server instance to start.</span>
+<h2 id="war-plan-structure">War Plan Structure</h2>
+<p>Each war plan lives in its own directory under <code>warplans/</code>:</p>
+<div class="highlight"><pre><span></span><code>warplans/&lt;game_uid&gt;/
+├── plan.json      # the recipe
+├── README.md      # stand-alone usage guide
+├── actions/       # lifecycle scripts (server_start, init_custom, ...)
+└── logo.png       # game logo (hydrated into the Web UI catalog)
 </code></pre></div>
-<p><em>*These are not always used.</em></p>
-<h3 id="settings-file">Settings File</h3>
-<p>:warning: The <code>settings.json</code> file is required for all recipes (when being used by PEON) as it provides the relevant directive to PEON, to handle the container appropriately.</p>
-<h4 id="metadata">metadata</h4>
-<p>The information about the plan as well as indicating to PEON which deployment paradigm must be followed</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Example</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gid</code></td>
-<td><code>csgo</code></td>
-<td>the <strong>PEON</strong> game id (this value is what PEON uses to manage the appropriate game resources)</td>
-</tr>
-<tr>
-<td><code>version</code></td>
-<td><code>1.0.1</code></td>
-<td>The current PEON build based on the release notes</td>
-</tr>
-<tr>
-<td><code>mode</code></td>
-<td><code>steamcmd</code></td>
-<td>Informs the Orchestrator which container and therefore paradigm must be used to handle the resource. The only mode possibilities are defined by what is supported by PEON currently. <a href="http://docs.warcamp.org/development/02_wartable/#modes">WarTable/Modes</a></td>
-</tr>
-</tbody>
-</table>
-<h4 id="env_vars">env_vars</h4>
-<p>These are environment variables that are supplied to the relevant container. (They are pushed into the <code>.env</code> file for the server)</p>
-<p>The environment variable name is provided as a key, with its value being a collection of settings.</p>
-<p>Each environment variable is made up of three component settings.</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>default</code></td>
-<td>This is the default setting, as defined by the plan (and will not be changed)</td>
-</tr>
-<tr>
-<td><code>value</code></td>
-<td>This is the new setting (it will override what is in default within the container)s</td>
-</tr>
-<tr>
-<td><code>optional</code></td>
-<td>This indicates whether or not this value is required by the plan.</td>
-</tr>
-</tbody>
-</table>
-<p><em>If there are no special <code>env_vars</code> to provide, you may leave this section out.</em></p>
-<h4 id="files">files</h4>
-<p>These are for locating the game server's specific config files. This should allow fine-grained control over the server's functioning for more advanced users.</p>
-<p>The key, in files, is the filename, with the values containing file metadata.</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>path</code></td>
-<td>This indicates the path, within the container, where the file should/does reside.</td>
-</tr>
-<tr>
-<td><code>sample</code></td>
-<td>This indicates that there is a default file in that location (which can then be retrieved for the user to configure)</td>
-</tr>
-<tr>
-<td><code>default</code></td>
-<td>This indicates to PEON whether the server is running a user-modified file or the default file.</td>
-</tr>
-</tbody>
-</table>
-<p><em>If there are no special <code>config_files</code> to provide, you may leave this section out.</em></p>
-<h4 id="example">Example</h4>
+<h3 id="planjson">plan.json</h3>
+<p>The recipe the orchestrator uses to generate the server's
+docker-compose manifest. Example (Valheim):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"metadata"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"gid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"csgo"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"version"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"mode"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"steamcmd"</span>
+<span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"game_uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"warcamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Valheim game server for PEON."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"steamcmd"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"peon.warcamp.valheim"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"umlatt/steamcmd"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"env_vars"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"STEAM_GSLT"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">             </span><span class="nt">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"CSGO_GAME_TYPE"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">             </span><span class="nt">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"CSGO_GAME_MODE"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">             </span><span class="nt">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"CSGO_MAP_GROUP"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"mg_active"</span><span class="p">,</span><span class="w">   </span><span class="nt">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"CSGO_MAP"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"de_dust2"</span><span class="p">,</span><span class="w">    </span><span class="nt">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">"ports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[{</span><span class="w"> </span><span class="nt">"PORT"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2456"</span><span class="p">,</span><span class="w"> </span><span class="s2">"udp"</span><span class="p">]</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">        </span><span class="p">[{</span><span class="w"> </span><span class="nt">"PORT"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2457"</span><span class="p">,</span><span class="w"> </span><span class="s2">"udp"</span><span class="p">]</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">        </span><span class="p">[{</span><span class="w"> </span><span class="nt">"PORT"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2458"</span><span class="p">,</span><span class="w"> </span><span class="s2">"udp"</span><span class="p">]</span><span class="w"> </span><span class="p">}]</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"STEAM_ID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"896660"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"SERVER_NAME"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"WORLD_NAME"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"PASSWORD"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"files"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"autoexec.cfg"</span><span class="w">          </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"path"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/server_files/csgo/cfg/autoexec.cfg"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"server.cfg"</span><span class="w">            </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"path"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/server_files/csgo/cfg/server.cfg"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">  </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"gamemodes.txt"</span><span class="w">         </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"path"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/server_files/csgo/gamemodes.txt"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/server_files/csgo/gamemodes.txt"</span><span class="p">,</span><span class="w">  </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"gamemodes_server.txt"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"path"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/server_files/csgo/gamemodes_server.txt"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sample"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"gamemodes_server.txt.example"</span><span class="p">,</span><span class="w">  </span><span class="nt">"default"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">    </span><span class="nt">"volumes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"~!/actions"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/actions"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"~!/data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/steamcmd/data"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"~!/config"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/config"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"~!/user"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/steam/.config/unity3d/IronGate/Valheim"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata</code></td>
+<td>Plan identity and deployment paradigm: <code>game_uid</code> (the PEON game id), <code>version</code>, <code>description</code>, <code>mode</code> (see <a href="../02_wartable/#modes">War Table modes</a>), <code>hostname</code>, <code>image</code></td>
+</tr>
+<tr>
+<td><code>ports</code></td>
+<td>Port groups exposed by the server. Each entry maps a key to <code>[value, protocol]</code>; the key name doubles as an environment variable. Use <code>tcp/udp</code> to map both protocols</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>Default environment variables for the container. Values left <code>null</code> are supplied by the user at deploy time</td>
+</tr>
+<tr>
+<td><code>volumes</code></td>
+<td>Host-to-container path mappings. A <code>~!</code> prefix resolves against the server's directory on the host</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deployed-server-layout">Deployed Server Layout</h3>
+<p>When the orchestrator creates a server it builds
+<code>servers/&lt;game_uid&gt;/&lt;server_name&gt;/</code> containing:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actions/</code></td>
+<td>Lifecycle scripts copied from the plan</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>Server configuration files</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Game server binaries and files</td>
+</tr>
+<tr>
+<td><code>user/</code></td>
+<td>User data to retain (e.g. world saves)</td>
+</tr>
+</tbody>
+</table>
+<p>Customization should go through the plan's environment variables and config
+files rather than hard-coded settings in the generated compose file.</p>
 
 
 
@@ -2020,6 +2007,8 @@ sever_start<span class="w">         </span><span class="c1"># FILE: This file de
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

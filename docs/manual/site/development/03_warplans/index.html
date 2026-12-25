@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -887,17 +889,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#projects" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Projects
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#design-objectives" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -913,7 +904,7 @@
   <a href="#image-build-hierarchy" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Image build hierarchy
+        Image Build Hierarchy
       </span>
     </span>
   </a>
@@ -926,10 +917,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#software-stack-diagram" class="md-nav__link">
+  <a href="#recipe-format" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Software Stack Diagram
+        Recipe Format
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Software Stack
       </span>
     </span>
   </a>
@@ -1574,7 +1576,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1604,7 +1606,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1630,7 +1632,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1683,7 +1685,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1774,7 +1776,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1797,34 +1799,36 @@
 
 
 <h1 id="war-plans">War Plans</h1>
-<p>The <strong>War Plan</strong> module works in conjunction with the Orchestrator to deploy specific game servers upon request.</p>
-<p>This project handles unique game recipes.</p>
-<h2 id="projects">Projects</h2>
-<p>For the list of supported games please go <a href="../../games/">here</a></p>
-<hr />
+<p>The War Plans module holds the unique game recipes that the orchestrator
+uses to deploy specific game servers.</p>
+<p>For the list of supported games, see the <a href="../../games/">game catalog</a>.</p>
 <h2 id="design-objectives">Design Objectives</h2>
 <ol>
-<li>Try to confine recipe definitions to a simple <code>docker-compose.yml</code> file and a <code>.env</code> where possible.</li>
-<li>Use the below <em>Image build hierarchy</em> definition to decide on the best course of action.</li>
+<li>Confine recipe definitions to a simple <code>docker-compose.yml</code> and <code>.env</code>
+   where possible.</li>
+<li>Use the image build hierarchy below to decide on the approach.</li>
 </ol>
-<h3 id="image-build-hierarchy">Image build hierarchy</h3>
-<p><em>*Official container images are usually bespoke, so it may take some additional modification to the wider PEON app stack, which is not desirable.</em></p>
+<h3 id="image-build-hierarchy">Image Build Hierarchy</h3>
+<p>Official container images are usually bespoke, so modifying the wider PEON
+stack for them is not desirable. In order of preference:</p>
 <ol>
-<li>Use pre-existing generic PEON container image/s <em>if exists</em></li>
-<li>Log a request for enhancement to improve the existing builds (if possible)</li>
-<li>Use an official game server container image <em>if exists</em>, but add the PEON tweaks to the build *</li>
-<li>Alternatively, create a PEON-compliant container</li>
+<li>Use an existing generic PEON container image, if one exists.</li>
+<li>Log a request for enhancement to improve the existing build, if
+   possible.</li>
+<li>Use an official game server container image, if one exists, and add the
+   PEON tweaks to the build.</li>
+<li>Otherwise, create a PEON-compliant container.</li>
 </ol>
-<hr />
-<h2 id="software-stack-diagram">Software Stack Diagram</h2>
-<p><em>*This may change as technologies &amp; skills evolve.</em></p>
+<h2 id="recipe-format">Recipe Format</h2>
+<p>See the <a href="../games/">game server development docs</a> for the war plan
+directory structure and the <code>plan.json</code> reference.</p>
+<h2 id="software-stack">Software Stack</h2>
+<p><em>*This may change as technologies and skills evolve.</em></p>
 <p><img alt="Software Stack" src="../../images/diagrams/diagram_warplans.png" /></p>
-<hr />
 <h2 id="navigation">Navigation</h2>
-<p>Links to various project-related resources.</p>
-<p><a href="https://github.com/the-peon-project/peon/tree/main/warplans"><img alt="github" src="../../images/buttons/button_github.svg" /></a>
-<a href="https://github.com/the-peon-project/peon/issues/new/choose"><img alt="github" src="../../images/buttons/button_bug.svg" /></a>
-<a href="https://github.com/the-peon-project/peon/commits/main/warplans"><img alt="github" src="../../images/buttons/button_changelog.svg" /></a></p>
+<p><a href="https://github.com/the-peon-project/peon/tree/main/warplans"><img alt="GitHub" src="../../images/buttons/button_github.svg" /></a>
+<a href="https://github.com/the-peon-project/peon/issues/new/choose"><img alt="GitHub" src="../../images/buttons/button_bug.svg" /></a>
+<a href="https://github.com/the-peon-project/peon/commits/main/warplans"><img alt="GitHub" src="../../images/buttons/button_changelog.svg" /></a></p>
 
 
 
@@ -1959,6 +1963,8 @@
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

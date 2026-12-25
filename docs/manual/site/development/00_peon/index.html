@@ -56,6 +56,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/peon.css">
+    
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
@@ -226,7 +228,7 @@
         <a href="../../quick-start/" class="md-tabs__link">
           
   
-  🚀 Quick Start
+  Quick Start
 
         </a>
       </li>
@@ -260,7 +262,7 @@
         <a href="../../guides/" class="md-tabs__link">
           
   
-  📖 User Guide
+  User Guide
 
         </a>
       </li>
@@ -277,7 +279,7 @@
       <a href="../../games/" class="md-tabs__link">
         
   
-  🎮 Games
+  Games
 
       </a>
     </li>
@@ -322,7 +324,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  🛠️ Development
+  Development
 
         </a>
       </li>
@@ -350,7 +352,7 @@
         <a href="../../api/" class="md-tabs__link">
           
   
-  🔗 API Reference
+  API Reference
 
         </a>
       </li>
@@ -367,7 +369,7 @@
       <a href="../../faq/" class="md-tabs__link">
         
   
-  ❓ FAQ
+  FAQ
 
       </a>
     </li>
@@ -383,7 +385,7 @@
       <a href="../../about/" class="md-tabs__link">
         
   
-  ℹ️ About
+  About
 
       </a>
     </li>
@@ -410,7 +412,7 @@
         <a href="https://discord.gg/KJFVyayH8g" class="md-tabs__link">
           
   
-  🆘 Support
+  Support
 
         </a>
       </li>
@@ -542,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  🚀 Quick Start
+  Quick Start
 
     
   </span>
@@ -607,7 +609,7 @@
   <span class="md-ellipsis">
     
   
-  📖 User Guide
+  User Guide
 
     
   </span>
@@ -639,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-  🎮 Games
+  Games
 
     
   </span>
@@ -711,7 +713,7 @@
   <span class="md-ellipsis">
     
   
-  🛠️ Development
+  Development
 
     
   </span>
@@ -733,7 +735,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  🛠️ Development
+  Development
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -806,10 +808,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#changelog" class="md-nav__link">
+  <a href="#components" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Changelog
+        Components
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Request Flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Networking
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Layout
       </span>
     </span>
   </a>
@@ -1524,7 +1559,7 @@
   <span class="md-ellipsis">
     
   
-  🔗 API Reference
+  API Reference
 
     
   </span>
@@ -1554,7 +1589,7 @@
   <span class="md-ellipsis">
     
   
-  ❓ FAQ
+  FAQ
 
     
   </span>
@@ -1580,7 +1615,7 @@
   <span class="md-ellipsis">
     
   
-  ℹ️ About
+  About
 
     
   </span>
@@ -1633,7 +1668,7 @@
   <span class="md-ellipsis">
     
   
-  🆘 Support
+  Support
 
     
   </span>
@@ -1724,7 +1759,7 @@
           
   
   <span class="md-ellipsis">
-    🛠️ Development
+    Development
   </span>
 
         </a>
@@ -1746,14 +1781,129 @@
   
 
 
-<h1 id="peon">Peon</h1>
-<p>This is for tracking the overall project status of the Peon project.</p>
-<h2 id="changelog">Changelog</h2>
-<p><strong>:zap: IMPACT RELEASE :zap:</strong></p>
-<ul>
-<li>[x] Put logging into container logs rather than separate files.</li>
-<li>[x] Added a dev mode to the <code>.env</code> file, which currently increases logging only.</li>
-</ul>
+<h1 id="architecture">Architecture</h1>
+<p>PEON is a modular platform in which every game server operation flows
+through the orchestrator's REST API.</p>
+<blockquote>
+<p>"Ready to work." — the orchestrator, in two words.</p>
+</blockquote>
+<p><img alt="PEON Architecture" src="../../images/diagrams/architecture_master.png" /></p>
+<h2 id="components">Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Technology</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator (Orc)</td>
+<td>Python, FastAPI</td>
+<td>Core API: deploys and controls game server containers through Docker</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>FastAPI, React, nginx</td>
+<td>Browser dashboard; proxies the orchestrator API</td>
+</tr>
+<tr>
+<td>Discord Bot</td>
+<td>Python, discord.py v2</td>
+<td>Discord interface to the same API</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>Bash</td>
+<td>Host-side administration</td>
+</tr>
+<tr>
+<td>War Table</td>
+<td>Docker images</td>
+<td>Shared container bases (SteamCMD, Wine, Proton)</td>
+</tr>
+<tr>
+<td>War Plans</td>
+<td>JSON recipes</td>
+<td>Per-game deployment definitions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="request-flow">Request Flow</h2>
+<ol>
+<li>A user acts through Discord, the web dashboard, the CLI or the API.</li>
+<li>The orchestrator validates the request (API key) and processes it.</li>
+<li>The orchestrator generates a docker-compose manifest from the game's war
+   plan and drives Docker to create, start, stop or update the container.</li>
+<li>Game server state and statistics are reported back through the
+   orchestrator API.</li>
+</ol>
+<h2 id="networking">Networking</h2>
+<p>Containers join a shared Docker network (<code>zugnet</code>) and address each other
+by their Compose service names. Published ports:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td><code>PEON_WEBUI_HOST_PORT</code> (default 80)</td>
+</tr>
+<tr>
+<td>Cache proxy</td>
+<td>3128</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>8000</td>
+</tr>
+<tr>
+<td>Reverse proxy</td>
+<td>80 / 443</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-layout">Data Layout</h2>
+<p>Under the deployment directory (<code>PEON_DIRECTORY</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>servers/&lt;game_uid&gt;/&lt;server_name&gt;/</code></td>
+<td>Per-server files: <code>actions/</code>, <code>config/</code>, <code>data/</code>, <code>user/</code></td>
+</tr>
+<tr>
+<td><code>plans/</code></td>
+<td>Local war plans</td>
+</tr>
+<tr>
+<td><code>backup/</code></td>
+<td>Staged backup downloads</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>PEON configuration, including <code>peon.orchestrators.json</code> (the bot's orchestrator list)</td>
+</tr>
+<tr>
+<td><code>certs/</code></td>
+<td>Reverse proxy certificates</td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -1888,6 +2038,8 @@
     
     
       <script src="../../assets/javascripts/bundle.8b1c90bd.min.js"></script>
+      
+        <script src="../../javascripts/peon.js"></script>
       
     
   </body>

@@ -2,6 +2,6 @@
 
 ![Quake 3 Arena](../../images/game-logos/q3arena.png)
 
-## *IN DEVELOPMENT*
+This guide is in development.
 
-[Development Page](../../development/games/q3arena.md)
+- [Development page](../../development/games/q3arena.md)

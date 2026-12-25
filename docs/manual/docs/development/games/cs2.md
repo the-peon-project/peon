@@ -1,23 +1,18 @@
-# Counter Strike 2
+# Counter-Strike 2
 
-The PEON war plan that Peon uses to deploy your game server.
+The PEON war plan for deploying a Counter-Strike 2 game server.
 
 ![CS2](../../images/game-logos/cs2.png)
 
 ## Official Documentation
 
-[Source Guide](https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers)
+- [Dedicated servers](https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers)
 
-## Code Repo
+## Recipe
 
-- [GitHub Project](https://github.com/the-peon-project/peon/tree/main/warplans/cs2)
+- [GitHub project](https://github.com/the-peon-project/peon/tree/main/warplans/cs2)
 
-## Features
+## Status
 
-- [ ] ADDED :new: Advanced server customization enabled (get/put config files in place)
-
----
-
-- [x] RELEASED :zap: Plan is available for use.
-- [x] ADDED :new: Basic server customization enabled (environment variables)
-- [x] INITIALISED :airplane: Initial build.
+Released. Basic customization (environment variables) is supported;
+config-file customization (get/put) is not yet implemented.

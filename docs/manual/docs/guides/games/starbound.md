@@ -2,6 +2,6 @@
 
 ![Starbound](../../images/game-logos/starbound.png)
 
-## *IN DEVELOPMENT*
+This guide is in development.
 
-[Development Page](../../development/games/starbound.md)
+- [Development page](../../development/games/starbound.md)
