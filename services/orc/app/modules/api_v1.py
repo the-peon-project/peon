@@ -294,8 +294,19 @@ async def delete_server(action: str, server_uid: str, request: Request):
 
     if args.get("eradicate") or action == "eradicate":
         logging.debug("Removing the server & user data from the filesystem.")
-        await asyncio.to_thread(server_delete_files, server_uid)  # F5: blocking fs work off the loop
-        note = note + f"All files for {server_uid} will be purged from the server. This may take a few moments."
+        purge = await asyncio.to_thread(server_delete_files, server_uid)  # F5: blocking fs work off the loop
+        # server_delete_files reports failures instead of swallowing them: a
+        # failed purge leaves game files on disk, so surface it honestly
+        # (F9: an internal failure is a 500).
+        if isinstance(purge, dict) and "success" not in purge.get("status", ""):
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "status": "error",
+                    "info": f"The server was removed, but purging its files failed: {purge.get('info', 'unknown error')}",
+                },
+            )
+        note = note + f"All files for {server_uid} have been purged."
     return {"status": "success", "info": note}
 
 

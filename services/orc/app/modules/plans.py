@@ -154,6 +154,11 @@ def update_build_file(server_path,config_warcamp): # Take a config and create a 
     manifest['services']['server']['ports'] = port_list
     # Environment Variables
     for env_var, value in config_warcamp['environment'].items(): 
+        # Escape '$' as '$$' so Docker Compose interpolation does not eat
+        # references inside values (e.g. a STARTUP_COMMAND containing $MAP
+        # would otherwise arrive EMPTY in the container).
+        if value is not None:
+            value = str(value).replace("$", "$$")
         env_var_list.append(f"{env_var}={value}")
     proxy_environment = get_proxy_environment()
     for env_var, value in proxy_environment.items():
@@ -190,9 +195,14 @@ def update_build_file(server_path,config_warcamp): # Take a config and create a 
 
 def configure_permissions(server_path): # chown & chmod on path
     try:
-        execute_shell(["mkdir", f"{server_path}/actions", f"{server_path}/config", f"{server_path}/data", f"{server_path}/user"])
+        # -p: idempotent — the plan copytree pre-creates actions/, and a
+        # re-run must not fail on existing directories.
+        execute_shell(["mkdir", "-p", f"{server_path}/actions", f"{server_path}/config", f"{server_path}/data", f"{server_path}/user"])
         execute_shell(["chown", "-R", "1000:1000", server_path])
-        execute_shell(["chmod", "755", f"{server_path}/scripts/."])
+        # scripts/ is optional (no shipped war plan provides it) — only
+        # chmod it when it actually exists.
+        if os.path.isdir(f"{server_path}/scripts"):
+            execute_shell(["chmod", "755", f"{server_path}/scripts/."])
         return {"status" : "success"}
     except Exception as e:
         return {"status" : "error", "info" : f"Unable to configure permissions for server. {e}"}

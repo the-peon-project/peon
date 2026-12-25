@@ -424,8 +424,12 @@ def server_delete_files(server_uid,server_only=False):
                         os.remove(entry_path)
         else:
             shutil.rmtree(working_dir)
+        return {"status": "success"}
     except Exception as e:
+        # Report the failure instead of swallowing it: a silently-skipped purge
+        # leaks game files on a disk-constrained host while the API says success.
         logging.error(f"Could not delete files in [{working_dir}]. {e}")
+        return {"status": "error", "info": f"Could not delete files for [{server_uid}]: {e}"}
 
 def server_backup(server_uid):
     try:
