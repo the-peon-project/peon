@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "colonysurvival",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Colony Survival.",
+        "version": "1.0.0",
+        "description": "A Colony Survival dedicated server for PEON (voxel colony sim, Steam tool app).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.colonysurvival",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,29 @@
         [
             {
                 "PORT": [
-                    "27015",
+                    "27004",
+                    "tcp/udp"
+                ]
+            },
+            {
+                "STEAMPORT": [
+                    "27005",
                     "tcp/udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "748090",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "WORLD_NAME": "world",
+        "MAX_PLAYERS": "8",
+        "NOTES": "Colony Survival Dedicated Server (Steam tool app 748090, free, anonymous login; the paid game app is 366090 and is NOT needed server-side). Native Linux build (colonyserver.x86_64, Unity headless). Game port 27004 and Steam port 27005 (defaults per the community egg; shift the runtime port group if held). Worlds persist in gamedata/savegames/<WORLD_NAME> (user volume). server_start wires the official headless launch line: -batchmode -nographics plus server.world/server.networktype SteamOnline/server.name/server.maxplayers/server.gameport/server.ip/server.steamport. Serving marker: 'Starting networking type' in the container log."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/gamedata/savegames"
     }
 }

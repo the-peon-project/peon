@@ -1,15 +1,77 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+# Normalize SERVER_NAME: the plan default is null, and the orchestrator may
+# render an unset value as the literal string "None".
+if [ -z "$SERVER_NAME" ] || [ "$SERVER_NAME" = "None" ]; then
+    SERVER_NAME="HalfLife2Deathmatch"
+fi
+export SERVER_NAME
+
+echo "###### Half-Life 2: Deathmatch Server: ${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
+# The hl2mp module ships server.so but the dedicated engine loads the game
+# code from server_srv.so; without the alias the server segfaults during
+# engine init (CModAppSystemGroup::Create). Idempotent, safe every start.
+# (Same repair as the halflifedeathmatchsource recipe.)
+if [ -d hl2mp/bin ] && [ -f hl2mp/bin/server.so ] && [ ! -e hl2mp/bin/server_srv.so ]; then
+    echo "[i] Creating hl2mp/bin/server_srv.so -> server.so symlink"
+    ln -sf server.so hl2mp/bin/server_srv.so
+fi
+
+# srcds_run expects steamclient.so visible under .steam/sdk32; link the copy
+# shipped in the install dir when present (fof pattern).
+mkdir -p "$INSTALL_DIR/.steam/sdk32"
+for candidate in "$INSTALL_DIR/bin/steamclient.so" "$INSTALL_DIR/steamclient.so"; do
+    if [ -f "$candidate" ] && [ ! -e "$INSTALL_DIR/.steam/sdk32/steamclient.so" ]; then
+        ln -s "$candidate" "$INSTALL_DIR/.steam/sdk32/steamclient.so"
+        break
+    fi
+done
+
+# Minimal server.cfg: hostname + logging. Regenerated on every start.
+mkdir -p hl2mp/cfg hl2mp/logs
+cat > hl2mp/cfg/server.cfg <<EOF
+hostname "${SERVER_NAME}"
+log on
+sv_logsdir "logs"
+sv_logecho 1
+EOF
+
+if [ -f ./srcds_run ]; then
+    chmod +x ./srcds_run
+fi
+
+if [ ! -d hl2mp ]; then
+    echo "[x] hl2mp gamedir missing after install - cannot start"
     exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+echo "[i] Starting Half-Life 2: Deathmatch server (game: hl2mp)..."
+# sv_lan 1: HL2DM is VAC-secure; without a GSLT a secure server stalls at
+# 'Initializing Steam libraries for secure Internet server' and never serves.
+#
+# This DS package ships BOTH a 32-bit launcher (srcds_run/srcds_linux) and a
+# full 64-bit tree (srcds_run_64/srcds_linux64 + bin/linux64 +
+# hl2mp/bin/linux64/server_srv.so). On current Debian kernels the 32-bit
+# engine hangs before the game loop starts (Loader thread spins in an 8ms
+# yield loop, game socket never read, no console output past
+# 'Calling BreakpadMiniDumpSystemInit'). Prefer the 64-bit launcher when the
+# tree provides it.
+if [ -x ./srcds_run_64 ] && [ -x ./srcds_linux64 ]; then
+    LAUNCHER=./srcds_run_64
+else
+    LAUNCHER=./srcds_run
+fi
+
+echo "[i] Launcher: $LAUNCHER"
+"$LAUNCHER" -game hl2mp -console -toconsole \
+    -port "$PORT" \
+    +sv_lan 1 \
+    +maxplayers "${MAX_PLAYERS:-16}" \
+    +map "${MAP:-de_dust}" \
+    +exec server.cfg

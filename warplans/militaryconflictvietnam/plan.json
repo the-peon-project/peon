@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "militaryconflictvietnam",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Military Conflict: Vietnam.",
+        "version": "1.0.0",
+        "description": "Military Conflict: Vietnam dedicated server - Vietnam War FPS (Viet Cong vs US Army) multiplayer for PEON. Ships its own dedicated server tool app; the paid base game (app 1012110) is NOT required server-side.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.militaryconflictvietnam",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1136190",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "mcv_bunkerhill",
+        "MAX_PLAYERS": "24",
+        "STARTUP_COMMAND": "./srcds_run_x64 -game vietnam -console -port $$PORT +ip 0.0.0.0 -strictportbind -norestart -maxplayers_override $$MAX_PLAYERS +map $$MAP",
+        "NOTES": "Military Conflict: Vietnam Dedicated Server (Steam app 1136190, free tool - separate from the paid game app 1012110; installs anonymously, no GSLT required). Source engine, 64-bit Linux launcher srcds_run_x64. Game folder is vietnam. Default map mcv_bunkerhill (stock community-server map per the Pelican egg / official wiki). Anonymous Steam login. server_start writes vietnam/cfg/server.cfg (hostname) then runs srcds_run_x64. Config persists in vietnam/ (user volume). Ref: https://wiki.militaryconflictvietnam.com/?title=Dedicated_Server. DEPLOYMENT NOTE (2026-12-25 test): install (25.5 GB) completes cleanly and srcds_linux64 starts, but the server hangs right after '#Game.dll loaded' / 'Failed to load gamerulescvars.txt' - process sleeps in a retry loop, never binds/answers A2S on 27015. Reproduced 3x (plain, +sv_lan 1, -toconsole +sv_lan 1); ~25 GB depot may include client-side content the DS cannot serve headlessly. Treated as failed/known-bad; recipe kept for reference."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/vietnam"
     }
 }

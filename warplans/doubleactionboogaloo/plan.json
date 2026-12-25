@@ -2,11 +2,11 @@
     "metadata": {
         "game_uid": "doubleactionboogaloo",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Double Action: Boogaloo.",
-        "mode": "steamcmd",
+        "version": "1.0.0",
+        "description": "Double Action: Boogaloo dedicated server - Source engine (SDK 2013) stylized action shooter mod, standalone title (Windows binaries under Wine).",
+        "mode": "steamcmd-winehq",
         "hostname": "peon.warcamp.doubleactionboogaloo",
-        "image": "umlatt/steamcmd"
+        "image": "umlatt/steamcmd-winehq"
     },
     "ports": [
         [
@@ -19,15 +19,18 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "317800",
+        "OS_TYPE": "windows",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "da_rooftops",
+        "STARTUP_COMMAND": "wine srcds.exe -game dab -console -toconsole -condebug +sv_lan 1 +map $$MAP +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Double Action: Boogaloo Dedicated Server (Steam app 317800 'Double Action Dedicated Server', Tool; Windows depot 317801 + shared mod depot 317364; client game app 317360, gamedir dab). WINE REQUIRED: the app's only Linux server build (depot 317802, 2014 Source SDK 2013) segfaults at startup on modern hosts (crash in BreakpadMiniDumpSystemInit), and the shared mod depot ships Windows game binaries only (dab/bin/server.dll, no server.so) - so the recipe installs with OS_TYPE=windows (forces @sSteamCmdForcePlatformType windows in the image's 02_game_server) and runs the Windows srcds.exe under Wine (umlatt/steamcmd-winehq image, Xvfb display), the same approach as the LANCommander DAB container. Anonymous Steam login. LAN mode (sv_lan 1) is used because PEON does not provision Game Server Login Tokens; the stock dab/cfg/server.cfg is overwritten at start (it would otherwise override command-line cvars and set sv_lan 0). Game files, cfg and logs persist in dab/ (user volume). Default map da_rooftops (shipped: da_cocaine, da_doubletrouble, da_holdingcell, da_megachat, da_morgendorffer, da_official, da_rooftops, da_sacred, da_streets, da_trainingday), max 16 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/dab"
     }
 }

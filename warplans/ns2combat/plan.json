@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "ns2combat",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for NS2: Combat.",
+        "version": "1.0.0",
+        "description": "NS2: Combat dedicated server - standalone Source-mod-style FPS spun off from Natural Selection 2 (does NOT require the NS2 base game).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.ns2combat",
         "image": "umlatt/steamcmd"
@@ -16,18 +16,28 @@
                     "tcp/udp"
                 ]
             }
+        ],
+        [
+            {
+                "QUERY_PORT": [
+                    "27016",
+                    "tcp/udp"
+                ]
+            }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "313900",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "co_core",
+        "MAX_PLAYERS": "24",
+        "STARTUP_COMMAND": "cd \"$$INSTALL_DIR/ia32\" && ./ns2combatserver_linux32 -name \"$$SERVER_NAME\" -port $$PORT -map $$MAP -limit $$MAX_PLAYERS -config_path \"$$INSTALL_DIR/ns2combat\" -modstorage \"$$INSTALL_DIR/ns2combat/Workshop\"",
+        "NOTES": "NS2: Combat Dedicated Server (Steam app 313900, Tool; Linux depot 313903, ~260MB; total download ~10.9GB incl. shared depots). STANDALONE title - the Steam store page states it does not require Natural Selection 2 to play; no NS2 base-game app (4920/4940 family) is needed. Anonymous Steam login (freetodownload), no GSLT required. The server is a 32-bit Spark engine binary (ia32/ns2combatserver_linux32): init_custom installs the i386 runtime libs the base image lacks (dystopia pattern). server_start launches the binary from ia32/ with LinuxGSM-style flags (-name/-port/-map/-limit/-config_path/-modstorage); the webadmin flags are omitted. IMPORTANT: the Spark engine binds the game port AND port+1 (QUERY_PORT); A2S queries are answered on port+1, and the official docs require port+1 for master-server listing. Server config and Workshop storage persist under ns2combat/ in the data volume (user volume); the server log lands in /home/steam/.config/NS2Combat/log-Server.txt (not in the user volume). Default map co_core, max 24 players. Ref: LinuxGSM ns2cserver defaults + Dedicated_Server_Usage.txt shipped with the app."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/ns2combat"
     }
 }

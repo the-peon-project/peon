@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "corekeeper",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Core Keeper.",
+        "version": "1.0.0",
+        "description": "Core Keeper co-op sandbox dedicated server - free Steam tool app 1963720 (native Linux build; needs the Steamworks SDK redist app 1007 and Xvfb for headless world generation).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.corekeeper",
         "image": "umlatt/steamcmd"
@@ -13,21 +13,27 @@
             {
                 "PORT": [
                     "27015",
-                    "tcp/udp"
+                    "udp"
+                ]
+            },
+            {
+                "QUERYPORT": [
+                    "27016",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1963720",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "8",
+        "NOTES": "Core Keeper Dedicated Server (Steam app 1963720, free tool - separate from the paid game app 1621690; installs anonymously, no GSLT). The Linux server also pulls the Steamworks SDK redist depots from app 1007 and needs Xvfb (init_custom installs xvfb + libxi6) because world generation uses OpenGL headless. server_start runs a sentinel repair loop (CoreKeeperServer binary missing -> steamcmd apps 1007 + 1963720, max 3 attempts), exports the 64-bit steamclient libs onto LD_LIBRARY_PATH, starts Xvfb on display 99, then launches CoreKeeperServer in batchmode with -worldname/-maxplayers/-datapath (saves persist on the user volume) and, when PORT is set, -ip 0.0.0.0 -port for direct connect (game port PORT udp, query port binds PORT+1 udp). Without PORT the server only serves Steam-relay GameID joins. Serving marker: 'Started session with info' in CoreKeeperServerLog.txt next to the executable, plus the Steam GameID / join info lines. Ref: Pugstorm README via steamcommunity.com/app/1621690/discussions/0/3275817873363439916"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/ck-data"
     }
 }

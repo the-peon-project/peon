@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "##### Processing additional dependencies [Core Keeper]"
+# The dedicated server generates part of the world with OpenGL even in
+# batchmode, so a virtual display is required on a headless host.
+apt-get update
+apt-get install -y --no-install-recommends xvfb libxi6

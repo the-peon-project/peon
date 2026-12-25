@@ -1,0 +1,33 @@
+#!/bin/bash
+# Half-Life 2: Deathmatch Dedicated Server (app 232370) is a classic 32-bit
+# (i386) Source engine server for the hl2mp module. The umlatt/steamcmd base
+# image only carries the i386 runtime bits steamcmd itself needs, so install
+# the libraries the game module links against before first start.
+# Runs as root via the entrypoint's `su -c`. Same pattern as the
+# halflifedeathmatchsource/dystopia/fof recipes.
+set -e
+
+echo "[i] HL2DM init_custom: installing i386 runtime libraries"
+
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends \
+    libc6:i386 \
+    libstdc++6:i386 \
+    lib32gcc-s1 \
+    libcurl3t64-gnutls:i386 \
+    libtcmalloc-minimal4t64:i386 \
+    libncurses6:i386 \
+    libtinfo6:i386 \
+    libsdl2-2.0-0:i386
+
+# The server console wants the ncurses5/tinfo5 sonames; Debian trixie only
+# ships v6. Symlink v6 -> v5 as the official server guides recommend.
+for lib in tinfo ncurses; do
+    if [ ! -e "/usr/lib/i386-linux-gnu/lib${lib}.so.5" ] && [ -e "/usr/lib/i386-linux-gnu/lib${lib}.so.6" ]; then
+        ln -s "/usr/lib/i386-linux-gnu/lib${lib}.so.6" "/usr/lib/i386-linux-gnu/lib${lib}.so.5"
+    fi
+done
+ldconfig
+
+echo "[i] HL2DM init_custom: i386 libraries ready"

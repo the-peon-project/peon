@@ -1,16 +1,18 @@
 # Colony Survival
 
-This is an **untested** PEON warplan scaffold for Colony Survival.
+PEON warplan for the Colony Survival dedicated server.
 
 ## Stage
 
-- `untested`
+- `validated` (deployed and serving-verified on PEON UAT, 2026-12-25)
 
-## Required before promotion to working
+## How it works
 
-1. Set dedicated server app id (`STEAM_ID`).
-2. Set startup command (`STARTUP_COMMAND`).
-3. Validate ports, persistence volumes, and health checks.
+- Steam tool app **748090** (free, anonymous login; the paid game is app 366090 and is not needed).
+- Native Linux headless binary `colonyserver.x86_64` (`-batchmode -nographics`).
+- Ports: game **27004**, Steam **27005** (community-egg defaults; shift the runtime port group if held).
+- Worlds persist in `gamedata/savegames/<WORLD_NAME>` (user volume).
+- Serving marker: `Starting networking type` in the container log.
 
 ## Paths
 

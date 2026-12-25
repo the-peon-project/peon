@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "avorion",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Avorion.",
+        "version": "1.0.0",
+        "description": "Avorion dedicated server (Steam app 565060, free tool) - space sandbox with galaxy editing. Anonymous Steam install, native Linux 64-bit build.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.avorion",
         "image": "umlatt/steamcmd"
@@ -12,17 +12,37 @@
         [
             {
                 "PORT": [
-                    "27015",
+                    "27000",
                     "tcp/udp"
+                ]
+            },
+            {
+                "QUERY_PORT": [
+                    "27003",
+                    "udp"
+                ]
+            },
+            {
+                "STEAM_QUERY_PORT": [
+                    "27020",
+                    "udp"
+                ]
+            },
+            {
+                "STEAM_MASTER_PORT": [
+                    "27021",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "565060",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "GALAXY_NAME": "Galaxy",
+        "MAX_PLAYERS": "10",
+        "STARTUP_COMMAND": "./bin/AvorionServer --galaxy-name $$GALAXY_NAME --datapath galaxy --port $$PORT --query-port $$QUERY_PORT --steam-query-port $$STEAM_QUERY_PORT --steam-master-port $$STEAM_MASTER_PORT --max-players $$MAX_PLAYERS --server-name \"$$SERVER_NAME\"",
+        "NOTES": "Avorion Dedicated Server (app 565060, free tool separate from the paid game app 445220; installs anonymously, no GSLT required). Ports per upstream docs: game 27000 (tcp+udp), query 27003 (udp), steam query 27020 (udp), steam master 27021 (udp). server_start exports linux64 libs onto LD_LIBRARY_PATH then runs bin/AvorionServer; the galaxy save folder (datapath galaxy) lives under the data volume and persists. Ref: Boxelware server docs and https://developer.valvesoftware.com/wiki/Dedicated_Servers_List"
     },
     "volumes": {
         "~!/actions": "/actions",

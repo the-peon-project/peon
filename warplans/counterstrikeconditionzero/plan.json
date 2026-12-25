@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "counterstrikeconditionzero",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Counter-Strike: Condition Zero.",
+        "version": "1.0.0",
+        "description": "Counter-Strike: Condition Zero (GoldSrc) dedicated server for PEON, running on the Half-Life Dedicated Server (HLDS) engine with the czero mod.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.counterstrikeconditionzero",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "90",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "de_dust",
+        "MAXPLAYERS": "16",
+        "NOTES": "Counter-Strike: Condition Zero (GoldSrc) on HLDS. Per Valve's Dedicated Servers List the DS installs from Steam app 90 with '+app_set_config 90 mod czero' (anonymous login, no GSLT); app 90 alone leaves czero/ empty, so server_start runs a repair loop (sentinel czero/liblist.gam, steamcmd '+app_set_config 90 mod czero +app_update 90 validate', max 3 attempts). Launches hlds_run -game czero. Game files and cfg persist in czero/ (user volume). Stock maps include de_dust/de_dust2/cs_* series; default map de_dust, max 16 players. GoldSrc default port 27015 tcp/udp; on shared hosts re-base the runtime config port group if 27015 is taken (server_start honors -port $PORT). VERIFIED 2026-12-25 (2 attempts): install + repair loop + engine start all work (maps load and cycle, 'VAC secure mode disabled' via +sv_lan 1, no GSLT auth-loop hang), BUT the server never replies to A2S_INFO/challenge/legacy queries - log ends at '[S_API FAIL] Tried to access Steam interface SteamNetworkingUtils004 before SteamAPI_Init succeeded.' CZ is a VAC-protected title and refuses to serve queries without a GSLT (sv_lan 1 is not sufficient here, unlike fistfuloffrags). PEON does not provision GSLTs, so this recipe cannot pass serving verification without one (+sv_setsteamaccount)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/czero"
     }
 }

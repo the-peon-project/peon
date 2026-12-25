@@ -1,15 +1,86 @@
 #!/bin/bash
-set -e
-
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### Core Keeper Server: ${SERVER_NAME:-CoreKeeper} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
-echo "$SERVER_NAME" > /home/steam/config/server_name
+echo "${SERVER_NAME:-CoreKeeper}" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+USER_DIR="/home/steam/ck-data"
+LOGFILE="$INSTALL_DIR/CoreKeeperServerLog.txt"
+
+# --- Sentinel repair loop -------------------------------------------------
+# The Linux server files ship on app 1963720 and pull the Steamworks SDK
+# redist depots from app 1007. If the entrypoint's plain app_update leaves
+# no CoreKeeperServer binary behind, re-run steamcmd for both apps.
+find_binary() {
+    if [ -f "$INSTALL_DIR/CoreKeeperServer" ]; then
+        echo "$INSTALL_DIR/CoreKeeperServer"
+        return 0
+    fi
+    return 1
+}
+
+SERVER_BIN=$(find_binary)
+if [ -z "$SERVER_BIN" ]; then
+    echo " [i] CoreKeeperServer binary missing - running repair install (apps 1007 + 1963720)"
+    for attempt in 1 2 3; do
+        cd "$STEAMCMD_PATH" || exit 1
+        ./steamcmd.sh +@sSteamCmdForcePlatformType linux +force_install_dir "$INSTALL_DIR" \
+            +login anonymous +app_update 1007 validate +app_update 1963720 validate +quit
+        SERVER_BIN=$(find_binary)
+        if [ -n "$SERVER_BIN" ]; then
+            break
+        fi
+        echo " [!] repair attempt $attempt incomplete"
+        sleep 5
+    done
+    cd "$INSTALL_DIR" || exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+if [ -z "$SERVER_BIN" ]; then
+    echo " [x] CoreKeeperServer missing after install attempts - cannot start"
+    exit 1
+fi
+chmod +x "$SERVER_BIN" 2>/dev/null
+
+# --- Runtime libraries ----------------------------------------------------
+# 64-bit steamclient + the Steamworks redist libsteam_api.so must resolve.
+STEAM_LIB_DIR=$(find "$INSTALL_DIR" -name 'libsteam_api.so*' -printf '%h\n' 2>/dev/null | head -n1)
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${STEAMCMD_PATH}/linux64${STEAM_LIB_DIR:+:$STEAM_LIB_DIR}"
+# Defensive: make the 64-bit steamclient.so resolvable from ~/.steam/sdk64
+# (fixes 'steamclient.so: wrong ELF class: ELFCLASS32' on some hosts).
+if [ -f "$STEAMCMD_PATH/linux64/steamclient.so" ]; then
+    mkdir -p "$HOME/.steam/sdk64" 2>/dev/null
+    ln -sf "$STEAMCMD_PATH/linux64/steamclient.so" "$HOME/.steam/sdk64/steamclient.so" 2>/dev/null
+fi
+
+# --- Virtual display ------------------------------------------------------
+# World generation uses OpenGL even in batchmode; headless hosts need Xvfb.
+if command -v Xvfb >/dev/null 2>&1; then
+    Xvfb :99 -screen 0 1x1x24 -nolisten tcp >/dev/null 2>&1 &
+    export DISPLAY=:99
+    sleep 2
+else
+    echo " [!] Xvfb not found - server may fail during world generation"
+fi
+
+# --- Launch ----------------------------------------------------------------
+mkdir -p "$USER_DIR"
+PARAMS=(-batchmode -logfile "$LOGFILE")
+PARAMS+=(-worldname "${SERVER_NAME:-CoreKeeper}")
+PARAMS+=(-maxplayers "${MAX_PLAYERS:-8}")
+PARAMS+=(-datapath "$USER_DIR")
+if [ -n "$PORT" ]; then
+    # Direct connect mode: bind the game port (query binds PORT+1).
+    PARAMS+=(-ip 0.0.0.0 -port "$PORT")
+fi
+
+echo " [i] Starting CoreKeeperServer: ${PARAMS[*]}"
+"$SERVER_BIN" "${PARAMS[@]}" &
+CKPID=$!
+
+# Mirror the game log into the container log so the serving marker
+# ('Started session with info') is visible via the orchestrator logs API.
+tail --pid="$CKPID" -n +1 -F "$LOGFILE" 2>/dev/null &
+
+wait "$CKPID"

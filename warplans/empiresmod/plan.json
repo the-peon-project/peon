@@ -2,7 +2,7 @@
     "metadata": {
         "game_uid": "empiresmod",
         "warcamp": "default",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": "Empires Mod dedicated server - RTS/FPS hybrid mod for Half-Life 2: Episode Two.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.empiresmod",
@@ -22,8 +22,8 @@
         "STEAM_ID": "460040",
         "SERVER_NAME": null,
         "MAX_PLAYERS": "32",
-        "STARTUP_COMMAND": "./srcds_run -game empires -console -toconsole +map con_district402 +maxplayers $MAX_PLAYERS",
-        "NOTES": "Empires Dedicated Server (app 460040). Uses HL2:EP2 base. Anonymous Steam login. Config in empires/cfg/."
+        "STARTUP_COMMAND": "./srcds_run -game empires -console -toconsole +sv_lan 1 +map con_district402 +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Empires Dedicated Server (app 460040). Uses HL2:EP2 base. Anonymous Steam login. 32-bit Source engine server: init_custom installs the i386 runtime libs the game module and steamclient.so link against (dystopia/fof pattern), and server_start links steamclient.so into .steam/sdk32. IMPORTANT: like other anonymous Source servers, Empires only completes startup with +sv_lan 1 (no GSLT); with sv_lan 0 it stalls on Steam 'secure Internet server' auth. Config in empires/cfg/. A2S_INFO requires a challenge round-trip on this engine (first query returns an 'A' challenge; resend with the challenge bytes for the full info)."
     },
     "volumes": {
         "~!/actions": "/actions",

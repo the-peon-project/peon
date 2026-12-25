@@ -1,15 +1,35 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+# Normalize SERVER_NAME: the plan default is null, and the orchestrator may
+# render an unset value as the literal string "None".
+if [ -z "$SERVER_NAME" ] || [ "$SERVER_NAME" = "None" ]; then
+    SERVER_NAME="NS2Combat"
+fi
+export SERVER_NAME
+
+echo "###### Server NS2Combat.${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
+
+# Persistent server config + workshop storage (user volume mount).
+mkdir -p "$INSTALL_DIR/ns2combat" "$INSTALL_DIR/ns2combat/Workshop"
+
+# The Spark engine server binary lives in ia32/ and is 32-bit; init_custom
+# installs the i386 runtime libs it links against.
+if [ ! -x "./ia32/ns2combatserver_linux32" ]; then
+    echo "[x] ./ia32/ns2combatserver_linux32 not found or not executable - is app 313900 installed?"
+    exit 1
+fi
+chmod +x ./ia32/ns2combatserver_linux32
 
 if [ -z "$STARTUP_COMMAND" ]; then
     echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
     exit 1
 fi
 
+echo "[i] Starting NS2: Combat server..."
+echo "[i] Command: $STARTUP_COMMAND"
 bash -lc "$STARTUP_COMMAND"

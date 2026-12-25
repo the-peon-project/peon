@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "actionsource",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Action: Source.",
+        "version": "1.0.0",
+        "description": "Action: Source dedicated server - free Action Half-Life-style multiplayer mod for Source (app 985050 DS tool; base game app 977050 content ships via the shared depot).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.actionsource",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "985050",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "20",
+        "MAP": "act_airport",
+        "STARTUP_COMMAND": "./srcds_run -game ahl2 -console -toconsole +sv_lan 1 +map $$MAP +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Action: Source Dedicated Server (Steam app 985050, free Tool; installs anonymously, no GSLT required). The DS app pulls the shared content depot from the base game app 977050 (gamedir ahl2, ~3.8GB total) plus its own Linux 64-bit DS depot. Launches ./srcds_run -game ahl2 from the install dir (force_install_dir lands files directly in the data volume). Game files, cfg and logs persist in ahl2/ (user volume). Default map act_airport (LinuxGSM default; act_* maps ship with the server), max 20 players. sv_lan 1 is the PEON default so the server serves anonymously without a Game Server Login Token (PEON does not provision GSLTs - add sv_setsteamaccount plus a GSLT for public internet listing). server_start writes ahl2/cfg/server.cfg (hostname + logging) then runs srcds_run. Game port 27015 tcp/udp (A2S + game traffic; clientport 27005 and tv 27020 open inside the container but are not published). VALIDATED 2026-12-25: the 32-bit engine runs on umlatt/steamcmd WITHOUT an i386 init_custom (base-image i386 bits suffice; mod libs resolve from the game bin/ dir via LD_LIBRARY_PATH). CONSOLE QUIET: after breakpad/SteamAPI_Init lines the console prints nothing more (the '[S_API FAIL] SteamAPI_Init()' line is benign) and ahl2/logs stays 0 bytes even while serving - the definitive serving proof is a live A2S query. A2S QUIRK on this old engine build: an 0x56 ('V') query returns an 0x41 challenge, and resending with the token appended returns the challenge AGAIN (standard round-trip does not complete); the 0x54 ('T') variant with 'Source Engine Query' returns the full info reply directly, and A2S_PLAYER (0x55 + token) works. Reply payloads are ffffffff-prefixed on this build. Ref: https://developer.valvesoftware.com/wiki/Dedicated_Servers_List"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/ahl2"
     }
 }

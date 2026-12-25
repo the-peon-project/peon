@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "halflife2deathmatch",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Half-Life 2: Deathmatch.",
+        "version": "1.0.0",
+        "description": "Half-Life 2: Deathmatch dedicated server - Valve's HL2 multiplayer deathmatch (gravity gun, combine vs rebels), free-for-all up to 16 players.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.halflife2deathmatch",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,16 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "232370",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "de_dust",
+        "MAX_PLAYERS": "16",
+        "NOTES": "Half-Life 2: Deathmatch Dedicated Server (Steam app 232370, Tool; Linux depot 232376; game client app 320, gamedir hl2mp). Anonymous Steam login (freetodownload). Classic 2004-era 32-bit srcds package; it also ships a full 64-bit tree (srcds_run_64/srcds_linux64 + bin/linux64 + hl2mp/bin/linux64/server_srv.so) which server_start prefers. init_custom installs the i386 runtime libs the base image lacks; server_start creates the hl2mp/bin/server_srv.so -> server.so symlink (engine segfaults at init without it) and links steamclient.so into .steam/sdk32. Launches ./srcds_run -game hl2mp with +sv_lan 1 (HL2DM is VAC-secure; a sv_lan 0 server without a GSLT stalls at 'Initializing Steam libraries for secure Internet server' and never serves; PEON does not provision GSLTs). VALIDATION RESULT (2026-12-25, wave 3): FAILED to serve - with sv_lan 1 and BOTH the 32-bit and 64-bit launchers the engine initializes (loads hl2mp/bin/*/server_srv.so, binds 27015/27016 tcp+udp) but never reaches the game loop: console stops at 'Calling BreakpadMiniDumpSystemInit', game logs (hl2mp/logs/l*.log) stay 0 bytes, A2S_INFO gets no reply, UDP game socket backlog unread, no outbound Steam connections from the engine. Suspected 2004-era steam_api/steamclient incompatibility with the modern steamclient.so in the base image. Game files, cfg and logs persist in hl2mp/ (user volume). Default map de_dust, max 16 players. Game port 27015 tcp/udp."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/hl2mp"
     }
 }
