@@ -4,9 +4,16 @@
     image: nginx:alpine
     ports:
       - "8000:80"
+    # Zensical builds the site into docs/manual/site (see docs/package_docs.sh)
     volumes:
-      - ${PWD}/documentation/site:/usr/share/nginx/html:ro
+      - ./docs/manual/site:/usr/share/nginx/html:ro
     networks:
       zugnet:
         ipv4_address: 172.20.0.6
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

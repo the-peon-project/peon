@@ -1,3 +1,7 @@
+# NOTE: bind mount paths are relative to the compose project directory
+# (the peon root, where deploy_peon.sh generates docker-compose.yml).
+# Do not reintroduce $PWD here — it bakes the CWD of the deploying shell
+# into the generated file.
   orc:
     container_name: peon.orc
     hostname: peon.orc
@@ -12,13 +16,21 @@
     ports:
       - '5000:5000'
     volumes:
-      - $PWD/servers:/home/peon/servers
-      - $PWD/plans:/home/peon/plans
-      - $PWD/backup:/home/peon/backup
-      - $PWD/certs:/home/peon/certs
+      - ./servers:/home/peon/servers
+      - ./plans:/home/peon/plans
+      - ./backup:/home/peon/backup
+      - ./certs:/home/peon/certs
       - ${DOCKER_SOCKET_PATH}:/var/run/docker.sock
     networks:
       zugnet:
         ipv4_address: 172.20.0.2
     restart: unless-stopped
-    privileged: true
+    # Not privileged: the bind-mounted docker socket is the authorisation
+    # mechanism. privileged would make the mount redundant and grant the
+    # container full host access beyond what orc needs.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5000), 5).close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

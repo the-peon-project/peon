@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+# Basic validation for the host-side CLI, deployment composition and
+# service packaging: shell syntax, compose composition, Dockerfile lint,
+# config/JSON validity and lockfile presence.
+jobs:
+  shell:
+    name: Shell scripts (bash -n + shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n on all shell scripts
+        run: |
+          set -euo pipefail
+          scripts="$(find cli deploy_peon.sh services docs -type f \( -name '*.sh' -o -name 'peon' -o -name 'connect' -o -name 'logs' -o -name 'test_port' \) ! -path '*/node_modules/*' ! -path '*/.venv/*' 2>/dev/null || true)"
+          [ -n "$scripts" ] || { echo "No shell scripts found?"; exit 1; }
+          fail=0
+          for f in $scripts; do
+            if ! bash -n "$f"; then
+              echo "SYNTAX ERROR: $f"
+              fail=1
+            fi
+          done
+          exit $fail
+      - name: shellcheck (advisory, non-blocking)
+        run: |
+          docker run --rm -v "$PWD":/work -w /work shellcheck/shellcheck:stable \
+            /bin/bash -c 'find cli deploy_peon.sh -type f \( -name "*.sh" -o -name peon -o -name connect -o -name logs -o -name test_port \) -print0 | xargs -0 -r shellcheck -S warning || true'
+
+  compose:
+    name: Compose composition + config validity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate checked-in docker-compose.yml
+        run: |
+          cp .env.sample .env
+          docker compose -f docker-compose.yml --env-file .env config -q
+      - name: Validate full-features composition (same order as deploy_peon.sh)
+        run: |
+          set -euo pipefail
+          cp .env.sample .env
+          {
+            printf '# - CI COMPOSITION TEST -\n'
+            cat config/docker-compose/01_network.yml
+            cat config/docker-compose/02_orc.yml
+            cat config/docker-compose/03_webui.yml
+            cat config/docker-compose/06_proxy.yml
+            cat config/docker-compose/04_cache.yml
+            cat config/docker-compose/05_docs.yml
+            cat config/docker-compose/20_bots.yml
+            printf '\nvolumes:\n    db:\n    peon-cache-squid:\n    peon-proxy-data:\n    peon-proxy-config:\n'
+          } > ci-compose.yml
+          docker compose -f ci-compose.yml --env-file .env config -q
+      - name: No $PWD baked into fragments
+        run: |
+          # (comment lines may mention $PWD as documentation)
+          if grep -rn 'PWD' config/docker-compose/ | grep -vE '^\S+:[0-9]+:\s*#'; then
+            echo "Fragments must use relative paths (resolved against the project dir), not \$PWD."
+            exit 1
+          fi
+      - name: deploy_peon.sh argument validation (non-destructive)
+        run: |
+          set -euo pipefail
+          bash deploy_peon.sh --help >/dev/null
+          # --dbot without a token must be rejected before anything is written
+          if bash deploy_peon.sh --dbot 2>&1; then
+            echo "--dbot without token should fail"
+            exit 1
+          fi
+          # --proxy without webui must be rejected
+          if bash deploy_peon.sh --proxy 2>&1; then
+            echo "--proxy without --webui should fail"
+            exit 1
+          fi
+
+  dockerfiles:
+    name: Dockerfile lint (hadolint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: hadolint service Dockerfiles
+        run: |
+          set -euo pipefail
+          fail=0
+          for df in services/orc/Dockerfile services/bot-discord/Dockerfile services/webui/Dockerfile; do
+            echo "::group::$df"
+            # Warnings are reported but only errors fail the build
+            # (apt version pinning is intentionally left as a warning: the
+            # images track the Debian slim base, and pinning to moving
+            # distro versions would break builds on base-image updates).
+            if ! docker run --rm -v "$PWD":/work -w /work hadolint/hadolint:v2.15.1 hadolint \
+                --failure-threshold error \
+                --ignore DS011 --ignore DL3018 --ignore DL4006 --ignore DL3007 --ignore DL3045 "/work/$df"; then
+              fail=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $fail
+
+  python:
+    name: Python + JSON hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: JSON config validity
+        run: |
+          python3 -c "import json; json.load(open('config/peon.orchestrators.json'))"
+          python3 -c "import json; json.load(open('services/webui/frontend/package.json'))"
+      - name: Requirements are pinned (no bare names)
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+          bad = []
+          for p in pathlib.Path("services").glob("*/requirements*.txt"):
+              for i, line in enumerate(p.read_text().splitlines(), 1):
+                  line = line.strip()
+                  if not line or line.startswith("#") or line.startswith("-r"):
+                      continue
+                  if not re.match(r"^[A-Za-z0-9._-]+\s*==", line):
+                      bad.append(f"{p}:{i}: {line}")
+          if bad:
+              print("Unpinned requirements:")
+              print("\n".join(bad))
+              sys.exit(1)
+          print("All requirements pinned.")
+          EOF
+      - name: Frontend lockfile present and in sync
+        run: |
+          test -f services/webui/frontend/package-lock.json
+          node --version
+          npm --version
+          # Same flag the Dockerfile uses: the locked tree carries one
+          # declared peer mismatch (react-day-picker@8 vs react 19).
+          npm ci --dry-run --legacy-peer-deps --no-audit --no-fund --prefix services/webui/frontend >/dev/null

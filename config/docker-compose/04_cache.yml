@@ -2,12 +2,22 @@
     container_name: peon.cache
     hostname: peon.cache
     image: ubuntu/squid:latest
+    # The proxy is consumed by containers via host.docker.internal and by
+    # the host itself. Bind the published port to the container's own
+    # zugnet address instead of 0.0.0.0 so the proxy is not reachable on
+    # every host interface (squid's localnet ACLs are not a boundary).
     ports:
-      - '3128:3128'
+      - '172.20.0.7:3128:3128'
     volumes:
-      - ${PWD}/config/squid/squid.conf:/etc/squid/squid.conf:ro
+      - ./config/squid/squid.conf:/etc/squid/squid.conf:ro
       - peon-cache-squid:/var/spool/squid
     networks:
       zugnet:
         ipv4_address: 172.20.0.7
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "squidclient -m GET -h 127.0.0.1 http://127.0.0.1:3128/ 2>/dev/null | grep -q HTTP/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

@@ -3,7 +3,8 @@
     hostname: peon.proxy
     image: caddy:2-alpine
     depends_on:
-      - webapp
+      webapp:
+        condition: service_healthy
     environment:
       - PEON_PROXY_DOMAIN=${PEON_PROXY_DOMAIN}
       - PEON_PROXY_EMAIL=${PEON_PROXY_EMAIL}
@@ -11,7 +12,7 @@
       - '80:80'
       - '443:443'
     volumes:
-      - ${PWD}/config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - peon-proxy-data:/data
       - peon-proxy-config:/config
     networks:
