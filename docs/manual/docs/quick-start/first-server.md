@@ -67,15 +67,15 @@ With an optional description:
 /create valheim myvalheim description:My first server
 ```
 
-**Via the web dashboard:** open the dashboard, go to server management and
-click **Deploy**. Select a game plan, fill in the name and the configuration
-fields generated from that plan (defaults are pre-filled and required
-settings are validated), then click **Deploy Server**.
+**Via the web dashboard:** open server management and click **Deploy**.
+Select a game plan, fill in the name and the configuration fields generated
+from that plan (defaults are pre-filled, required settings are validated),
+then click **Deploy Server**.
 
 ## 5. Monitor Creation
 
-PEON downloads the game files, configures the server, creates the container
-and starts it. This takes a few minutes depending on the game's size.
+PEON downloads the game files, configures the server, creates and starts
+the container. This takes a few minutes depending on the game's size.
 
 ## 6. Manage the Server
 

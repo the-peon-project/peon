@@ -1750,34 +1750,31 @@
 <p>Notes on developing PEON game server recipes (war plans).</p>
 <h2 id="resources">Resources</h2>
 <ul>
-<li><a href="https://developer.valvesoftware.com/wiki/Dedicated_Servers_List">Steam dedicated servers list</a>
-  — active list of Steam dedicated servers</li>
+<li><a href="https://developer.valvesoftware.com/wiki/Dedicated_Servers_List">Steam dedicated servers list</a></li>
 </ul>
 <h2 id="development-guidelines">Development Guidelines</h2>
 <h3 id="standardization">Standardization</h3>
-<p>The aim is to standardize server deployment so that creating and deploying
-new servers is as simple as possible.</p>
+<p>Goal: standardize server deployment so creating and deploying servers is as simple as possible.</p>
 <h3 id="decision-hierarchy">Decision Hierarchy</h3>
-<p>When a technical decision needs to be made, weigh these in order:</p>
+<p>Weigh technical decisions in this order:</p>
 <ol>
-<li><strong>User simplicity</strong> — what makes the experience better for the user.</li>
+<li><strong>User simplicity</strong> — what improves the user experience.</li>
 <li><strong>Developer simplicity</strong> — how easy the change is to extend and maintain.</li>
 <li><strong>Default builds</strong> — prefer the PEON-oriented container images
    (<code>umlatt/steamcmd</code>, <code>umlatt/steamcmd-winehq</code>, <code>umlatt/steamcmd-proton</code>);
-   open tickets against those projects to improve them rather than forking.</li>
+   open tickets against those projects rather than forking.</li>
 </ol>
 <h3 id="rollout-stages">Rollout Stages</h3>
 <p>The game catalog uses explicit rollout stages (<code>working</code>, <code>untested</code>,
 <code>planned</code>):</p>
 <ul>
 <li>Product-facing list: <a href="../../games/">game catalog</a></li>
-<li>Before a title is promoted to <code>working</code>, its dedicated-server app id,
-  startup command and game-specific port/storage behaviour need
-  validation.</li>
+<li>Before promotion to <code>working</code>, validate the dedicated-server app id,
+  startup command, and game-specific port/storage behaviour.</li>
 <li>Product docs list self-hostable servers only.</li>
 </ul>
 <h2 id="war-plan-structure">War Plan Structure</h2>
-<p>Each war plan lives in its own directory under <code>warplans/</code>:</p>
+<p>Each war plan is a directory under <code>warplans/</code>:</p>
 <div class="highlight"><pre><span></span><code>warplans/&lt;game_uid&gt;/
 ├── plan.json      # the recipe
 ├── README.md      # stand-alone usage guide
@@ -1785,8 +1782,7 @@ new servers is as simple as possible.</p>
 └── logo.png       # game logo (hydrated into the Web UI catalog)
 </code></pre></div>
 <h3 id="planjson">plan.json</h3>
-<p>The recipe the orchestrator uses to generate the server's
-docker-compose manifest. Example (Valheim):</p>
+<p>The recipe the orchestrator uses to generate the server's docker-compose manifest. Example (Valheim):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"game_uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valheim"</span><span class="p">,</span>
@@ -1843,8 +1839,7 @@ docker-compose manifest. Example (Valheim):</p>
 </tbody>
 </table>
 <h3 id="deployed-server-layout">Deployed Server Layout</h3>
-<p>When the orchestrator creates a server it builds
-<code>servers/&lt;game_uid&gt;/&lt;server_name&gt;/</code> containing:</p>
+<p>The orchestrator builds <code>servers/&lt;game_uid&gt;/&lt;server_name&gt;/</code> containing:</p>
 <table>
 <thead>
 <tr>
@@ -1871,8 +1866,7 @@ docker-compose manifest. Example (Valheim):</p>
 </tr>
 </tbody>
 </table>
-<p>Customization should go through the plan's environment variables and config
-files rather than hard-coded settings in the generated compose file.</p>
+<p>Customize via the plan's environment variables and config files, not hard-coded settings in the generated compose file.</p>
 
 
 

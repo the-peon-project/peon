@@ -991,9 +991,7 @@ examples, see the <a href="../guides/02_rest_api/">REST API guide</a>.</p>
   through the Web UI at <code>/api/proxy/{orchestrator_id}/docs</code></li>
 </ul>
 <h2 id="server-identifiers">Server Identifiers</h2>
-<p>A server UID has the form <code>GAME_UID.SERVERNAME</code>, e.g. <code>valheim.myvalheim</code>.
-The game UID must exist in the orchestrator's plan list. Providing only
-<code>GAME_UID</code> on create uses the host's default war camp name.</p>
+<p>A server UID has the form <code>GAME_UID.SERVERNAME</code>, e.g. <code>valheim.myvalheim</code>; the game UID must exist in the orchestrator's plan list. Providing only <code>GAME_UID</code> on create uses the host's default war camp name.</p>
 <h2 id="endpoints">Endpoints</h2>
 <h3 id="orchestrator">Orchestrator</h3>
 <table>
@@ -1149,8 +1147,7 @@ The game UID must exist in the orchestrator's plan list. Providing only
 </tbody>
 </table>
 <h2 id="create-payload">Create Payload</h2>
-<p>Settings come from the game's plan (<code>GET /plan/{game_uid}</code>). Settings the
-plan exposes without a default are required; the rest are optional.</p>
+<p>Settings come from the game's plan (<code>GET /plan/{game_uid}</code>); settings the plan exposes without a default are required, the rest optional.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"SERVER_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"WORLD_NAME"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
@@ -1205,7 +1202,7 @@ plan exposes without a default are required; the rest are optional.</p>
 </tbody>
 </table>
 <h2 id="errors">Errors</h2>
-<p>Errors are returned as JSON with an HTTP status code:</p>
+<p>Errors return JSON with an HTTP status code:</p>
 <table>
 <thead>
 <tr>

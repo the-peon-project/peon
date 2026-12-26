@@ -52,8 +52,8 @@ PEON_WEBUI_HOST_PORT=80
 
 ## 3. Start PEON
 
-Run the deployment script. With no arguments it presents an interactive
-menu; with flags it runs non-interactively:
+Run the deployment script. No arguments opens an interactive menu; flags run
+non-interactively:
 
 ```bash
 ./deploy_peon.sh
@@ -79,7 +79,7 @@ Script options:
 | `-1, --dbot <token>` | Enable the Discord bot (token required) |
 | `-h, --help` | Show help |
 
-Depending on what you enable, the stack starts:
+The stack starts the services you enable:
 
 - **Orchestrator** — core API service, port 5000
 - **Web UI + database** — browser interface, port `PEON_WEBUI_HOST_PORT`
@@ -88,10 +88,9 @@ Depending on what you enable, the stack starts:
 - **Cache proxy** — shared download cache, port 3128 (when enabled)
 - **Reverse proxy** — Caddy on ports 80/443 (when enabled)
 
-When the cache proxy is enabled, generated game server manifests receive
-standard proxy environment variables, so downloads that honour
-`HTTP_PROXY`/`HTTPS_PROXY` reuse cached content instead of re-fetching from
-the internet on every update.
+With the cache proxy enabled, generated server manifests receive proxy
+environment variables, so downloads that honour `HTTP_PROXY`/`HTTPS_PROXY`
+reuse cached content instead of re-fetching.
 
 ## 4. Verify
 
@@ -106,12 +105,11 @@ All enabled services should be running. API documentation:
   `http://localhost/api/proxy/{orchestrator_id}/docs`
 
 :::warning{title="Updating containers: keep the service aliases"}
-The reverse proxy (and the Web UI / Discord bot) reach each other by
-Docker Compose service name (`webapp`, `orc`, …), which Compose registers
-as a DNS alias on the shared network. Recreating a container with a plain
-`docker run` instead of `docker compose` drops those aliases, and the proxy
-will return 502 even though every container is healthy. Re-add the alias
-with `docker network connect --alias webapp …` — see the
+Services reach each other by Docker Compose service name (`webapp`, `orc`,
+…), registered as DNS aliases on the shared network. Recreating a container
+with a plain `docker run` instead of `docker compose` drops those aliases,
+and the proxy returns 502 even though every container is healthy. Re-add
+the alias with `docker network connect --alias webapp …` — see the
 [FAQ](../faq.md#i-get-a-502-bad-gateway-from-the-web-ui) for the full fix.
 :::
 
@@ -145,7 +143,7 @@ For bot configuration and commands, see the [Discord bot guide](../guides/50_bot
 **API errors**
 
 - Verify the orchestrator is running:
-  `curl http://localhost:5000/api/v1/orchestrator -H "X-Api-Key: <key>"`
+  `curl http://localhost:5000/api/v1/orchestrator -H "X-Api-Key: ***"`
 - Check the API key configuration
 - Review the logs: `docker logs peon.orc`
 

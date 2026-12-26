@@ -1,7 +1,5 @@
 # Quake 3 Arena
 
-The PEON war plan for deploying a Quake 3 Arena game server.
-
 ![Quake 3 Arena](../../images/game-logos/q3arena.png)
 
 ## Recipe

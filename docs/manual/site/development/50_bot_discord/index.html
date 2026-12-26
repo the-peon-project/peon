@@ -1936,9 +1936,8 @@ built on discord.py v2 with slash commands.</p>
 </tbody>
 </table>
 <p>Orchestrators are read from the bot's config directory
-(<code>peon.orchestrators.json</code>, mounted at <code>/app/config</code>); the
-<code>LOCAL_API_KEY</code> environment variable keeps the local orchestrator entry's
-key in sync.</p>
+(<code>peon.orchestrators.json</code>, mounted at <code>/app/config</code>); the <code>LOCAL_API_KEY</code>
+environment variable keeps the local orchestrator entry's key in sync.</p>
 <h2 id="development-setup">Development Setup</h2>
 <h3 id="local-development">Local Development</h3>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
@@ -1981,11 +1980,11 @@ python<span class="w"> </span>app/main.py
 <h2 id="security-notes">Security Notes</h2>
 <ul>
 <li>The API key is read from the environment (<code>LOCAL_API_KEY</code>) and injected
-  per request; it is never hardcoded.</li>
+  per request; never hardcoded.</li>
 <li>Server names are validated against a plain-identifier pattern; command
   parameters are normalised (lowercased, trimmed).</li>
-<li>Privileged actions (e.g. <code>/create</code>) require the invoking channel to be
-  the configured control channel.</li>
+<li>Privileged actions (e.g. <code>/create</code>) require the invoking channel to be the
+  configured control channel.</li>
 </ul>
 <h2 id="navigation">Navigation</h2>
 <p><a href="https://github.com/the-peon-project/peon/tree/main/services/bot-discord"><img alt="GitHub" src="../../images/buttons/button_github.svg" /></a>
@@ -1994,20 +1993,18 @@ python<span class="w"> </span>app/main.py
 <h2 id="release-notes">Release Notes</h2>
 <p>The bot was rewritten around discord.py v2 slash commands — the
 modernisation release that introduced interactive panels with persistent
-views, auto-completion, confirmation dialogs for destructive actions,
-debug tooling, and graceful legacy-command migration. Subsequent
-releases:</p>
+views, auto-completion, confirmation dialogs for destructive actions, debug
+tooling, and graceful legacy-command migration. Subsequent releases:</p>
 <p><strong>2.2.0</strong> — base image Python 3.11 → 3.14 (<code>python:3.14-slim</code>, Debian
-trixie); dependencies (discord.py, aiohttp, requests, pytz) re-resolve
-fresh at build.</p>
-<p><strong>1.2.x</strong> — API key management; container version/type reporting; port
-usage tracking; dynamic plan fetching; timer improvements; better error
-messages.</p>
-<p><strong>1.0.x</strong> — core server control (start/stop/restart), multi-server
-support, scheduled operations, message-based interface.</p>
-<p><strong>0.x</strong> — first bot versions: get/get-all functionality, start/stop/
-restart control, shutdown scheduler, command aliases, message formatting,
-language localisation, <code>DEV_MODE</code> flag.</p>
+trixie); dependencies (discord.py, aiohttp, requests, pytz) re-resolve fresh
+at build.</p>
+<p><strong>1.2.x</strong> — API key management; container version/type reporting; port usage
+tracking; dynamic plan fetching; timer improvements; better error messages.</p>
+<p><strong>1.0.x</strong> — core server control (start/stop/restart), multi-server support,
+scheduled operations, message-based interface.</p>
+<p><strong>0.x</strong> — first bot versions: get/get-all functionality, start/stop/restart
+control, shutdown scheduler, command aliases, message formatting, language
+localisation, <code>DEV_MODE</code> flag.</p>
 
 
 

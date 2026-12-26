@@ -1,7 +1,5 @@
 # Satisfactory
 
-The PEON war plan for deploying a Satisfactory game server.
-
 ![Satisfactory](../../images/game-logos/satisfactory.png)
 
 ## Official Documentation

@@ -8,8 +8,7 @@ of game servers.
 - Extremely lightweight
 - [REST API managed](../guides/02_rest_api.md)
 - Deploys and controls game containers
-- Abstracted from the game server/container platform so the stack can
-  evolve
+- Abstracted from the game server/container platform so the stack can evolve
 
 ## Software Stack
 
@@ -25,7 +24,7 @@ of game servers.
 - Environment: `API_KEY`, `HOST_DIR` (the `PEON_DIRECTORY` setting),
   `DEV_MODE`, `PEON_CACHE_*`.
 - API reference: [REST API guide](../guides/02_rest_api.md),
-  [API Reference](../api/index.md). HTTP status code reference:
+  [API Reference](../api/index.md). HTTP status codes:
   [restapitutorial.com](https://www.restapitutorial.com/httpstatuscodes.html)
 
 ## Features
@@ -58,10 +57,10 @@ of game servers.
 **1.4.0** — base image Python 3.11 → 3.14 (`python:3.14-slim`, Debian
 trixie); requirements re-resolve fresh at build.
 
-**1.3.0** — Impact release. Added: update flag `reinit/full/image/server`;
-port-consumption check in the start response; container build/version info
-via `docker exec`; scheduler auto-cleanup of missing/completed tasks;
-orchestrator version endpoint. Changed: server list sorted by
+**1.3.0** — Impact release. Added: update flags
+`reinit/full/image/server`; port-consumption check in the start response;
+container build/version info via `docker exec`; scheduler auto-cleanup of
+missing/completed tasks; version endpoint. Changed: server list sorted by
 gameuid/servername. Fixed: server import with a missing docker-compose
 file; project-specific compose commands; scheduled stop responses.
 
@@ -69,8 +68,8 @@ file; project-specific compose commands; scheduled stop responses.
 
 **1.2.10** — added: import any game servers.
 
-**1.2.9** — added: backup saves staged to `/home/peon/backup`; download of
-user and config data for a game server.
+**1.2.9** — added: backup saves staged to `/home/peon/backup`; download of user and
+config data for a game server.
 
 **1.2.8** — fixed: enforce UID 1000 on all folders in the server directory.
 
@@ -97,14 +96,14 @@ Added: `DEV_MODE` flag.
 
 **1.0.5** — fixed: API destroy + eradicate of a server.
 
-**1.0.4** — added: `HOST_DIR` check; clean-on-failure with a `noclean`
-flag. Fixed: `docker compose` failure handling; generic failure reporting
-during plan generation. Logging: additional debug steps.
+**1.0.4** — added: `HOST_DIR` check; clean-on-failure with a `noclean` flag.
+Fixed: `docker compose` failure handling; generic failure reporting during
+plan generation. Logging: additional debug steps.
 
 **1.0.3** — fixed: API for use with the Discord bot.
 
-**1.0.2** — changed: re-enabled the stop scheduler. Removed: API debug
-mode (interfered with the scheduler).
+**1.0.2** — changed: re-enabled the stop scheduler. Removed: API debug mode
+(interfered with the scheduler).
 
 **1.0.1** — Impact release. Fixed: `docker compose` paradigm throughout;
 removed `docker-compose create` when no start is selected.
@@ -113,9 +112,9 @@ removed `docker-compose create` when no start is selected.
 docker-compose architecture; war camp cleanup and state checks; plan
 required-settings API.
 
-**0.3.x** — added the `peon` CLI module to the orchestrator; configurable
-API key; container management moved from SSH to the `docker.sock` socket;
-init pre-flight checks.
+**0.3.x** — added the `peon` CLI module; configurable API key; container
+management moved from SSH to the `docker.sock` socket; init pre-flight
+checks.
 
 **0.2.x** — start/stop scheduler; server destroy and eradicate; CORS and
 API-key requirement; custom config handler (environment variables, json/txt

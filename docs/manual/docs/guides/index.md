@@ -31,7 +31,7 @@ stand-alone use — are under [Game Guides](games/index.md).
 
 ## Getting Help
 
-1. Check the [FAQ](../faq.md) — common questions are answered there.
+1. Check the [FAQ](../faq.md).
 2. Run `/help` in Discord for a command overview, or `/debug test_connectivity`
    for orchestrator connection problems.
 3. Search [existing issues](https://github.com/the-peon-project/peon/issues).

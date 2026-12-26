@@ -1,8 +1,7 @@
 # War Table
 
-The War Table module works in conjunction with the orchestrator to provide
-the tools that game containers run on. It holds the code shared between
-game containers.
+The War Table module works with the orchestrator to provide the tools game
+containers run on. It holds the code shared between game containers.
 
 All War Table image builds stamp the login banner in `media/motd` and bake
 the requested `VERSION` into the image so downstream servers can report
@@ -14,7 +13,7 @@ installs.
 
 - **Contained Steam** (`steamcmd`) — scripts to automate and update
   `steamcmd` and the game server files inside a steamcmd-based Docker
-  container, as part of the PEON automation services.
+  container.
   [Source](https://github.com/the-peon-project/peon/tree/main/wartable/containers/steamcmd)
 - **Steamed Wine** (`steamcmd-wine`) — a custom container for game servers
   built only for Windows.
@@ -39,8 +38,7 @@ must automate the services.
    sources.
 2. Keep the code pool as generic as possible to maximize reuse and
    supportability.
-3. If something already exists and is open source, do not rewrite it
-   needlessly.
+3. Do not rewrite existing open-source tools needlessly.
 
 ## Software Stack
 
@@ -69,8 +67,8 @@ gnutls, krb5, curl security updates).
 
 **1.3.0** — switched to debian-trixie base.
 
-**1.2.17** — generic self-healing update flow: retries once after backing
-up and clearing stale `steamapps` metadata.
+**1.2.17** — generic self-healing update flow: retries once after backing up
+and clearing stale `steamapps` metadata.
 
 **1.2.16** — workaround for a broken Steam download cache; forces a
 re-validate on update mode.
@@ -81,8 +79,7 @@ re-validate on update mode.
 
 **1.2.13** — build version removed; responsibility moved to the Orc.
 
-**1.2.12** — build version in the API response; dynamic public IP
-detection.
+**1.2.12** — build version in the API response; dynamic public IP detection.
 
 **1.2.10** — updated OS/package combinations.
 
@@ -90,8 +87,8 @@ detection.
 
 **1.2.8** — fixed the `.initialized` flag.
 
-**1.2.7** — added `LOG_PATH` environment variable for redirecting output
-to the Docker log.
+**1.2.7** — added `LOG_PATH` environment variable for redirecting output to
+the Docker log.
 
 **1.2.6** — rebuilt off the latest source image.
 
@@ -113,17 +110,17 @@ prefix changed.
 
 **1.1.1** — log step header prefix changed; fixed a boot permissions issue.
 
-**1.1.0** — Impact release. Reworked the deployment flow for permissions
-and deeper PEON integration; PEON-specific files now live in
-`/home/steam/peon`; optional link of save data into the download directory.
+**1.1.0** — Impact release. Reworked the deployment flow for permissions and
+deeper PEON integration; PEON-specific files now live in `/home/steam/peon`;
+optional link of save data into the download directory.
 
 **1.0.6** — init scripts run as root; only `server_start` runs as the
 `steam` user; login banner added.
 
 **1.0.5** — default server save path set to `/home/steam/data`.
 
-**1.0.3** — generic `server_start` script (interpreter directive);
-naming reworked for generic container use.
+**1.0.3** — generic `server_start` script (interpreter directive); naming
+reworked for generic container use.
 
 **1.0.2** — init scripts ensure the server updates on boot.
 
@@ -132,16 +129,15 @@ naming reworked for generic container use.
 ### Steamed Wine
 
 A PEON implementation of vanilla `SteamCMD` with WineHQ, supporting
-Windows-native servers. Current builds track the Debian trixie package
-set.
+Windows-native servers. Current builds track the Debian trixie package set.
 
 **1.3.1** — base image `dist-upgrade`d to Debian trixie stable;
 `winehq-stable` re-resolved to the latest (Wine 11.0).
 
 **1.3.0** — switched to debian-trixie base.
 
-**1.2.17** — generic self-healing update flow: retries once after backing
-up and clearing stale `steamapps` metadata.
+**1.2.17** — generic self-healing update flow: retries once after backing up
+and clearing stale `steamapps` metadata.
 
 **1.2.16** — workaround for a broken Steam download cache.
 
@@ -151,8 +147,7 @@ up and clearing stale `steamapps` metadata.
 
 **1.2.13** — build version removed; responsibility moved to the Orc.
 
-**1.2.12** — build version in the API response; dynamic public IP
-detection.
+**1.2.12** — build version in the API response; dynamic public IP detection.
 
 **1.2.10** — updated OS/package combinations.
 
@@ -188,9 +183,9 @@ outputs; fails on a missing `/actions` folder.
 
 ### Steamed Proton
 
-A PEON implementation of vanilla `SteamCMD` with the Proton layer, closer
-to Steam's emulation layers. Current builds track the Debian trixie
-package set.
+A PEON implementation of vanilla `SteamCMD` with the Proton layer, closer to
+Steam's emulation layers. Current builds track the Debian trixie package
+set.
 
 **1.3.1** — base image `dist-upgrade`d to Debian trixie stable; moved to
 Proton GE 11.7.
@@ -212,7 +207,6 @@ built against the latest code release (Proton GE 10.32).
 
 **1.0.2** — build version removed; responsibility moved to the Orc.
 
-**1.0.1** — build version in the API response; dynamic public IP
-detection.
+**1.0.1** — build version in the API response; dynamic public IP detection.
 
 **1.0.0** — Proton + Wine deployed; tested with an Enshrouded server.

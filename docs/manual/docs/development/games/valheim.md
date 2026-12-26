@@ -1,7 +1,5 @@
 # Valheim
 
-The PEON war plan for deploying a Valheim game server.
-
 ![Valheim](../../images/game-logos/valheim.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a Valheim game server.
 
 ## Status
 
-Released. Reworked with the `steamcmd` release to follow the standard
-deployment pattern. No open feature requests.
+Released. Follows the standard `steamcmd` deployment pattern. No open feature requests.

@@ -10,9 +10,8 @@ Open-source game server hosting, made simple.
 [![Bot pulls](https://img.shields.io/docker/pulls/umlatt/peon.bot.discord.svg)](https://hub.docker.com/r/umlatt/peon.bot.discord)
 
 PEON is a Game Server as a Service (GSaaS) platform for self-hosted game
-servers. It deploys and manages dedicated game servers as isolated Docker
-containers, and lets you run them through Discord, a web dashboard, a
-command-line tool, or a REST API.
+servers. It runs dedicated game servers as isolated Docker containers,
+managed through Discord, a web dashboard, a CLI, or a REST API.
 
 > "Zug zug!" — how the PEON Discord bot answers when summoned.
 
@@ -39,18 +38,16 @@ graph LR
 
 ## Features
 
-- A catalog of 100 self-hostable games, 28 confirmed working — see the
+- A catalog of 100 self-hostable games, 30 confirmed working — see the
   [game catalog](games.md).
 - Discord bot with slash commands, auto-completion and interactive panels.
 - Web dashboard with server lifecycle controls, a live console, and
   per-server access delegation.
-- REST API for automation, with OpenAPI docs and Postman/Bruno collections.
-- Container isolation with resource limits; each game server runs in its own
-  container.
+- REST API with OpenAPI docs and Postman/Bruno collections.
+- Container isolation with resource limits; one container per game server.
 - Game file updates, scheduled stops, and server backup downloads.
-- Optional shared download cache for SteamCMD and proxy-aware downloads, and
-  an optional HTTPS reverse proxy with automatic certificates.
-- MIT-licensed; free for personal and commercial use.
+- Optional shared download cache (SteamCMD, proxy-aware downloads) and an
+  optional HTTPS reverse proxy with automatic certificates.
 
 ## Quick Start
 

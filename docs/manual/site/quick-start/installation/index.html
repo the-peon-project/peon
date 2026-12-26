@@ -1229,8 +1229,8 @@ PEON_PROXY_EMAIL=ops@example.com
 PEON_WEBUI_HOST_PORT=80
 </code></pre></div>
 <h2 id="3-start-peon">3. Start PEON</h2>
-<p>Run the deployment script. With no arguments it presents an interactive
-menu; with flags it runs non-interactively:</p>
+<p>Run the deployment script. No arguments opens an interactive menu; flags run
+non-interactively:</p>
 <div class="highlight"><pre><span></span><code>./deploy_peon.sh
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>./deploy_peon.sh<span class="w"> </span>--orchestrator<span class="w"> </span>--webui<span class="w"> </span>--dbot<span class="w"> </span>&lt;token&gt;<span class="w"> </span><span class="se">\</span>
@@ -1287,7 +1287,7 @@ menu; with flags it runs non-interactively:</p>
 </tr>
 </tbody>
 </table>
-<p>Depending on what you enable, the stack starts:</p>
+<p>The stack starts the services you enable:</p>
 <ul>
 <li><strong>Orchestrator</strong> — core API service, port 5000</li>
 <li><strong>Web UI + database</strong> — browser interface, port <code>PEON_WEBUI_HOST_PORT</code>
@@ -1296,10 +1296,9 @@ menu; with flags it runs non-interactively:</p>
 <li><strong>Cache proxy</strong> — shared download cache, port 3128 (when enabled)</li>
 <li><strong>Reverse proxy</strong> — Caddy on ports 80/443 (when enabled)</li>
 </ul>
-<p>When the cache proxy is enabled, generated game server manifests receive
-standard proxy environment variables, so downloads that honour
-<code>HTTP_PROXY</code>/<code>HTTPS_PROXY</code> reuse cached content instead of re-fetching from
-the internet on every update.</p>
+<p>With the cache proxy enabled, generated server manifests receive proxy
+environment variables, so downloads that honour <code>HTTP_PROXY</code>/<code>HTTPS_PROXY</code>
+reuse cached content instead of re-fetching.</p>
 <h2 id="4-verify">4. Verify</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
 </code></pre></div>
@@ -1310,12 +1309,11 @@ the internet on every update.</p>
   <code>http://localhost/api/proxy/{orchestrator_id}/docs</code></li>
 </ul>
 <p>:::warning{title="Updating containers: keep the service aliases"}
-The reverse proxy (and the Web UI / Discord bot) reach each other by
-Docker Compose service name (<code>webapp</code>, <code>orc</code>, …), which Compose registers
-as a DNS alias on the shared network. Recreating a container with a plain
-<code>docker run</code> instead of <code>docker compose</code> drops those aliases, and the proxy
-will return 502 even though every container is healthy. Re-add the alias
-with <code>docker network connect --alias webapp …</code> — see the
+Services reach each other by Docker Compose service name (<code>webapp</code>, <code>orc</code>,
+…), registered as DNS aliases on the shared network. Recreating a container
+with a plain <code>docker run</code> instead of <code>docker compose</code> drops those aliases,
+and the proxy returns 502 even though every container is healthy. Re-add
+the alias with <code>docker network connect --alias webapp …</code> — see the
 <a href="../../faq/#i-get-a-502-bad-gateway-from-the-web-ui">FAQ</a> for the full fix.
 :::</p>
 <h2 id="discord-bot-setup">Discord Bot Setup</h2>
@@ -1345,7 +1343,7 @@ with <code>docker network connect --alias webapp …</code> — see the
 <p><strong>API errors</strong></p>
 <ul>
 <li>Verify the orchestrator is running:
-  <code>curl http://localhost:5000/api/v1/orchestrator -H "X-Api-Key: &lt;key&gt;"</code></li>
+  <code>curl http://localhost:5000/api/v1/orchestrator -H "X-Api-Key: ***"</code></li>
 <li>Check the API key configuration</li>
 <li>Review the logs: <code>docker logs peon.orc</code></li>
 </ul>

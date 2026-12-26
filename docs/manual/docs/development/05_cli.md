@@ -5,7 +5,7 @@ access and control.
 
 ## Installation
 
-If not installed by the deployment script, install manually from `cli/` in
+If the deployment script did not install it, install manually from `cli/` in
 the monorepo:
 
 1. Copy the `cli/` folder to your preferred path.
@@ -43,7 +43,7 @@ Infrastructure compose actions always target the PEON installation root.
 
 ## Companion Tools
 
-The `cli/bin` folder also ships:
+`cli/bin` also ships:
 
 - `connect` — shell into a PEON container (restricted to `peon.*`
   containers; `--any` overrides)

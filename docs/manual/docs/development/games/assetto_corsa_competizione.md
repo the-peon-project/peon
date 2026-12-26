@@ -1,7 +1,5 @@
 # Assetto Corsa Competizione
 
-The PEON war plan for deploying an Assetto Corsa Competizione game server.
-
 ![ACC](../../images/game-logos/assetto_corsa_competizione.png)
 
 ## Official Documentation

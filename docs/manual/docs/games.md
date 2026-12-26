@@ -1,6 +1,6 @@
 # Game Catalog
 
-PEON supports self-hostable game servers only. Each plan is tracked at an
+PEON supports self-hostable game servers only; each plan is tracked at an
 explicit rollout stage.
 
 - Working: **30**
@@ -116,6 +116,6 @@ explicit rollout stage.
 ## Stage Definitions
 
 - `working` — implemented and considered operational in PEON.
-- `untested` — the plan exists but has not yet received game-specific
-  validation; early adopters may need per-title startup tuning.
+- `untested` — the plan exists but has not received game-specific validation;
+  early adopters may need per-title startup tuning.
 - `planned` — reserved for entries not yet implemented.

@@ -1043,9 +1043,8 @@
 <a href="https://hub.docker.com/r/umlatt/peon.webui"><img alt="Web UI pulls" src="https://img.shields.io/docker/pulls/umlatt/peon.webui.svg" /></a>
 <a href="https://hub.docker.com/r/umlatt/peon.bot.discord"><img alt="Bot pulls" src="https://img.shields.io/docker/pulls/umlatt/peon.bot.discord.svg" /></a></p>
 <p>PEON is a Game Server as a Service (GSaaS) platform for self-hosted game
-servers. It deploys and manages dedicated game servers as isolated Docker
-containers, and lets you run them through Discord, a web dashboard, a
-command-line tool, or a REST API.</p>
+servers. It runs dedicated game servers as isolated Docker containers,
+managed through Discord, a web dashboard, a CLI, or a REST API.</p>
 <blockquote>
 <p>"Zug zug!" — how the PEON Discord bot answers when summoned.</p>
 </blockquote>
@@ -1093,18 +1092,16 @@ command-line tool, or a REST API.</p>
 </table>
 <h2 id="features">Features</h2>
 <ul>
-<li>A catalog of 100 self-hostable games, 28 confirmed working — see the
+<li>A catalog of 100 self-hostable games, 30 confirmed working — see the
   <a href="games/">game catalog</a>.</li>
 <li>Discord bot with slash commands, auto-completion and interactive panels.</li>
 <li>Web dashboard with server lifecycle controls, a live console, and
   per-server access delegation.</li>
-<li>REST API for automation, with OpenAPI docs and Postman/Bruno collections.</li>
-<li>Container isolation with resource limits; each game server runs in its own
-  container.</li>
+<li>REST API with OpenAPI docs and Postman/Bruno collections.</li>
+<li>Container isolation with resource limits; one container per game server.</li>
 <li>Game file updates, scheduled stops, and server backup downloads.</li>
-<li>Optional shared download cache for SteamCMD and proxy-aware downloads, and
-  an optional HTTPS reverse proxy with automatic certificates.</li>
-<li>MIT-licensed; free for personal and commercial use.</li>
+<li>Optional shared download cache (SteamCMD, proxy-aware downloads) and an
+  optional HTTPS reverse proxy with automatic certificates.</li>
 </ul>
 <h2 id="quick-start">Quick Start</h2>
 <ol>

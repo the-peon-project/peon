@@ -1320,23 +1320,22 @@
 <h2 id="general">General</h2>
 <h3 id="what-is-peon">What is PEON?</h3>
 <p>PEON is an open-source Game Server as a Service (GSaaS) platform. It deploys
-dedicated game servers as Docker containers on a host you control, and lets
-you manage them through Discord, a web dashboard, a command-line tool, or a
-REST API.</p>
+dedicated game servers as Docker containers on a host you control, managed
+through Discord, a web dashboard, a command-line tool, or a REST API.</p>
 <h3 id="is-peon-free">Is PEON free?</h3>
-<p>Yes. PEON is released under the MIT License: free for personal and
-commercial use, with no subscription or licensing costs. You only pay for
-the hardware or cloud instance you host it on. Free as in speech — the war
-chief's purse stays closed.</p>
+<p>Yes. PEON is MIT-licensed: free for personal and commercial use, with no
+subscription or licensing costs. You only pay for the hardware or cloud
+instance you host it on. Free as in speech — the war chief's purse stays
+closed.</p>
 <h3 id="which-games-does-peon-support">Which games does PEON support?</h3>
 <p>The <a href="../games/">game catalog</a> lists 100 self-hostable game servers at
 different rollout stages, including Valheim, Palworld, Counter-Strike 2,
 CS:GO, Enshrouded, Satisfactory, Rust, Terraria and V Rising. Games marked
-<code>working</code> are considered operational; <code>untested</code> plans may need per-title
-tuning before production use.</p>
+<code>working</code> are operational; <code>untested</code> plans may need per-title tuning before
+production use.</p>
 <h3 id="can-i-run-multiple-servers-and-multiple-instances-of-the-same-game">Can I run multiple servers, and multiple instances of the same game?</h3>
-<p>Yes. You can run as many servers as your host resources allow, and multiple
-instances of the same game, each with its own name and port. For example:</p>
+<p>Yes — as many as your host resources allow, including multiple instances of
+the same game, each with its own name and port:</p>
 <div class="highlight"><pre><span></span><code>/create valheim Vikings-PvE
 /create valheim Vikings-PvP
 </code></pre></div>
@@ -1369,8 +1368,7 @@ shared hosting typically does not provide.</p>
 <li>Install PEON (see above).</li>
 <li>Add the Discord bot to your server, or use the web dashboard.</li>
 <li>Create a server, for example with <code>/create valheim MyServer</code>.</li>
-<li>Wait for the deployment to finish (typically a few minutes, depending on
-   the game).</li>
+<li>Wait for the deployment to finish (typically a few minutes).</li>
 <li>Get the connection details and play.</li>
 </ol>
 <p>See the <a href="../quick-start/first-server/">first server tutorial</a> for the full
@@ -1387,7 +1385,7 @@ walkthrough.</p>
 <p>Server settings come from the game's war plan (environment variables and
 config files). Query <code>GET /api/v1/plan/&lt;game_uid&gt;</code> on the orchestrator to
 see the settings a plan exposes; the web dashboard's deploy form renders
-them for you. Consult the game's guide in the
+them. Consult the game's guide in the
 <a href="../guides/games/">game guides</a> for manual configuration options.</p>
 <h3 id="how-do-i-update-a-game-server">How do I update a game server?</h3>
 <p>From Discord:</p>
@@ -1397,15 +1395,15 @@ them for you. Consult the game's guide in the
 <code>reinit</code> (wipe server data, then full). The web dashboard and REST API
 (<code>PUT /api/v1/server/update/&lt;server&gt;</code>) offer the same actions.</p>
 <h3 id="how-do-backups-work">How do backups work?</h3>
-<p>PEON does not run a scheduled backup daemon. To take a copy of a server's
-config and user files, use the bot's backup action or the API:</p>
+<p>PEON does not run a scheduled backup daemon. To copy a server's config and
+user files, use the bot action or the API:</p>
 <div class="highlight"><pre><span></span><code>/server action:backup server:valheim.myserver
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: &lt;key&gt;"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>http://localhost:5000/api/v1/server/save/valheim.myserver
 </code></pre></div>
-<p>The orchestrator stages the download under its backup directory (on the
-host, <code>$PEON_DIRECTORY/backup</code>).</p>
+<p>The orchestrator stages the download under <code>$PEON_DIRECTORY/backup</code> on the
+host.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="i-get-a-502-bad-gateway-from-the-web-ui">I get a 502 (Bad Gateway) from the web UI</h3>
 <p>A 502 means the reverse proxy (Caddy) could not reach the Web UI. In a
@@ -1417,10 +1415,9 @@ default deployment the Caddyfile proxies to the Docker Compose service name
     reverse_proxy webapp:80
 }
 </code></pre></div>
-<p>This breaks when a container is recreated outside of <code>docker compose</code> (for
-example a manual <code>docker run</code> during an image upgrade): Compose normally
-registers each service name as a DNS alias on the shared network, and a
-manual recreate drops it.</p>
+<p>This happens when a container is recreated outside <code>docker compose</code> (e.g. a
+manual <code>docker run</code> during an image upgrade): Compose registers each service
+name as a DNS alias on the shared network, and a manual recreate drops it.</p>
 <p>Diagnosis:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Caddy logs show the failing upstream lookup:</span>
 docker<span class="w"> </span>logs<span class="w"> </span>peon.proxy<span class="w"> </span>--tail<span class="w"> </span><span class="m">20</span>
@@ -1438,7 +1435,7 @@ docker<span class="w"> </span>network<span class="w"> </span>connect<span class=
 </code></pre></div>
 <p>The same applies to other services referenced by name on the network (such
 as the <code>orc</code> alias used by the Web UI backend and Discord bot). Prefer
-<code>docker compose up -d</code> for container updates so aliases are managed for you.</p>
+<code>docker compose up -d</code> for updates so aliases are managed for you.</p>
 <h3 id="my-server-wont-start">My server won't start</h3>
 <p>Check, in order:</p>
 <ol>
@@ -1465,12 +1462,12 @@ as the <code>orc</code> alias used by the Web UI backend and Discord bot). Prefe
 <h2 id="security">Security</h2>
 <h3 id="is-peon-secure">Is PEON secure?</h3>
 <p>Each game server runs in its own Docker container with resource limits, and
-the orchestrator API is protected by an API key. PEON is self-hosted: there
-is no telemetry and no third-party service in the request path — game data
-stays on your server.</p>
+the orchestrator API is protected by an API key. PEON is self-hosted: no
+telemetry, no third-party service in the request path — game data stays on
+your server.</p>
 <p>To harden an installation:</p>
 <ol>
-<li>Set a strong <code>PEON_API_KEY</code> in <code>.env</code>.</li>
+<li>Set a strong `PEON_API_KEY***</li>
 <li>Expose only the ports you need (orchestrator 5000, web UI, proxy 80/443).</li>
 <li>Keep Docker and PEON images updated.</li>
 <li>Restrict Discord bot permissions to what is needed.</li>
@@ -1495,10 +1492,10 @@ files. Once deployed, a game server can run on a LAN without internet
 <li>See the <a href="../development/">development guide</a> for setup and code standards</li>
 </ul>
 <h3 id="is-peon-stable-enough-for-production">Is PEON stable enough for production?</h3>
-<p>The <code>working</code> games in the catalog are considered operational, and the
-orchestrator REST API is at a stable v1. <code>untested</code> plans need validation
-before production use. As with any self-hosted service, take regular
-backups and test updates before applying them widely.</p>
+<p>The <code>working</code> games in the catalog are operational, and the orchestrator
+REST API is at a stable v1. <code>untested</code> plans need validation before
+production use. As with any self-hosted service, take regular backups and
+test updates before applying them widely.</p>
 
 
 

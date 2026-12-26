@@ -1,7 +1,5 @@
 # Palworld
 
-The PEON war plan for deploying a Palworld game server.
-
 ![Palworld](../../images/game-logos/palworld.webp)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a Palworld game server.
 
 ## Status
 
-Released. Server settings can be modified through the plan. No open feature
-requests.
+Released. Server settings can be modified through the plan. No open feature requests.

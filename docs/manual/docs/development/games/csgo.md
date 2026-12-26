@@ -1,7 +1,5 @@
 # Counter-Strike: Global Offensive
 
-The PEON war plan for deploying a Counter-Strike: Global Offensive game server.
-
 ![CS:GO](../../images/game-logos/csgo.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a Counter-Strike: Global Offensive game server.
 
 ## Status
 
-Released. Basic customization (environment variables) is supported;
-config-file customization (get/put) is not yet implemented.
+Released. Environment-variable customization is supported; config-file customization (get/put) is not yet implemented.

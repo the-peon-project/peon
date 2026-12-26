@@ -67,9 +67,8 @@ graph TB
 | `shared.py` | Common UI builders, channel parsing, admin checks, interaction cleanup |
 
 Orchestrators are read from the bot's config directory
-(`peon.orchestrators.json`, mounted at `/app/config`); the
-`LOCAL_API_KEY` environment variable keeps the local orchestrator entry's
-key in sync.
+(`peon.orchestrators.json`, mounted at `/app/config`); the `LOCAL_API_KEY`
+environment variable keeps the local orchestrator entry's key in sync.
 
 ## Development Setup
 
@@ -124,11 +123,11 @@ See the [API Reference](../api/index.md) for the full endpoint contract.
 ## Security Notes
 
 - The API key is read from the environment (`LOCAL_API_KEY`) and injected
-  per request; it is never hardcoded.
+  per request; never hardcoded.
 - Server names are validated against a plain-identifier pattern; command
   parameters are normalised (lowercased, trimmed).
-- Privileged actions (e.g. `/create`) require the invoking channel to be
-  the configured control channel.
+- Privileged actions (e.g. `/create`) require the invoking channel to be the
+  configured control channel.
 
 ## Navigation
 
@@ -140,21 +139,19 @@ See the [API Reference](../api/index.md) for the full endpoint contract.
 
 The bot was rewritten around discord.py v2 slash commands — the
 modernisation release that introduced interactive panels with persistent
-views, auto-completion, confirmation dialogs for destructive actions,
-debug tooling, and graceful legacy-command migration. Subsequent
-releases:
+views, auto-completion, confirmation dialogs for destructive actions, debug
+tooling, and graceful legacy-command migration. Subsequent releases:
 
 **2.2.0** — base image Python 3.11 → 3.14 (`python:3.14-slim`, Debian
-trixie); dependencies (discord.py, aiohttp, requests, pytz) re-resolve
-fresh at build.
+trixie); dependencies (discord.py, aiohttp, requests, pytz) re-resolve fresh
+at build.
 
-**1.2.x** — API key management; container version/type reporting; port
-usage tracking; dynamic plan fetching; timer improvements; better error
-messages.
+**1.2.x** — API key management; container version/type reporting; port usage
+tracking; dynamic plan fetching; timer improvements; better error messages.
 
-**1.0.x** — core server control (start/stop/restart), multi-server
-support, scheduled operations, message-based interface.
+**1.0.x** — core server control (start/stop/restart), multi-server support,
+scheduled operations, message-based interface.
 
-**0.x** — first bot versions: get/get-all functionality, start/stop/
-restart control, shutdown scheduler, command aliases, message formatting,
-language localisation, `DEV_MODE` flag.
+**0.x** — first bot versions: get/get-all functionality, start/stop/restart
+control, shutdown scheduler, command aliases, message formatting, language
+localisation, `DEV_MODE` flag.

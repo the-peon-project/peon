@@ -1,7 +1,5 @@
 # Ark
 
-The PEON war plan for deploying an Ark game server.
-
 ![Ark](../../images/game-logos/ark.png)
 
 ## Official Documentation

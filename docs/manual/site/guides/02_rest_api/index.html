@@ -1746,11 +1746,12 @@ dashboard and CLI are clients of this same API.</p>
 <li>Through the Web UI (default deployments):
   <code>/api/proxy/{orchestrator_id}/docs</code></li>
 </ul>
-<p>A <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json">Postman collection</a>
-and <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json">Swagger specification</a>
-ship with the repository, along with a
-<a href="https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno">Bruno collection</a>.
-The complete endpoint reference is in the <a href="../../api/">API Reference</a>.</p>
+<p>A <a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json">Postman collection</a>,
+<a href="https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json">Swagger specification</a>
+and
+<a href="https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno">Bruno collection</a>
+ship with the repository. The complete endpoint reference is in the
+<a href="../../api/">API Reference</a>.</p>
 <h2 id="conventions">Conventions</h2>
 <ul>
 <li><strong>Base URL</strong>: <code>{{orchestrator_url}}:5000/api/v1/</code> — for example
@@ -1762,8 +1763,8 @@ The complete endpoint reference is in the <a href="../../api/">API Reference</a>
 <li><strong>Server identifiers</strong>: <code>GAME_UID.SERVERNAME</code> (for example
   <code>valheim.myvalheim</code>). The game UID must exist in the orchestrator's plan
   list; the server name is how the server is referenced afterwards.</li>
-<li><strong>Versioning</strong>: the API is at v1. Endpoints are kept stable; breaking
-  changes would be released as a new version.</li>
+<li><strong>Versioning</strong>: the API is at v1; breaking changes would be released as a
+  new version.</li>
 </ul>
 <h3 id="authentication-example">Authentication Example</h3>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
@@ -1833,8 +1834,8 @@ The complete endpoint reference is in the <a href="../../api/">API Reference</a>
 </code></pre></div>
 <h3 id="create-a-server">Create a Server</h3>
 <p>First query the game's plan to see which settings it exposes
-(<code>GET /api/v1/plan/valheim</code>). Settings without a default value are the ones
-you need to provide; the rest are optional.</p>
+(<code>GET /api/v1/plan/valheim</code>). Settings without a default value are required;
+the rest are optional.</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-Api-Key: ***"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>

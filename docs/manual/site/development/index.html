@@ -1736,9 +1736,9 @@
 <h2 id="architecture">Architecture</h2>
 <p><img alt="PEON Architecture" src="../images/diagrams/architecture_master.png" /></p>
 <p>Every game server operation goes through the orchestrator's REST API. The
-Discord bot, web dashboard and CLI are clients of that API; the
-orchestrator drives Docker to create and manage game server containers,
-built on War Table images from War Plan recipes.</p>
+Discord bot, web dashboard and CLI are clients of that API; the orchestrator
+drives Docker to manage game server containers built on War Table images from
+War Plan recipes.</p>
 <p>Component pages:</p>
 <ul>
 <li><a href="00_peon/">Architecture overview</a></li>
@@ -1750,8 +1750,7 @@ built on War Table images from War Plan recipes.</p>
 <li><a href="50_bot_discord/">Discord Bot</a></li>
 </ul>
 <h2 id="development-environment">Development Environment</h2>
-<p>Docker and Docker Compose are required. Clone the repository and deploy the
-stack:</p>
+<p>Docker and Docker Compose are required. Clone the repository and deploy:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/the-peon-project/peon.git
 <span class="nb">cd</span><span class="w"> </span>peon
 ./deploy_peon.sh
@@ -1762,9 +1761,8 @@ stack:</p>
 <li>Web UI: <code>http://localhost</code> (port per <code>PEON_WEBUI_HOST_PORT</code>, default 80)</li>
 <li>Documentation container: port 8000, when enabled with <code>--documentation</code></li>
 </ul>
-<p>For per-service source development, see the component pages above.</p>
 <h2 id="testing">Testing</h2>
-<p>The orchestrator ships a committed pytest suite (<code>services/orc/tests/</code>):</p>
+<p>The orchestrator ships a pytest suite (<code>services/orc/tests/</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>services/orc
 pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
 python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/
@@ -1775,8 +1773,6 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> <
   Google-style docstrings.</li>
 <li>Commit messages use the <code>type(scope): description</code> form, e.g.
   <code>feat(api): add server update modes</code>.</li>
-<li>Changelog entries on the component pages use the prefixes Added,
-  Changed, Fixed and Removed.</li>
 </ul>
 <h2 id="contributing">Contributing</h2>
 <ol>
@@ -1787,8 +1783,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> <
 <li>Open a pull request with a clear description of what and why.</li>
 </ol>
 <p>Useful contribution areas: bug fixes, new game plans
-(see <a href="games/">game server development</a>), features, and
-documentation.</p>
+(see <a href="games/">game server development</a>), features, and documentation.</p>
 <h2 id="terminology">Terminology</h2>
 <table>
 <thead>

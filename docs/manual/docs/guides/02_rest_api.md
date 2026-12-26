@@ -11,11 +11,12 @@ The orchestrator exposes FastAPI OpenAPI docs:
 - Through the Web UI (default deployments):
   `/api/proxy/{orchestrator_id}/docs`
 
-A [Postman collection](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json)
-and [Swagger specification](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json)
-ship with the repository, along with a
-[Bruno collection](https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno).
-The complete endpoint reference is in the [API Reference](../api/index.md).
+A [Postman collection](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-postman.json),
+[Swagger specification](https://github.com/the-peon-project/peon/blob/main/docs/api/v1/peon-api-v1.0-swagger.json)
+and
+[Bruno collection](https://github.com/the-peon-project/peon/tree/main/docs/api/v1/bruno)
+ship with the repository. The complete endpoint reference is in the
+[API Reference](../api/index.md).
 
 ## Conventions
 
@@ -28,8 +29,8 @@ The complete endpoint reference is in the [API Reference](../api/index.md).
 - **Server identifiers**: `GAME_UID.SERVERNAME` (for example
   `valheim.myvalheim`). The game UID must exist in the orchestrator's plan
   list; the server name is how the server is referenced afterwards.
-- **Versioning**: the API is at v1. Endpoints are kept stable; breaking
-  changes would be released as a new version.
+- **Versioning**: the API is at v1; breaking changes would be released as a
+  new version.
 
 ### Authentication Example
 
@@ -64,8 +65,8 @@ curl -H "X-Api-Key: ***" \
 ### Create a Server
 
 First query the game's plan to see which settings it exposes
-(`GET /api/v1/plan/valheim`). Settings without a default value are the ones
-you need to provide; the rest are optional.
+(`GET /api/v1/plan/valheim`). Settings without a default value are required;
+the rest are optional.
 
 ```bash
 curl -X PUT \

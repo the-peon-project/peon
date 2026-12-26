@@ -1,7 +1,5 @@
 # Windrose
 
-The PEON war plan for deploying a Windrose game server.
-
 ## Official Documentation
 
 - [Windrose dedicated server guide](https://playwindrose.com/dedicated-server-guide/)

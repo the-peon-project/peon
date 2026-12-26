@@ -1,7 +1,5 @@
 # V Rising
 
-The PEON war plan for deploying a V Rising game server.
-
 ![V Rising](../../images/game-logos/vrising.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a V Rising game server.
 
 ## Status
 
-Released. Reworked with the `steamcmd-winehq` release to follow the
-standard deployment pattern. No open feature requests.
+Released. Follows the standard `steamcmd-winehq` deployment pattern. No open feature requests.

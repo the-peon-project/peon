@@ -1,7 +1,5 @@
 # Duke Nukem 3D (EDuke32)
 
-The PEON war plan for deploying a Duke Nukem 3D (EDuke32) game server.
-
 ![Duke Nukem 3D](../../images/game-logos/dukenukem.png)
 
 ## Official Documentation
@@ -26,5 +24,4 @@ Released. No open feature requests.
 
 ## Credits
 
-This war plan was contributed by
-[dman1901](https://github.com/dman1901).
+Contributed by [dman1901](https://github.com/dman1901).

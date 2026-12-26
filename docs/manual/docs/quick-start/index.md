@@ -5,15 +5,14 @@ Get your first game server running with PEON.
 ## What Is PEON?
 
 PEON is a Game Server as a Service (GSaaS) platform. It runs dedicated game
-servers as Docker containers and manages them through an orchestrator
-service, which you can drive from Discord, a web dashboard, the command
-line, or the REST API.
+servers as Docker containers, managed through an orchestrator service that
+you drive from Discord, a web dashboard, the command line or the REST API.
 
 > "Something need doing?" — the orchestrator's entire service pitch.
 
 ### Key Points
 
-- Simple setup with Docker Compose
+- Docker Compose setup
 - Discord integration with slash commands and interactive panels
 - A catalog of 100 self-hostable games, 28 confirmed working — see the
   [game catalog](../games.md)

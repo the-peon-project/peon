@@ -1,8 +1,8 @@
 # About
 
-PEON is an open-source Game Server as a Service (GSaaS) platform. Whether
-self-hosted or in the cloud, it aims to be efficient with resources and to
-provide modern tooling for managing any self-hostable game server.
+PEON is an open-source Game Server as a Service (GSaaS) platform. Self-hosted
+or in the cloud, it aims to be efficient with resources and to provide modern
+tooling for managing any self-hostable game server.
 
 ![PEON Logo](./images/logo/PEON_R2L_medium.png)
 
@@ -12,17 +12,16 @@ The project is named after the peon — the hardworking unit of an orcish war
 party in real-time strategy games such as Warcraft II. A peon does the work
 of tens: raising war camps with few resources and less time, keeping them
 supplied while battles run at any hour, and tearing them down when the war
-chief moves on. That is what PEON does for game servers — it handles the
-heavy lifting of deployment and management so you can get playing.
+chief moves on. PEON does the same for game servers — it handles deployment
+and management so you can get playing.
 
 ## Goals
 
-1. **Easy** — non-coders can deploy servers and have their friends join
-   them, with no tinkering required. The war chief says what they want; the
-   peon works out how.
+1. **Easy** — non-coders can deploy servers and have their friends join, with
+   no tinkering required. The war chief says what they want; the peon works
+   out how.
 2. **Any game** — if a game is self-hostable, PEON aims to support it.
-3. **Efficient** — as few resources as possible, whether running on a home
-   server or in the cloud.
+3. **Efficient** — as few resources as possible, at home or in the cloud.
 4. **Fast** — servers should deploy, start and stop as quickly as possible.
    Battles do not wait.
 
@@ -41,9 +40,8 @@ The operating philosophy, in the peons' own words:
 | War Table | The shared container tooling that game servers run on |
 
 In practice: the war chief (you) asks the orc (orchestrator) to raise a war
-camp (game server) on the war party (host) from a war plan (recipe), while
-the war table supplies the tools. Every PEON interface — Discord, web, CLI,
-API — speaks to the same orc.
+camp (game server) on the war party (host) from a war plan (recipe). Every
+PEON interface — Discord, web, CLI, API — speaks to the same orc.
 
 ## Documentation
 
@@ -59,9 +57,8 @@ wish.
 
 ## Support
 
-- Report problems on [GitHub Issues](https://github.com/the-peon-project/peon/issues)
-  and we will try to address them.
-- Get involved — contributions are welcome; reach out on
+- Report problems on [GitHub Issues](https://github.com/the-peon-project/peon/issues).
+- Contributions are welcome — reach out on
   [Discord](https://discord.gg/KJFVyayH8g).
 - Financial support via [Ko-fi](https://ko-fi.com/K3K567ILJ).
 

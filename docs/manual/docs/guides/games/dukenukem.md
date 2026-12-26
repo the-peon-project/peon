@@ -38,9 +38,8 @@ starting. You can obtain `DUKE3D.GRP` from:
 
 ## Stand-Alone Mode
 
-The recipe can be used without the rest of PEON:
+The recipe works without the rest of PEON:
 [stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem#guide).
-Deploying through PEON handles the setup for you.
 
 ## Links
 
@@ -51,5 +50,4 @@ Deploying through PEON handles the setup for you.
 ## Credits
 
 This war plan was contributed by
-[dman1901](https://github.com/dman1901). Thank you for your contribution
-to the PEON project.
+[dman1901](https://github.com/dman1901).

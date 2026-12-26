@@ -14,8 +14,7 @@ file — see [login token setup](./index.md#steam-login-token).
 
 For settings beyond the plan's environment variables, consult the
 [official dedicated server guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2993525398).
-Replace the config files with what you want and restart the server. The
-files are editable in the server's local storage path:
+Replace the config files and restart the server; they are editable in:
 
 ```
 ./peon/servers/<game_uid>/<server_name>/
@@ -23,9 +22,8 @@ files are editable in the server's local storage path:
 
 ## Stand-Alone Mode
 
-The recipe can be used without the rest of PEON:
+The recipe works without the rest of PEON:
 [stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/sof#guide).
-Deploying through PEON handles the setup for you.
 
 ## Links
 

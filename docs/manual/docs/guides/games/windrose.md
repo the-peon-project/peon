@@ -5,7 +5,7 @@
 ### World Saves
 
 World saves are stored in the `./user` directory of the server when using
-the PEON recipe. All server files live in the server's local storage path:
+the PEON recipe. All server files live in:
 
 ```
 ./peon/servers/<game_uid>/<server_name>/
@@ -21,9 +21,8 @@ the PEON recipe. All server files live in the server's local storage path:
 
 ## Stand-Alone Mode
 
-The recipe can be used without the rest of PEON:
+The recipe works without the rest of PEON:
 [stand-alone guide](https://github.com/the-peon-project/peon/tree/main/warplans/windrose#guide).
-Deploying through PEON handles the setup for you.
 
 ## Links
 

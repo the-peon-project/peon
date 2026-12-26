@@ -180,8 +180,7 @@ docker logs peon.orc -f           # orchestrator
 
 The bot historically used prefix commands (`!peon`, `!get`, `!start`).
 Slash commands replace them; legacy invocations are answered with a
-migration hint. The prefix itself is still configurable via
-`COMMAND_PREFIX`.
+migration hint. The prefix is still configurable via `COMMAND_PREFIX`.
 
 ## Related Documentation
 

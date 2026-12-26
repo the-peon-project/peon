@@ -1,7 +1,5 @@
 # Starbound
 
-The PEON war plan for deploying a Starbound game server.
-
 ![Starbound](../../images/game-logos/starbound.png)
 
 ## Official Documentation

@@ -25,6 +25,6 @@ PEON tracks game server rollout using explicit stages (`working`,
 `untested`, `planned`):
 
 - Full list: [game catalog](../../games.md)
-- `untested` entries are for early adopters and may require per-title
-  startup tuning before production use.
+- `untested` entries may require per-title startup tuning before
+  production use.
 - The catalog lists self-hostable servers only.

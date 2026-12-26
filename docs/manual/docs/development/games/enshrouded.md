@@ -1,7 +1,5 @@
 # Enshrouded
 
-The PEON war plan for deploying an Enshrouded game server.
-
 ![Enshrouded](../../images/game-logos/enshrouded.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying an Enshrouded game server.
 
 ## Status
 
-Released. A hard-coded Proton path issue has been fixed. No open feature
-requests.
+Released. No open feature requests.

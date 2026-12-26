@@ -5,24 +5,22 @@ Notes on developing PEON game server recipes (war plans).
 ## Resources
 
 - [Steam dedicated servers list](https://developer.valvesoftware.com/wiki/Dedicated_Servers_List)
-  — active list of Steam dedicated servers
 
 ## Development Guidelines
 
 ### Standardization
 
-The aim is to standardize server deployment so that creating and deploying
-new servers is as simple as possible.
+Goal: standardize server deployment so creating and deploying servers is as simple as possible.
 
 ### Decision Hierarchy
 
-When a technical decision needs to be made, weigh these in order:
+Weigh technical decisions in this order:
 
-1. **User simplicity** — what makes the experience better for the user.
+1. **User simplicity** — what improves the user experience.
 2. **Developer simplicity** — how easy the change is to extend and maintain.
 3. **Default builds** — prefer the PEON-oriented container images
    (`umlatt/steamcmd`, `umlatt/steamcmd-winehq`, `umlatt/steamcmd-proton`);
-   open tickets against those projects to improve them rather than forking.
+   open tickets against those projects rather than forking.
 
 ### Rollout Stages
 
@@ -30,14 +28,13 @@ The game catalog uses explicit rollout stages (`working`, `untested`,
 `planned`):
 
 - Product-facing list: [game catalog](../../games.md)
-- Before a title is promoted to `working`, its dedicated-server app id,
-  startup command and game-specific port/storage behaviour need
-  validation.
+- Before promotion to `working`, validate the dedicated-server app id,
+  startup command, and game-specific port/storage behaviour.
 - Product docs list self-hostable servers only.
 
 ## War Plan Structure
 
-Each war plan lives in its own directory under `warplans/`:
+Each war plan is a directory under `warplans/`:
 
 ```
 warplans/<game_uid>/
@@ -49,8 +46,7 @@ warplans/<game_uid>/
 
 ### plan.json
 
-The recipe the orchestrator uses to generate the server's
-docker-compose manifest. Example (Valheim):
+The recipe the orchestrator uses to generate the server's docker-compose manifest. Example (Valheim):
 
 ```json
 {
@@ -92,8 +88,7 @@ docker-compose manifest. Example (Valheim):
 
 ### Deployed Server Layout
 
-When the orchestrator creates a server it builds
-`servers/<game_uid>/<server_name>/` containing:
+The orchestrator builds `servers/<game_uid>/<server_name>/` containing:
 
 | Path | Purpose |
 |------|---------|
@@ -102,5 +97,4 @@ When the orchestrator creates a server it builds
 | `data/` | Game server binaries and files |
 | `user/` | User data to retain (e.g. world saves) |
 
-Customization should go through the plan's environment variables and config
-files rather than hard-coded settings in the generated compose file.
+Customize via the plan's environment variables and config files, not hard-coded settings in the generated compose file.

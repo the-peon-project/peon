@@ -7,29 +7,28 @@ Common questions about the PEON project.
 ### What is PEON?
 
 PEON is an open-source Game Server as a Service (GSaaS) platform. It deploys
-dedicated game servers as Docker containers on a host you control, and lets
-you manage them through Discord, a web dashboard, a command-line tool, or a
-REST API.
+dedicated game servers as Docker containers on a host you control, managed
+through Discord, a web dashboard, a command-line tool, or a REST API.
 
 ### Is PEON free?
 
-Yes. PEON is released under the MIT License: free for personal and
-commercial use, with no subscription or licensing costs. You only pay for
-the hardware or cloud instance you host it on. Free as in speech — the war
-chief's purse stays closed.
+Yes. PEON is MIT-licensed: free for personal and commercial use, with no
+subscription or licensing costs. You only pay for the hardware or cloud
+instance you host it on. Free as in speech — the war chief's purse stays
+closed.
 
 ### Which games does PEON support?
 
 The [game catalog](games.md) lists 100 self-hostable game servers at
 different rollout stages, including Valheim, Palworld, Counter-Strike 2,
 CS:GO, Enshrouded, Satisfactory, Rust, Terraria and V Rising. Games marked
-`working` are considered operational; `untested` plans may need per-title
-tuning before production use.
+`working` are operational; `untested` plans may need per-title tuning before
+production use.
 
 ### Can I run multiple servers, and multiple instances of the same game?
 
-Yes. You can run as many servers as your host resources allow, and multiple
-instances of the same game, each with its own name and port. For example:
+Yes — as many as your host resources allow, including multiple instances of
+the same game, each with its own name and port:
 
 ```
 /create valheim Vikings-PvE
@@ -76,8 +75,7 @@ shared hosting typically does not provide.
 1. Install PEON (see above).
 2. Add the Discord bot to your server, or use the web dashboard.
 3. Create a server, for example with `/create valheim MyServer`.
-4. Wait for the deployment to finish (typically a few minutes, depending on
-   the game).
+4. Wait for the deployment to finish (typically a few minutes).
 5. Get the connection details and play.
 
 See the [first server tutorial](quick-start/first-server.md) for the full
@@ -97,7 +95,7 @@ Yes. PEON offers four interfaces to the same orchestrator API:
 Server settings come from the game's war plan (environment variables and
 config files). Query `GET /api/v1/plan/<game_uid>` on the orchestrator to
 see the settings a plan exposes; the web dashboard's deploy form renders
-them for you. Consult the game's guide in the
+them. Consult the game's guide in the
 [game guides](guides/games/index.md) for manual configuration options.
 
 ### How do I update a game server?
@@ -114,8 +112,8 @@ Modes: `server` (game files only), `image` (container image), `full` (both),
 
 ### How do backups work?
 
-PEON does not run a scheduled backup daemon. To take a copy of a server's
-config and user files, use the bot's backup action or the API:
+PEON does not run a scheduled backup daemon. To copy a server's config and
+user files, use the bot action or the API:
 
 ```
 /server action:backup server:valheim.myserver
@@ -126,8 +124,8 @@ curl -H "X-Api-Key: <key>" \
   http://localhost:5000/api/v1/server/save/valheim.myserver
 ```
 
-The orchestrator stages the download under its backup directory (on the
-host, `$PEON_DIRECTORY/backup`).
+The orchestrator stages the download under `$PEON_DIRECTORY/backup` on the
+host.
 
 ## Troubleshooting
 
@@ -145,10 +143,9 @@ default deployment the Caddyfile proxies to the Docker Compose service name
 }
 ```
 
-This breaks when a container is recreated outside of `docker compose` (for
-example a manual `docker run` during an image upgrade): Compose normally
-registers each service name as a DNS alias on the shared network, and a
-manual recreate drops it.
+This happens when a container is recreated outside `docker compose` (e.g. a
+manual `docker run` during an image upgrade): Compose registers each service
+name as a DNS alias on the shared network, and a manual recreate drops it.
 
 Diagnosis:
 
@@ -173,7 +170,7 @@ docker network connect --alias webapp --ip "$IP" peon_zugnet peon.webui
 
 The same applies to other services referenced by name on the network (such
 as the `orc` alias used by the Web UI backend and Discord bot). Prefer
-`docker compose up -d` for container updates so aliases are managed for you.
+`docker compose up -d` for updates so aliases are managed for you.
 
 ### My server won't start
 
@@ -204,13 +201,13 @@ Check, in order:
 ### Is PEON secure?
 
 Each game server runs in its own Docker container with resource limits, and
-the orchestrator API is protected by an API key. PEON is self-hosted: there
-is no telemetry and no third-party service in the request path — game data
-stays on your server.
+the orchestrator API is protected by an API key. PEON is self-hosted: no
+telemetry, no third-party service in the request path — game data stays on
+your server.
 
 To harden an installation:
 
-1. Set a strong `PEON_API_KEY` in `.env`.
+1. Set a strong `PEON_API_KEY***
 2. Expose only the ports you need (orchestrator 5000, web UI, proxy 80/443).
 3. Keep Docker and PEON images updated.
 4. Restrict Discord bot permissions to what is needed.
@@ -239,7 +236,7 @@ files. Once deployed, a game server can run on a LAN without internet
 
 ### Is PEON stable enough for production?
 
-The `working` games in the catalog are considered operational, and the
-orchestrator REST API is at a stable v1. `untested` plans need validation
-before production use. As with any self-hosted service, take regular
-backups and test updates before applying them widely.
+The `working` games in the catalog are operational, and the orchestrator
+REST API is at a stable v1. `untested` plans need validation before
+production use. As with any self-hosted service, take regular backups and
+test updates before applying them widely.

@@ -1,7 +1,7 @@
 # Architecture
 
-PEON is a modular platform in which every game server operation flows
-through the orchestrator's REST API.
+PEON is modular: every game server operation flows through the
+orchestrator's REST API.
 
 > "Ready to work." — the orchestrator, in two words.
 

@@ -1799,22 +1799,21 @@
 
 
 <h1 id="war-plans">War Plans</h1>
-<p>The War Plans module holds the unique game recipes that the orchestrator
-uses to deploy specific game servers.</p>
+<p>The War Plans module holds the game recipes the orchestrator uses to deploy
+specific game servers.</p>
 <p>For the list of supported games, see the <a href="../../games/">game catalog</a>.</p>
 <h2 id="design-objectives">Design Objectives</h2>
 <ol>
 <li>Confine recipe definitions to a simple <code>docker-compose.yml</code> and <code>.env</code>
    where possible.</li>
-<li>Use the image build hierarchy below to decide on the approach.</li>
+<li>Follow the image build hierarchy below.</li>
 </ol>
 <h3 id="image-build-hierarchy">Image Build Hierarchy</h3>
 <p>Official container images are usually bespoke, so modifying the wider PEON
 stack for them is not desirable. In order of preference:</p>
 <ol>
 <li>Use an existing generic PEON container image, if one exists.</li>
-<li>Log a request for enhancement to improve the existing build, if
-   possible.</li>
+<li>Log an enhancement request to improve the existing build, if possible.</li>
 <li>Use an official game server container image, if one exists, and add the
    PEON tweaks to the build.</li>
 <li>Otherwise, create a PEON-compliant container.</li>

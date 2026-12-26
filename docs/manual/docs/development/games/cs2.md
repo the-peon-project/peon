@@ -1,7 +1,5 @@
 # Counter-Strike 2
 
-The PEON war plan for deploying a Counter-Strike 2 game server.
-
 ![CS2](../../images/game-logos/cs2.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a Counter-Strike 2 game server.
 
 ## Status
 
-Released. Basic customization (environment variables) is supported;
-config-file customization (get/put) is not yet implemented.
+Released. Environment-variable customization is supported; config-file customization (get/put) is not yet implemented.

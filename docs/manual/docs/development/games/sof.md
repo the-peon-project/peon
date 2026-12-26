@@ -1,7 +1,5 @@
 # Sons of the Forest
 
-The PEON war plan for deploying a Sons of the Forest game server.
-
 ![SOF](../../images/game-logos/sof.png)
 
 ## Official Documentation
@@ -14,5 +12,4 @@ The PEON war plan for deploying a Sons of the Forest game server.
 
 ## Status
 
-Released. Basic customization (environment variables) is supported;
-config-file customization (get/put) is not yet implemented.
+Released. Environment-variable customization is supported; config-file customization (get/put) is not yet implemented.

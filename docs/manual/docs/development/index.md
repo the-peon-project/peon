@@ -22,9 +22,9 @@ PEON is developed as a monorepo at
 ![PEON Architecture](../images/diagrams/architecture_master.png)
 
 Every game server operation goes through the orchestrator's REST API. The
-Discord bot, web dashboard and CLI are clients of that API; the
-orchestrator drives Docker to create and manage game server containers,
-built on War Table images from War Plan recipes.
+Discord bot, web dashboard and CLI are clients of that API; the orchestrator
+drives Docker to manage game server containers built on War Table images from
+War Plan recipes.
 
 Component pages:
 
@@ -38,8 +38,7 @@ Component pages:
 
 ## Development Environment
 
-Docker and Docker Compose are required. Clone the repository and deploy the
-stack:
+Docker and Docker Compose are required. Clone the repository and deploy:
 
 ```bash
 git clone https://github.com/the-peon-project/peon.git
@@ -53,11 +52,9 @@ Then access the services:
 - Web UI: `http://localhost` (port per `PEON_WEBUI_HOST_PORT`, default 80)
 - Documentation container: port 8000, when enabled with `--documentation`
 
-For per-service source development, see the component pages above.
-
 ## Testing
 
-The orchestrator ships a committed pytest suite (`services/orc/tests/`):
+The orchestrator ships a pytest suite (`services/orc/tests/`):
 
 ```bash
 cd services/orc
@@ -71,8 +68,6 @@ python -m pytest tests/
   Google-style docstrings.
 - Commit messages use the `type(scope): description` form, e.g.
   `feat(api): add server update modes`.
-- Changelog entries on the component pages use the prefixes Added,
-  Changed, Fixed and Removed.
 
 ## Contributing
 
@@ -83,8 +78,7 @@ python -m pytest tests/
 4. Open a pull request with a clear description of what and why.
 
 Useful contribution areas: bug fixes, new game plans
-(see [game server development](games/index.md)), features, and
-documentation.
+(see [game server development](games/index.md)), features, and documentation.
 
 ## Terminology
 

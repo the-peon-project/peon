@@ -1859,8 +1859,8 @@
 
 
 <h1 id="web-ui">Web UI</h1>
-<p>The Web UI is the browser-based dashboard for managing PEON War Camps. It
-is a supplemental service to the orchestrator.</p>
+<p>The Web UI is the browser-based dashboard for managing PEON War Camps — a
+supplemental service to the orchestrator.</p>
 <h2 id="design-objectives">Design Objectives</h2>
 <ul>
 <li>Extremely lightweight</li>
@@ -1896,20 +1896,20 @@ is a supplemental service to the orchestrator.</p>
 <li>Web UI backend docs: <code>http://&lt;webui-host&gt;/docs</code></li>
 <li>Orchestrator Swagger docs through the Web UI proxy:
   <code>/api/proxy/{orchestrator_id}/docs</code></li>
-<li>When opened from the dashboard, orchestrator Swagger links include the
-  current JWT in the query string so the new tab can authenticate without
-  weakening route security.</li>
-<li>This proxy-based docs path replaces the old standalone swagger-ui
-  container in default deployments.</li>
+<li>Orchestrator Swagger links opened from the dashboard include the current
+  JWT in the query string, so the new tab authenticates without weakening
+  route security.</li>
+<li>This proxy replaces the old standalone swagger-ui container in default
+  deployments.</li>
 </ul>
 <h2 id="behaviour-notes">Behaviour Notes</h2>
 <ul>
 <li>The login screen always renders in dark mode, independent of the saved
   dashboard theme.</li>
 <li>Server detail reads open in dedicated dashboard modals. The server
-  management page groups servers by <code>game_uid</code> (running servers first),
-  with a quick-jump list of running servers at the top of each
-  orchestrator section.</li>
+  management page groups servers by <code>game_uid</code> (running servers first), with
+  a quick-jump list of running servers at the top of each orchestrator
+  section.</li>
 <li>Running server cards open the live console modal on click.</li>
 <li>Plan selection in the deploy modal is searchable by game name/UID and
   auto-collapses after selection; plan cards prefer human-readable recipe
@@ -1918,18 +1918,18 @@ is a supplemental service to the orchestrator.</p>
   <code>/game-logos/&lt;game_uid&gt;.&lt;ext&gt;</code>; missing logos (including formats like
   <code>logo.webp</code>) are hydrated and cached from the monorepo's <code>warplans/</code>
   directory.</li>
-<li>Future UI elements should follow the shared brand rules in the Web UI
-  README before introducing new styling patterns.</li>
+<li>New UI elements should follow the shared brand rules in the Web UI README
+  before introducing new styling patterns.</li>
 </ul>
 <h2 id="configuration-notes">Configuration Notes</h2>
 <ul>
-<li>When the Web UI and orchestrator are deployed in the same Docker stack,
-  configure the orchestrator as <code>http://peon.orc:5000</code> so backend requests
-  resolve through Docker service networking.</li>
-<li>The upstream Caddy proxy addresses the Web UI by its Compose service
-  name (<code>webapp</code>), not the container name. Recreating the container
-  outside of <code>docker compose</code> drops that alias and the proxy returns 502 —
-  re-attach it with <code>docker network connect --alias webapp</code> (see the
+<li>With the Web UI and orchestrator in the same Docker stack, configure the
+  orchestrator as <code>http://peon.orc:5000</code> so backend requests resolve through
+  Docker service networking.</li>
+<li>The upstream Caddy proxy addresses the Web UI by its Compose service name
+  (<code>webapp</code>), not the container name. Recreating the container outside
+  <code>docker compose</code> drops that alias and the proxy returns 502 — re-attach it
+  with <code>docker network connect --alias webapp</code> (see the
   <a href="../../faq/#i-get-a-502-bad-gateway-from-the-web-ui">FAQ</a>).</li>
 </ul>
 <h2 id="docker-test-seed-mode">Docker Test Seed Mode</h2>
@@ -1965,9 +1965,8 @@ at startup:</p>
 </tr>
 </tbody>
 </table>
-<p>Intended for local Docker testing only. When enabled, startup ensures both
-admin users exist and updates their password/role to the configured
-values.</p>
+<p>Local Docker testing only. When enabled, startup ensures both admin users
+exist and updates their password/role to the configured values.</p>
 <h2 id="roadmap">Roadmap</h2>
 <ul>
 <li>Autodetect newly added recipes</li>
@@ -1982,9 +1981,9 @@ values.</p>
 <a href="https://hub.docker.com/repository/docker/umlatt/peon.webui/general"><img alt="GitHub" src="../../images/buttons/button_docker.svg" /></a></p>
 <h2 id="release-notes">Release Notes</h2>
 <p><strong>0.2.0</strong> — base image Python 3.11 → 3.14 (<code>python:3.14-slim</code>, Debian
-trixie); backend requirements trimmed to the 10 direct dependencies the
-code imports; password hashing moved from unmaintained <code>passlib</code> to
-<code>bcrypt</code> directly (existing hashes still verify).</p>
+trixie); backend requirements trimmed to the 10 direct dependencies the code
+imports; password hashing moved from unmaintained <code>passlib</code> to <code>bcrypt</code>
+directly (existing hashes still verify).</p>
 <p><strong>0.1.13</strong> — server-level access management in the Servers page for
 owners/admins; backend endpoints to list and grant per-server user
 permissions (<code>read</code>, <code>manage</code>, <code>owner</code>); server managers can run lifecycle
@@ -1994,25 +1993,24 @@ visibility.</p>
 <code>/api/v1/server/logs/{server_uid}</code>; console proxy requests session-scoped
 logs and surfaces real backend errors; running server cards open the live
 console on click.</p>
-<p><strong>0.1.11</strong> — schema-tolerant deploy form generator (null/scalar
-<code>environment</code> entries no longer fail); deploy-form default hydration and
-required-field validation; typed deploy controls (boolean, select,
-textarea, number/password/text); searchable plan selection with
-collapse-on-select; PNG-first logo hydration with fallbacks.</p>
+<p><strong>0.1.11</strong> — schema-tolerant deploy form generator (null/scalar <code>environment</code>
+entries no longer fail); deploy-form default hydration and required-field
+validation; typed deploy controls (boolean, select, textarea,
+number/password/text); searchable plan selection with collapse-on-select;
+PNG-first logo hydration with fallbacks.</p>
 <p><strong>0.1.10</strong> — fixed shared modal backdrops rendering inline; fixed server
-action proxy calls (URL candidates and delete semantics); moved live
-stats into the info modal; renamed the <code>clean</code> theme to <code>default</code>; dark
-mode contrast fixes; running-server quick-jump links; servers grouped by
-game; login forced to dark mode.</p>
-<p><strong>0.1.9</strong> — backend-driven game logo resolution and caching; automatic
-logo hydration on plan reads and deployments; fixed missing logos for
-recipes providing only non-png assets.</p>
-<p><strong>0.1.8</strong> — Web UI controls to delete server instances; user management
-can delete any account except the logged-in user.</p>
-<p><strong>0.1.7</strong> — orchestrator URL handling retries resolved candidates for
-Docker connectivity edge cases; nginx binds IPv4 and IPv6 on port 80;
-deployment guidance recommends <code>http://peon.orc:5000</code> for local orchestrator
-entries.</p>
+action proxy calls (URL candidates and delete semantics); moved live stats
+into the info modal; renamed the <code>clean</code> theme to <code>default</code>; dark mode
+contrast fixes; running-server quick-jump links; servers grouped by game;
+login forced to dark mode.</p>
+<p><strong>0.1.9</strong> — backend-driven game logo resolution and caching; automatic logo
+hydration on plan reads and deployments; fixed missing logos for recipes
+providing only non-png assets.</p>
+<p><strong>0.1.8</strong> — Web UI controls to delete server instances; user management can
+delete any account except the logged-in user.</p>
+<p><strong>0.1.7</strong> — orchestrator URL handling retries resolved candidates for Docker
+connectivity edge cases; nginx binds IPv4 and IPv6 on port 80; deployment
+guidance recommends <code>http://peon.orc:5000</code> for local orchestrator entries.</p>
 <p><strong>0.1.6</strong> — favicon.</p>
 <p><strong>0.1.5</strong> — dev mode logging switch.</p>
 <p><strong>0.1.4</strong> — dev tools in the container; MOTD on login.</p>

@@ -12,9 +12,7 @@ examples, see the [REST API guide](../guides/02_rest_api.md).
 
 ## Server Identifiers
 
-A server UID has the form `GAME_UID.SERVERNAME`, e.g. `valheim.myvalheim`.
-The game UID must exist in the orchestrator's plan list. Providing only
-`GAME_UID` on create uses the host's default war camp name.
+A server UID has the form `GAME_UID.SERVERNAME`, e.g. `valheim.myvalheim`; the game UID must exist in the orchestrator's plan list. Providing only `GAME_UID` on create uses the host's default war camp name.
 
 ## Endpoints
 
@@ -73,8 +71,7 @@ The game UID must exist in the orchestrator's plan list. Providing only
 
 ## Create Payload
 
-Settings come from the game's plan (`GET /plan/{game_uid}`). Settings the
-plan exposes without a default are required; the rest are optional.
+Settings come from the game's plan (`GET /plan/{game_uid}`); settings the plan exposes without a default are required, the rest optional.
 
 ```json
 {
@@ -103,7 +100,7 @@ Optional flags accepted by `create`:
 
 ## Errors
 
-Errors are returned as JSON with an HTTP status code:
+Errors return JSON with an HTTP status code:
 
 | Code | Meaning |
 |------|---------|
