@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "battlefield1942",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Battlefield 1942.",
+        "version": "1.0.0",
+        "description": "A Battlefield 1942 (v1.61) dedicated server for PEON. Not distributed via Steam: the community Linux dedicated server is fetched from files.bf1942.online at first run.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.battlefield1942",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,26 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "14567",
+                    "udp"
+                ]
+            },
+            {
+                "QUERYPORT": [
+                    "23000",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "32",
+        "NOTES": "BF1942 has NO Steam app id. init_custom downloads the v1.61 Linux dedicated server tarball from files.bf1942.online (community mirror) into the data volume and installs the i386 runtime libs the 2004-era 32-bit binary needs (dystopia/fof pattern), then touches /actions/.update so the Steam install steps are skipped. server_start rewrites mods/bf1942/settings/serversettings.con from env (name, game port, GameSpy query port, max players) on every start. Serving proof is a GameSpy backslash-status query to QUERYPORT (23000/udp default) replying with gamename bfield1942 / hostname / mapname; the console itself is silent, so expect no ready-log line. All game state (settings, event logs) lives inside the server tree in the data volume."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

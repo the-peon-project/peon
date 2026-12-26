@@ -1,0 +1,61 @@
+#!/bin/bash
+# Battlefield 1942 first-run setup (non-Steam install).
+#
+# BF1942 has no Steam app id: the v1.61 Linux dedicated server is hosted by
+# the BF1942 community at files.bf1942.online. This script fetches it, adds
+# the legacy i386 runtime libraries the 2004-era 32-bit binary needs, and
+# marks the install complete so the entrypoint skips the Steam steps.
+# Ref: https://github.com/hootmeow/bf1942-linux (install procedure, MIT)
+set -e
+
+BF1942_URL="https://files.bf1942.online/server/linux/linux-bf1942-server.tar"   # v1.61 Linux DS (~150 MB)
+SRV_DIR="$INSTALL_DIR/bf1942"
+
+echo " [i] BATTLEFIELD 1942 CUSTOM INIT"
+
+# Idempotent: skip download when the server binary is already in place.
+if [ ! -f "$SRV_DIR/bf1942_lnxded.static" ]; then
+    mkdir -p "$SRV_DIR"
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading Battlefield 1942 v1.61 Linux dedicated server..."
+    curl -fSL --retry 3 -o "$TMP_DL/bf1942_server.tar" "$BF1942_URL"
+    echo " [i] Extracting server files..."
+    tar -xf "$TMP_DL/bf1942_server.tar" --strip-components=1 -C "$SRV_DIR"
+    rm -rf "$TMP_DL"
+fi
+
+# The server binary is a 32-bit (i386) ELF from 2004. The base image only
+# carries the i386 bits steamcmd itself needs; add the C runtime plus the
+# ncurses5/tinfo5 sonames the loader wants even without the status monitor
+# (same pattern as dystopia/fof; Debian only ships ncurses 6).
+if [ ! -e /usr/lib/i386-linux-gnu/libncurses.so.5 ]; then
+    echo " [i] Installing i386 runtime libraries..."
+    dpkg --add-architecture i386
+    apt-get update -qq
+    apt-get install -y -qq --no-install-recommends \
+        libc6:i386 \
+        libncurses6:i386 \
+        libtinfo6:i386
+    for lib in ncurses tinfo; do
+        ln -sf "/usr/lib/i386-linux-gnu/lib${lib}.so.6" "/usr/lib/i386-linux-gnu/lib${lib}.so.5"
+    done
+    ldconfig
+fi
+
+chmod +x "$SRV_DIR/bf1942_lnxded.static" 2>/dev/null || true
+chmod +x "$SRV_DIR/bf1942_lnxded.dynamic" 2>/dev/null || true
+# The server insists on a file named exactly 'bf1942_lnxded' in its root
+# (sanity check at boot). Use the statically linked binary, which drops the
+# libstdc++.so.5 dependency.
+rm -f "$SRV_DIR/bf1942_lnxded"
+ln -s bf1942_lnxded.static "$SRV_DIR/bf1942_lnxded"
+mkdir -p "$SRV_DIR/mods/bf1942/logs"
+
+# The engine must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (BF1942 has no Steam app id).
+touch /actions/.update
+
+echo " [i] Battlefield 1942 custom init complete."

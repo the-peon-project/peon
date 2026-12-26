@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "americantrucksimulator",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for American Truck Simulator.",
+        "version": "1.0.0",
+        "description": "American Truck Simulator Convoy multiplayer dedicated server - free Steam tool app 2239530 (native Linux build, anonymous SteamCMD install, no game ownership or GSLT needed).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.americantrucksimulator",
         "image": "umlatt/steamcmd"
@@ -15,19 +15,25 @@
                     "27015",
                     "tcp/udp"
                 ]
+            },
+            {
+                "QUERYPORT": [
+                    "27016",
+                    "tcp/udp"
+                ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "2239530",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "8",
+        "NOTES": "ATS Convoy Dedicated Server (Steam app 2239530, free tool - separate from the paid game app 270880; installs anonymously, no GSLT). The server cannot generate map data itself: it needs server_packages.sii + server_packages.dat in its home dir (normally exported from a real game install via the export_server_packages console command). init_custom seeds them from the community default base-map pair (LsHallo/ets2-dedicated-convoy-server, base map 'usa', no DLC/mods) when absent, and apt-gets libatomic1/libx11-6 (runtime libs the SCS Linux server links against). server_start runs a sentinel repair loop (steamcmd app_update 2239530, max 3 attempts) if bin/linux_x64/amtrucks_server is missing, symlinks steamcmd's 64-bit steamclient.so onto ~/.steam/sdk64 (fixes '[S_API FAIL] SteamAPI_Init()' - benign but the server needs steamclient.so to reach Steam networking), redirects the server home via XDG_DATA_HOME to the user volume (~!/user -> /home/steam/ats-data; home subdir 'American Truck Simulator'), writes server_config.sii from env (lobby_name=SERVER_NAME, connection_dedicated_port=PORT 27015, query_dedicated_port=QUERYPORT 27016, max_players=MAX_PLAYERS engine-capped at 8) when absent, then launches amtrucks_server and tails server.log.txt into the container log. Without a logon token the session uses an anonymous Steam account and the Convoy search id changes every restart (direct-join still works). Serving marker: '[MP] Server started' style lines / 'search id' in server.log.txt plus 27015/27016 bound. Ref: https://modding.scssoft.com/wiki/Documentation/Tools/Dedicated_Server"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/ats-data"
     }
 }

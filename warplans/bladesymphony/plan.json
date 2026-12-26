@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "bladesymphony",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Blade Symphony.",
+        "version": "1.0.0",
+        "description": "Blade Symphony dedicated server - indie physics-based martial arts duel game (Source engine, gamedir berimbau, DS tool app 228780).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.bladesymphony",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "228780",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "duel_winter",
+        "STARTUP_COMMAND": "./bin/srcds_run.sh -game berimbau -console -toconsole +sv_lan 1 +map $$MAP +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Blade Symphony Dedicated Server (Steam DS tool app 228780, Linux depot; gamedir berimbau; shared content depot from game app 225600 - Valve lists Game Purchase Required, anonymous install unverified). Launches srcds_run -game berimbau from the install dir. sv_lan 1 for anonymous serving (no GSLT). Default map duel_winter (official guide default), max 16 players."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/berimbau"
     }
 }

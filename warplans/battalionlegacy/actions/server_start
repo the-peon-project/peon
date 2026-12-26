@@ -1,15 +1,61 @@
 #!/bin/bash
 set -e
-
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### BATTALION: Legacy Server: ${SERVER_NAME:-BATTALION Legacy} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
-echo "$SERVER_NAME" > /home/steam/config/server_name
+echo "$QUERYPORT" > /home/steam/config/queryport
+echo "${SERVER_NAME:-BATTALION Legacy}" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+# Locate the UE4 server binary (installdir BattalionServer/ under the data
+# dir; the binary is Battalion/Binaries/Linux/BattalionServer-Linux-Shipping).
+find_launcher() {
+    for cand in \
+        "$INSTALL_DIR/BattalionServer/Battalion/Binaries/Linux/BattalionServer-Linux-Shipping" \
+        "$INSTALL_DIR/Battalion/Binaries/Linux/BattalionServer-Linux-Shipping" \
+        "$INSTALL_DIR/BattalionServer/BattalionServer.sh"; do
+        if [ -f "$cand" ]; then
+            echo "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+LAUNCHER=$(find_launcher)
+
+# Repair install loop (sentinel: server binary present). The public branch
+# of app 805140 ships the Linux depot, so the entrypoint's plain app_update
+# normally leaves the binary behind; a partial first install can miss it,
+# so re-run steamcmd with the linux platform forced (max 3 attempts).
+if [ -z "$LAUNCHER" ]; then
+    echo " [i] no Linux server binary found - running repair install (app 805140)"
+    for attempt in 1 2 3; do
+        cd "$STEAMCMD_PATH" || exit 1
+        ./steamcmd.sh +@sSteamCmdForcePlatformType linux +force_install_dir "$INSTALL_DIR" \
+            +login anonymous +app_update 805140 validate +quit
+        LAUNCHER=$(find_launcher)
+        if [ -n "$LAUNCHER" ]; then
+            break
+        fi
+        echo " [!] repair attempt $attempt incomplete"
+        sleep 5
+    done
+    cd "$INSTALL_DIR" || exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+if [ -z "$LAUNCHER" ]; then
+    echo " [x] BATTALION: Legacy server binary missing after install attempts - cannot start"
+    exit 1
+fi
+chmod +x "$LAUNCHER" 2>/dev/null
+
+# Launch like the Pterodactyl egg: map arg first, then the knobs as CLI args
+# (Bulkhead published no server docs; everything useful is a launch arg).
+echo " [i] Starting BATTALION: Legacy: $LAUNCHER Battalion -SteamServerName=${SERVER_NAME:-BATTALION Legacy} -Queue=Wartide -QueryPort=${QUERYPORT:-27015} -port=${PORT:-7777} -Log"
+exec "$LAUNCHER" Battalion \
+    "-SteamServerName=${SERVER_NAME:-BATTALION Legacy}" \
+    "-Queue=Wartide" \
+    "-QueryPort=${QUERYPORT:-27015}" \
+    "-port=${PORT:-7777}" \
+    -Log

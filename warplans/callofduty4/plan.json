@@ -3,7 +3,7 @@
         "game_uid": "callofduty4",
         "warcamp": "default",
         "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Call of Duty 4.",
+        "description": "UNTESTED/FAILED scaffold for Call of Duty 4: Modern Warfare - no Steam dedicated-server app exists and the game app (7940) cannot be installed anonymously.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.callofduty4",
         "image": "umlatt/steamcmd"
@@ -22,7 +22,7 @@
         "STEAM_ID": null,
         "SERVER_NAME": null,
         "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "FAILED - install-auth blocker (validated 2026-12-26). Call of Duty 4 has NO Steam dedicated-server tool app (unlike MW3 app 42750 / BO3 app 545990); the only Steam app is the game itself, 7940 (Windows/macOS, paid). Anonymous steamcmd app_update 7940 returns 'ERROR! Failed to install app 7940 (No subscription)' - verified empirically with umlatt/steamcmd:latest. Community Linux servers (CoD4x / cod4x18_dedrun, LinuxGSM cod4server) require the game assets (main/iw_*.iwd, zone/english/mp_*.ff) copied from an owned/installed copy of app 7940, which needs a licensed Steam account - credentials/ownership are out of scope for PEON. Recipe cannot be completed anonymously; left as untested scaffold with this failure documented."
     },
     "volumes": {
         "~!/actions": "/actions",

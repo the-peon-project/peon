@@ -1,15 +1,37 @@
 #!/bin/bash
+# Battlefield 1942 dedicated server launch (v1.61 Linux, non-Steam install).
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server Battlefield 1942 [STARTING]"
+
+SRV_DIR="$INSTALL_DIR/bf1942"
+
+if [ ! -f "$SRV_DIR/bf1942_lnxded.static" ]; then
+    echo "[x] BF1942 server binary not found at $SRV_DIR/bf1942_lnxded.static - first-run init_custom should have installed it."
+    exit 1
+fi
+
+cd "$SRV_DIR" || exit 1
+
+# The engine sanity-checks for a file named exactly 'bf1942_lnxded' in its
+# root at boot; point it at the statically linked binary (no libstdc++.so.5).
+rm -f bf1942_lnxded
+ln -s bf1942_lnxded.static bf1942_lnxded
+
+# The server rewrites serversettings.con on shutdown, so re-apply the PEON
+# settings on every start. Strings are quoted, numbers bare in this file.
+CON="mods/bf1942/settings/serversettings.con"
+sed -i "s/^game.serverName .*/game.serverName \"${SERVER_NAME:-PEON BF1942}\"/" "$CON"
+sed -i "s/^game.serverPort .*/game.serverPort ${PORT:-14567}/" "$CON"
+sed -i "s/^game.gameSpyPort .*/game.gameSpyPort ${QUERYPORT:-23000}/" "$CON"
+sed -i "s/^game.serverMaxPlayers .*/game.serverMaxPlayers ${MAX_PLAYERS:-32}/" "$CON"
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
-fi
+# 4 MiB stack: the server's release notes give this as the fix for
+# thread-creation failures on modern pthreads.
+export BF1942_STACKSIZE=4194304
+export TERM=xterm
 
-bash -lc "$STARTUP_COMMAND"
+exec ./bf1942_lnxded

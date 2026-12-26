@@ -2,32 +2,44 @@
     "metadata": {
         "game_uid": "arksurvivalevolved",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for ARK: Survival Evolved.",
+        "version": "1.0.0",
+        "description": "ARK: Survival Evolved dedicated server (TheIsland, no BattlEye).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.arksurvivalevolved",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] },
+            { "PORT_RAW": ["7778", "udp"] },
+            { "PORT_QUERY": ["27015", "udp"] },
+            { "PORT_RCON": ["27020", "tcp"] }
+        ],
+        [
+            { "PORT": ["7779", "udp"] },
+            { "PORT_RAW": ["7780", "udp"] },
+ { "PORT_QUERY": ["27016", "udp"] },
+            { "PORT_RCON": ["27021", "tcp"] }
+        ],
+        [
+            { "PORT": ["7781", "udp"] },
+            { "PORT_RAW": ["7782", "udp"] },
+            { "PORT_QUERY": ["27017", "udp"] },
+            { "PORT_RCON": ["27022", "tcp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "376030",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "ADMIN_PASSWORD": null,
+        "PASSWORD": null,
+        "MAP": "TheIsland",
+        "NOTES": "Validated 2026-12-26: app 376030 (freetodownload, anonymous install OK). Launches ShooterGameServer on the MAP (default TheIsland) with -log; BattlEye disabled so no anti-cheat. Save/config state persists under ShooterGame/Saved (the ~!/user volume). server_start self-heals an empty data dir by running steamcmd app_update 376030 before launch (max 3 attempts). No GSLT or Steam account needed for this launch pattern."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/ShooterGame/Saved"
     }
 }

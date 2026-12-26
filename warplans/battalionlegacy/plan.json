@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "battalionlegacy",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for BATTALION: Legacy.",
+        "version": "1.0.0",
+        "description": "A BATTALION: Legacy (Unreal Engine 4) dedicated server for PEON.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.battalionlegacy",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] },
+            { "QUERYPORT": ["27015", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "805140",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "BATTALION: Legacy (Unreal Engine 4, Bulkhead) dedicated server. Steam app 805140 (Dedicated Server tool, free, anonymous login, no GSLT); the game itself is app 489940 and must NOT be installed. The public branch ships the Linux depot, so the entrypoint's plain app_update fetches the Linux server files into the data root (binary at Battalion/Binaries/Linux/BattalionServer-Linux-Shipping; the BattalionServer/ dir holds only a Saved/ stub, and Steam's BattalionServer.sh wrapper at the data root is a thin shell around the binary). server_start keeps a sentinel repair loop (binary missing -> steamcmd app 805140 with forced linux platform, max 3 attempts). Launches the binary directly like the Pterodactyl egg does: map arg Battalion, then -SteamServerName, -Queue (Wartide default), -QueryPort, -port and -Log from the env vars. Game port 7777/udp (Unreal default), Steam query port 27015/udp (canonical; shift the runtime port group if held - sibling validations often grab 27015/27016). Config in Battalion/Config (DefaultGame_PrivateServer.ini - copy, do not edit; updates overwrite it); saves/config/logs in Battalion/Saved (user volume; game log at Battalion/Saved/Logs/Battalion.log). The server talks to Steam over UDP on the query port; published port docs disagree (7777/7780 vs 27015/27016), so read the bind lines the server prints with -Log rather than trusting a fixed number. UE4 DS apps typically do NOT answer A2S on the query port - serving proof is the game's own ready log plus listening ports. VALIDATION (2026-12-26): install and launch verified (app 805140 anonymous, ~2GB Linux depot, binary starts with the egg-style args, query port binds in-container); serving NOT proven - across two attempts the log stalls after 'LogOnline: STEAM: [AppId: 489940] Game Server API initialized 1' / 'AUTH: Steam Auth Enabled' with the last line 'LogSteamShared: Warning: SteamAPI failed to initialize, conditions not met.'; the documented ready marker (OnCreateSessionComplete per the Pterodactyl/Pelican eggs) never appears, the game port is never bound in-container, and the bound query socket stops consuming packets. Likely a Steam-auth/game-server-ticket requirement for serving that anonymous steamclient cannot satisfy. Benign side-errors observed: Sentry crashpad_handler missing libssl.so.1.1, and [S_API FAIL] SteamAPI_Init() create pipe."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/Battalion/Saved"
     }
 }

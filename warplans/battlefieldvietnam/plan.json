@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "battlefieldvietnam",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Battlefield: Vietnam.",
+        "version": "1.0.0",
+        "description": "Battlefield Vietnam dedicated server for PEON. BFV is NOT on Steam (no app id exists, STEAM_ID intentionally absent): the recipe downloads DICE's official 1.21 Linux dedicated server (bfv_linded, LinuxGSM community-patched package) from linuxgsm.download at first run. The engine is the 2004-era 32-bit Reef/Renegade engine - it needs i386 libs (libc6-i386, libncurses6:i386) plus libncurses.so.5/libstdc++.so.5 compat symlinks, and only the statically linked bfv_linded.static runs on modern glibc (bfv_linded.dynamic demands removed CXXABI_1.2/GLIBCPP_3.2 version tags).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.battlefieldvietnam",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,21 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "15567",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "NOTES": "Battlefield Vietnam DS (NOT on Steam - no app id; init_custom downloads the bfv_linded v1.21 Linux package from linuxgsm.download and touches /actions/.update so the steamcmd steps are skipped). Port per LinuxGSM/LANCommander docs: game 15567/udp (game.serverPort). In LAN mode (serverInternet 0, the only mode that works - GameSpy masters are gone) the engine binds 15567 + 22000/udp LAN broadcast only; the 23000/udp GameSpy and 15690/udp ASE query ports bind only with serverInternet 1 and are NOT published. serversettings.con is rewritten from env on every start; +config is relative to mods/bfvietnam/settings/. The engine lower-cases file names - keep all paths/values lower-case. Only bfv_linded.static runs (dynamic needs removed CXXABI_1.2/GLIBCPP_3.2 tags). Serving marker: 'GameStart:' / 'Starting host: <name>' in mods/bfvietnam/logs/bflog_<hostname>.log plus the UDP 15567 listener and state STARTED. BFV does not speak A2S and does not answer generic UDP query probes - the game log + listening ports are the proof standard. Ref: https://linuxgsm.com/servers/bfvserver/ and https://docs.lancommander.app/GameServers/BattlefieldVietnam"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/bfv/mods/bfvietnam"
     }
 }

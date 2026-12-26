@@ -2,32 +2,42 @@
     "metadata": {
         "game_uid": "assettocorsa",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Assetto Corsa.",
-        "mode": "steamcmd",
+        "version": "1.0.0",
+        "description": "Assetto Corsa dedicated server - Kunos sim racing (base title, app 244210); official acServer DS tool (app 302550, Windows binaries under Wine).",
+        "mode": "steamcmd-winehq",
         "hostname": "peon.warcamp.assettocorsa",
-        "image": "umlatt/steamcmd"
+        "image": "umlatt/steamcmd-winehq"
     },
     "ports": [
         [
             {
                 "PORT": [
-                    "27015",
+                    "9600",
                     "tcp/udp"
+                ]
+            },
+            {
+                "HTTP_PORT": [
+                    "8081",
+                    "tcp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "302550",
+        "OS_TYPE": "windows",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "TRACK": "magione",
+        "CARS": "bmw_m3_e30",
+        "MAX_CLIENTS": "10",
+        "STARTUP_COMMAND": "wine acServer.exe",
+        "NOTES": "Assetto Corsa Dedicated Server (Steam tool app 302550 'Assetto Corsa Dedicated Server'; client game app 244210 is the paid Windows base game and is NOT installed by this recipe). The DS tool's only depot (302551, ~30MB) is Windows-targeted (oslist=windows; executable acServer.exe), so the recipe installs with OS_TYPE=windows (forces @sSteamCmdForcePlatformType windows in the image's 02_game_server) and runs acServer.exe under Wine (umlatt/steamcmd-winehq image, Xvfb display), the same approach as the doubleactionboogaloo/vrising Wine recipes. The official server is configured via cfg/server_cfg.ini (NAME, TRACK, CARS, MAX_CLIENTS, UDP_PORT/TCP_PORT=9600, HTTP_PORT=8081) plus cfg/entry_list.ini (the grid); server_start seeds both from env and persists them in the cfg user volume (nested inside the data volume, same pattern as doubleactionboogaloo's dab/ user volume). Default track magione + car bmw_m3_e30 are the stock server defaults (base-game content). REGISTER_TO_LOBBY=0 keeps the test server off the public Kunos lobby. Ports: 9600 tcp/udp game traffic, 8081 tcp HTTP (lobby registration / Content Manager). QUERY NOTE: acServer does not speak A2S/Source query - serving proof is the server log ('SERVER STARTED ON PORT 9600' / 'HTTP MANAGER STARTED ON PORT 8081') plus bound ports, not an A2S_INFO probe. VALIDATION RESULT (2026-12-26): FAILED at install - the app rejects anonymous steamcmd login. Live deploy of peon.warcamp.assettocorsa.test (umlatt/steamcmd-winehq, OS_TYPE=windows): first attempt 'ERROR! Failed to install app 302550 (Missing configuration)', metadata-recovery retry 'ERROR! Failed to install app 302550 (No subscription)'; container exited 1 at INIT GAME SERVER [ERROR] before server_start. Also verified empirically with umlatt/steamcmd-winehq:latest (+login anonymous +app_update 302550 validate -> No subscription) and corroborated by Valve's Dedicated_Servers_List which marks 302550 Anonymous Login=No. The DS tool requires some logged-in Steam account (need not own the game); PEON does not provision Steam credentials, so the recipe cannot complete on a credential-less host. Secondary consideration: the ~30MB depot ships the server binary without race content - cars/tracks (content/cars, content/tracks) are copied from a licensed Assetto Corsa install (app 244210, also paid/Windows), so even an authenticated install would need operator-supplied content for a functional session. Recipe facts (app id, ports, launch line, ini seeding, Wine pattern) are researched and complete; unblocking needs an authenticated STEAM_USER/STEAM_PASSWORD for the install, which is out of scope for PEON's anonymous-install model."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/cfg"
     }
 }

@@ -1,15 +1,93 @@
 #!/bin/bash
-set -e
+echo "###### ARMA 3 Server: ${SERVER_NAME:-Arma 3} [STARTING]"
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+CFG_DIR="/home/steam/config"
+USER_DIR="/home/steam/arma3-data"
+mkdir -p "$CFG_DIR" "$USER_DIR"
 
-echo "$PORT" > /home/steam/config/port
-echo "$SERVER_NAME" > /home/steam/config/server_name
+echo "$PORT" > "$CFG_DIR/port"
+echo "${SERVER_NAME:-Arma 3}" > "$CFG_DIR/server_name"
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+# --- Locate the server binary ----------------------------------------------
+# steamcmd installs tool app 233780 into its installdir ("Arma 3 Server")
+# under INSTALL_DIR. Fall back to INSTALL_DIR itself for layout changes.
+find_srv_dir() {
+    for d in "$INSTALL_DIR/Arma 3 Server" "$INSTALL_DIR"; do
+        if [ -f "$d/arma3server_x86_64" ] || [ -f "$d/arma3server_x64" ] || [ -f "$d/arma3server" ]; then
+            echo "$d"
+            return 0
+        fi
+    done
+    return 1
+}
+SRV_DIR=$(find_srv_dir)
+
+# --- Sentinel repair loop ----------------------------------------------------
+# If the entrypoint's plain app_update left no binary behind, re-run steamcmd
+# for app 233780 (linux platform) - max 2 extra attempts.
+if [ -z "$SRV_DIR" ]; then
+    echo " [i] arma3server binary missing - running repair install (app 233780)"
+    for attempt in 1 2; do
+        cd "$STEAMCMD_PATH" || exit 1
+        ./steamcmd.sh +@sSteamCmdForcePlatformType linux +force_install_dir "$INSTALL_DIR" \
+            +login anonymous +app_update 233780 validate +quit
+        SRV_DIR=$(find_srv_dir)
+        [ -n "$SRV_DIR" ] && break
+        echo " [!] repair attempt $attempt incomplete"
+        sleep 5
+    done
 fi
 
-bash -lc "$STARTUP_COMMAND"
+if [ -z "$SRV_DIR" ]; then
+    echo " [x] arma3server binary not found under $INSTALL_DIR - cannot start"
+    ls -la "$INSTALL_DIR" 2>/dev/null
+    exit 1
+fi
+cd "$SRV_DIR" || exit 1
+
+SERVER_BIN=""
+for b in arma3server_x86_64 arma3server_x64 arma3server; do
+    if [ -f "./$b" ]; then SERVER_BIN="./$b"; break; fi
+done
+chmod +x "$SERVER_BIN" 2>/dev/null
+
+# --- Defensive steamclient resolution (same pattern as corekeeper) -----------
+# A failed SteamAPI_Init() at runtime is benign for anonymous private servers;
+# this only makes sure the 64-bit steamclient resolves if the engine wants it.
+if [ -f "$STEAMCMD_PATH/linux64/steamclient.so" ]; then
+    mkdir -p "$HOME/.steam/sdk64" 2>/dev/null
+    ln -sf "$STEAMCMD_PATH/linux64/steamclient.so" "$HOME/.steam/sdk64/steamclient.so" 2>/dev/null
+fi
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${STEAMCMD_PATH}/linux64"
+
+# --- Generate config ---------------------------------------------------------
+# server.cfg holds identity/join rules; basic.cfg is network tuning only.
+# BattlEye is disabled (no beclient in a plain container deploy).
+cat > "$CFG_DIR/server.cfg" <<EOF
+hostname = "${SERVER_NAME:-Arma 3 PEON Server}";
+password = "";
+maxPlayers = ${MAX_PLAYERS:-32};
+logFile = "server_console.log";
+BattlEye = 0;
+verifySignatures = 2;
+persistent = 1;
+kickDuplicate = 1;
+allowedFilePatching = 0;
+class Missions {};
+EOF
+
+cat > "$CFG_DIR/basic.cfg" <<EOF
+MinBandwidth = 131072;
+MaxMsgSend = 128;
+MaxSizeGuaranteed = 512;
+MaxSizeNonguaranteed = 256;
+EOF
+
+# --- Launch -------------------------------------------------------------------
+# The UDP port block is fixed-offset from -port: game (PORT), Steam query
+# (+1), master (+2), reserved (+3), BattlEye (+4). world=empty skips terrain
+# load so the server idles fast; persistent=1 keeps it up with zero players.
+echo " [i] Starting $SERVER_BIN -name=peon -port=${PORT:-2302} (config: $CFG_DIR/server.cfg)"
+exec "$SERVER_BIN" -name=peon -ip=0.0.0.0 -port="${PORT:-2302}" \
+    -config="$CFG_DIR/server.cfg" -cfg="$CFG_DIR/basic.cfg" \
+    -world=empty

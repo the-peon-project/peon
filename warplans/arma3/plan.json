@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "arma3",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for ARMA 3.",
+        "version": "1.0.0",
+        "description": "ARMA 3 dedicated server - Steam tool app 233780 (native Linux build). NOTE: install requires a logged-in Steam account - anonymous installs are rejected (see NOTES).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.arma3",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,46 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "2302",
+                    "udp"
+                ]
+            },
+            {
+                "QUERYPORT": [
+                    "2303",
+                    "udp"
+                ]
+            },
+            {
+                "STEAM_MASTER_PORT": [
+                    "2304",
+                    "udp"
+                ]
+            },
+            {
+                "VON_PORT": [
+                    "2305",
+                    "udp"
+                ]
+            },
+            {
+                "BE_PORT": [
+                    "2306",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "233780",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "32",
+        "NOTES": "ARMA 3 Dedicated Server (Steam tool app 233780). INSTALL AUTH BLOCKER (validated 2026-12-26): anonymous steamcmd installs are REJECTED with 'ERROR! Failed to install app 233780 (No subscription)' - Valve's Dedicated Servers List marks this app 'Game Purchase Required'; a logged-in Steam account owning Arma 3 (or at least licensed for the tool) is needed, so set STEAM_USER/STEAM_PASSWORD (or an interactive login cache) before deploying. Never commit credentials; PEON's 02_game_server passes them through when provided. Ports are a fixed UDP block derived from the game port: PORT (2302 game+voice), QUERYPORT (2303 Steam query), STEAM_MASTER_PORT (2304), VON_PORT (2305 reserved), BE_PORT (2306 BattlEye - unused because BattlEye is disabled by default in the generated server.cfg). server_start generates server.cfg + basic.cfg into the config volume (hostname from SERVER_NAME, maxPlayers from MAX_PLAYERS, BattlEye=0, persistent=1, empty mission class), then launches arma3server_x86_64 with -name=peon -ip=0.0.0.0 -world=empty; profiles/RPT logs land on the user volume under arma3-data. Serving markers (unverified live due to the auth blocker): console lines 'Initializing Steam server - Game Port: <p>, Steam Query Port: <p+1>' and 'Connected to Steam servers'. ARMA 3 does not answer A2S - prove serving via those log lines plus listening UDP ports. A failed SteamAPI_Init() is benign for anonymous/private servers. Refs: community.bistudio.com/wiki/Arma_3:_Startup_Parameters, developer.valvesoftware.com/wiki/Dedicated_Servers_List, LinuxGSM arma3server config."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/arma3-data"
     }
 }

@@ -1,0 +1,41 @@
+#!/bin/bash
+# American Truck Simulator Convoy dedicated server - first-run setup.
+#
+# 1. Runtime libs: the SCS Linux server binary links libatomic1/libx11-6,
+#    which the stock umlatt/steamcmd image does not ship (corekeeper
+#    apt-get pattern).
+# 2. Default server packages: the dedicated server cannot generate map
+#    data itself - without server_packages.sii + server_packages.dat in
+#    the server home it exits with "[MP] Error: Server packages file not
+#    found". Seed the community default base-map pair (base map 'usa',
+#    no DLC/mods) from LsHallo/ets2-dedicated-convoy-server so a fresh
+#    server can start a base-game Convoy session. Replace with your own
+#    export_server_packages pair for custom maps/mods.
+#
+# The server home lives on the user volume (~!/user -> /home/steam/ats-data,
+# reached via XDG_DATA_HOME set in server_start); the SCS home subdir is
+# 'American Truck Simulator'.
+set -e
+
+echo "##### Processing additional dependencies [American Truck Simulator]"
+
+apt-get update
+apt-get install -y --no-install-recommends libatomic1 libx11-6 curl
+
+ATS_HOME="/home/steam/ats-data/American Truck Simulator"
+PKGS_BASE="https://raw.githubusercontent.com/LsHallo/ets2-dedicated-convoy-server/master/default_packages/ats"
+
+mkdir -p "$ATS_HOME"
+
+if [ ! -f "$ATS_HOME/server_packages.dat" ] || [ ! -f "$ATS_HOME/server_packages.sii" ]; then
+    echo " [i] Seeding default base-map server_packages..."
+    curl -fSL --retry 3 -o "$ATS_HOME/server_packages.sii" "$PKGS_BASE/server_packages.sii"
+    curl -fSL --retry 3 -o "$ATS_HOME/server_packages.dat" "$PKGS_BASE/server_packages.dat"
+else
+    echo " [i] server_packages already present, skipping seed."
+fi
+
+# The server runs as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 /home/steam/ats-data
+
+echo " [i] ATS custom init complete."
