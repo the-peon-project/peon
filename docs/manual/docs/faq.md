@@ -19,7 +19,7 @@ closed.
 
 ### Which games does PEON support?
 
-The [game catalog](games.md) lists 100 self-hostable game servers at
+The [game catalog](games.md) lists 99 self-hostable game servers at
 different rollout stages, including Valheim, Palworld, Counter-Strike 2,
 CS:GO, Enshrouded, Satisfactory, Rust, Terraria and V Rising. Games marked
 `working` are operational; `untested` plans may need per-title tuning before

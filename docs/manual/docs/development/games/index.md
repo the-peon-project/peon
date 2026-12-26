@@ -98,3 +98,73 @@ The orchestrator builds `servers/<game_uid>/<server_name>/` containing:
 | `user/` | User data to retain (e.g. world saves) |
 
 Customize via the plan's environment variables and config files, not hard-coded settings in the generated compose file.
+
+## Per-Game Notes
+
+User-facing guides live on the [Game Guides](../../guides/games/index.md)
+page. Status and recipe links for each documented game:
+
+### Valheim
+
+[Official docs](https://valheim.fandom.com/wiki/Valheim_Dedicated_Server#Manual_Setup) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/valheim)
+Released. Follows the standard `steamcmd` deployment pattern.
+
+### Palworld
+
+[Official docs](https://pimylifeup.com/ubuntu-palworld-dedicated-server/) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/palworld)
+Released. Server settings can be modified through the plan.
+
+### Counter-Strike 2
+
+[Official docs](https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/cs2)
+Released. Environment-variable customization is supported; config-file customization (get/put) is not yet implemented.
+
+### Enshrouded
+
+[Official docs](https://pimylifeup.com/ubuntu-enshrouded-server/) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/enshrouded)
+Released.
+
+### Windrose
+
+[Official docs](https://playwindrose.com/dedicated-server-guide/) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/windrose)
+Released (2026-08-05). Steam app `4129620`, launch binary `WindroseServer.exe`, `steamcmd-proton` mode (keeps PEON runtime state files populated for the API), default port `7777` (tcp/udp).
+
+### Sons of the Forest
+
+[Official docs](https://steamcommunity.com/sharedfiles/filedetails/?id=2993525398) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/sof)
+Released. Environment-variable customization is supported; config-file customization (get/put) is not yet implemented.
+
+### V Rising
+
+[Official docs](https://github.com/StunlockStudios/vrising-dedicated-server-instructions) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/vrising)
+Released. Follows the standard `steamcmd-winehq` deployment pattern.
+
+### Satisfactory
+
+[Official docs](https://satisfactory.fandom.com/wiki/Dedicated_servers) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/satisfactory)
+Released. Epic Games integration is not yet implemented.
+
+### Duke Nukem 3D (EDuke32)
+
+[Official docs](https://wiki.eduke32.com/wiki/Main_Page) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/dukenukem)
+Released. `umlatt/steamcmd` image, Steam app `434050`, default port `23513/udp`, requires a legal copy of `DUKE3D.GRP` game data. Contributed by [dman1901](https://github.com/dman1901).
+
+### Ark
+
+[Official docs](https://ark.fandom.com/wiki/Dedicated_server_setup) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/ark)
+Released.
+
+### Assetto Corsa Competizione
+
+[Server docs](https://steamdb.info/app/1430110/) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/assettocorsacompetizione)
+In development — initial build not yet released.
+
+### Quake 3 Arena
+
+[Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/quake3) · [Steam store](https://store.steampowered.com/app/2200/)
+Initial build; `ich777/ioquake3` image, Steam app `2200`, default port `27960` (tcp/udp). The source image still needs updating for PEON.
+
+### Starbound
+
+[Multiplayer setup](https://starbounder.org/Guide:Setting_Up_Multiplayer) · [Recipe](https://github.com/the-peon-project/peon/tree/main/warplans/starbound)
+Blocked: the plan requires a `steamcmd` user login, and steamcmd does not yet support the full app authentication flow.
