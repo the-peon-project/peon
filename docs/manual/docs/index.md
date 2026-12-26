@@ -38,7 +38,7 @@ graph LR
 
 ## Features
 
-- A catalog of 99 self-hostable games, 43 confirmed working — see the
+- A catalog of 99 self-hostable games, 56 confirmed working — see the
   [game catalog](games.md).
 - Discord bot with slash commands, auto-completion and interactive panels.
 - Web dashboard with server lifecycle controls, a live console, and

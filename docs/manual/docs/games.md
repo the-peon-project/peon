@@ -13,9 +13,9 @@ explicit rollout stage.
 | Game | Game UID | Stage | Quick Deploy |
 |------|----------|-------|--------------|
 | 7 Days to Die | `7dtd` | `working` | `/create 7dtd` |
-| Action Half-Life | `actionhalflife` | `untested` | `/create actionhalflife` |
+| Action Half-Life | `actionhalflife` | `working` | `/create actionhalflife` |
 | Action: Source | `actionsource` | `working` | `/create actionsource` |
-| American Truck Simulator | `americantrucksimulator` | `untested` | `/create americantrucksimulator` |
+| American Truck Simulator | `americantrucksimulator` | `working` | `/create americantrucksimulator` |
 | Ark | `ark` | `working` | `/create ark` |
 | ARK: Survival Evolved | `arksurvivalevolved` | `untested` | `/create arksurvivalevolved` |
 | ARMA 3 | `arma3` | `untested` | `/create arma3` |
@@ -26,19 +26,19 @@ explicit rollout stage.
 | Barotrauma | `barotrauma` | `working` | `/create barotrauma` |
 | Base Defense | `basedefense` | `working` | `/create basedefense` |
 | BATTALION: Legacy | `battalionlegacy` | `untested` | `/create battalionlegacy` |
-| Battlefield 1942 | `battlefield1942` | `untested` | `/create battlefield1942` |
-| Battlefield: Vietnam | `battlefieldvietnam` | `untested` | `/create battlefieldvietnam` |
+| Battlefield 1942 | `battlefield1942` | `working` | `/create battlefield1942` |
+| Battlefield: Vietnam | `battlefieldvietnam` | `working` | `/create battlefieldvietnam` |
 | Black Mesa: Deathmatch | `blackmesadeathmatch` | `untested` | `/create blackmesadeathmatch` |
 | Blade Symphony | `bladesymphony` | `untested` | `/create bladesymphony` |
 | Brainbread | `brainbread` | `working` | `/create brainbread` |
-| BrainBread 2 | `brainbread2` | `untested` | `/create brainbread2` |
+| BrainBread 2 | `brainbread2` | `working` | `/create brainbread2` |
 | Call of Duty 2 | `callofduty2` | `untested` | `/create callofduty2` |
 | Call of Duty 4 | `callofduty4` | `untested` | `/create callofduty4` |
 | Call of Duty: United Offensive | `callofdutyunitedoffensive` | `untested` | `/create callofdutyunitedoffensive` |
 | Call of Duty: World at War | `callofdutyworldatwar` | `untested` | `/create callofdutyworldatwar` |
 | Call of Duty® | `callofduty` | `untested` | `/create callofduty` |
 | Chivalry: Medieval Warfare | `chivalrymedievalwarfare` | `untested` | `/create chivalrymedievalwarfare` |
-| Codename CURE | `codenamecure` | `untested` | `/create codenamecure` |
+| Codename CURE | `codenamecure` | `working` | `/create codenamecure` |
 | Colony Survival | `colonysurvival` | `working` | `/create colonysurvival` |
 | Core Keeper | `corekeeper` | `working` | `/create corekeeper` |
 | Counter Strike 2 | `cs2` | `working` | `/create cs2` |
@@ -47,26 +47,26 @@ explicit rollout stage.
 | Counter-Strike: Global Offensive (legacy) | `counterstrikeglobaloffensive` | `working` | `/create counterstrikeglobaloffensive` |
 | Counter-Strike: Source | `counterstrikesource` | `working` | `/create counterstrikesource` |
 | Craftopia | `craftopia` | `untested` | `/create craftopia` |
-| Day of Defeat | `dayofdefeat` | `untested` | `/create dayofdefeat` |
+| Day of Defeat | `dayofdefeat` | `working` | `/create dayofdefeat` |
 | Day of Defeat: Source | `dayofdefeatsource` | `untested` | `/create dayofdefeatsource` |
 | Day of Dragons | `dayofdragons` | `working` | `/create dayofdragons` |
 | Day of Infamy | `dayofinfamy` | `untested` | `/create dayofinfamy` |
 | DayZ | `dayz` | `working` | `/create dayz` |
-| Deathmatch Classic | `deathmatchclassic` | `untested` | `/create deathmatchclassic` |
+| Deathmatch Classic | `deathmatchclassic` | `working` | `/create deathmatchclassic` |
 | Don't Starve Together | `dst` | `working` | `/create dst` |
 | Double Action: Boogaloo | `doubleactionboogaloo` | `working` | `/create doubleactionboogaloo` |
 | Duke Nukem 3D | `dukenukem` | `working` | `/create dukenukem` |
-| Dystopia | `dystopia` | `untested` | `/create dystopia` |
+| Dystopia | `dystopia` | `working` | `/create dystopia` |
 | Eco | `eco` | `untested` | `/create eco` |
 | Empires Mod | `empiresmod` | `working` | `/create empiresmod` |
 | Enshrouded | `enshrouded` | `working` | `/create enshrouded` |
-| ET: Legacy | `etlegacy` | `untested` | `/create etlegacy` |
+| ET: Legacy | `etlegacy` | `working` | `/create etlegacy` |
 | Euro Truck Simulator 2 | `ets2` | `working` | `/create ets2` |
 | Factorio | `factorio` | `working` | `/create factorio` |
-| Fistful of Frags | `fistfuloffrags` | `untested` | `/create fistfuloffrags` |
+| Fistful of Frags | `fistfuloffrags` | `working` | `/create fistfuloffrags` |
 | Garry's Mod | `gmod` | `working` | `/create gmod` |
 | Half-Life 2: Deathmatch | `halflife2deathmatch` | `untested` | `/create halflife2deathmatch` |
-| Half-Life Deathmatch: Source | `halflifedeathmatchsource` | `untested` | `/create halflifedeathmatchsource` |
+| Half-Life Deathmatch: Source | `halflifedeathmatchsource` | `working` | `/create halflifedeathmatchsource` |
 | Half-Life: Deathmatch | `halflifedeathmatch` | `untested` | `/create halflifedeathmatch` |
 | Humanitz | `humanitz` | `untested` | `/create humanitz` |
 | Hurtworld | `hurtworld` | `untested` | `/create hurtworld` |
@@ -89,7 +89,7 @@ explicit rollout stage.
 | Minecraft: Java Edition | `minecraftjavaedition` | `untested` | `/create minecraftjavaedition` |
 | Mordhau | `mordhau` | `untested` | `/create mordhau` |
 | Multi Theft Auto | `multitheftauto` | `working` | `/create multitheftauto` |
-| Mumble | `mumble` | `untested` | `/create mumble` |
+| Mumble | `mumble` | `working` | `/create mumble` |
 | Natural Selection | `naturalselection` | `untested` | `/create naturalselection` |
 | Natural Selection 2 | `naturalselection2` | `untested` | `/create naturalselection2` |
 | Necesse | `necesse` | `working` | `/create necesse` |
