@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "barotrauma",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Barotrauma.",
+        "version": "1.0.0",
+        "description": "Barotrauma dedicated server (Steam tool app 1026340, free, native Linux) - 2D co-op submarine sim.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.barotrauma",
         "image": "umlatt/steamcmd"
@@ -13,21 +13,28 @@
             {
                 "PORT": [
                     "27015",
-                    "tcp/udp"
+                    "udp"
+                ]
+            },
+            {
+                "QUERYPORT": [
+                    "27016",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1026340",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "8",
+        "STARTUP_COMMAND": "./DedicatedServer -name \"$$SERVER_NAME\" -port $$PORT -queryport $$QUERYPORT -maxplayers $$MAX_PLAYERS",
+        "NOTES": "Barotrauma Dedicated Server (Steam app 1026340, free tool separate from the paid game app 602960; anonymous install, no GSLT). Native Linux build started via ./DedicatedServer with CLI flags (name, port, queryport, maxplayers) that override serversettings.xml written next to the executable. Ports per the official wiki: game UDP 27015, query UDP 27016. server_start symlinks the Daedalic user-data dir at the user volume, cmp-guards a copy of the game steamclient.so into the Steam sdk64 dir (fixes InitGameServer returned false), and adds the bundled linux64 libs to LD_LIBRARY_PATH. Serving marker: 'Server started' in the container log. Ref: barotraumagame.com/wiki/Hosting_a_Dedicated_Server"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/baro-data"
     }
 }

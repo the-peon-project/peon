@@ -23,8 +23,8 @@
         "SERVER_NAME": null,
         "MAX_PLAYERS": "16",
         "MAP": "dod_anzio",
-        "STARTUP_COMMAND": "./srcds_run -game dod -console -toconsole +maxplayers $$MAX_PLAYERS +map $$MAP -port $$PORT",
-        "NOTES": "Day of Defeat: Source Dedicated Server (Steam app 232290, Tool; Linux depot 232296). Anonymous Steam login; public internet listing wants a GSLT (+sv_setsteamaccount) but LAN/A2S serving works without one. 32-bit (i386) srcds: init_custom installs the i386 runtime libs and links steamclient.so into .steam/sdk32 (prevents srcds_run errors). Launches ./srcds_run -game dod from the install dir; game files and cfg persist in dod/ (user volume). Default map dod_anzio, max 16 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015)."
+        "STARTUP_COMMAND": "./srcds_run -game dod -console -toconsole +sv_lan 1 +maxplayers $$MAX_PLAYERS +map $$MAP -port $$PORT",
+        "NOTES": "Day of Defeat: Source Dedicated Server (Steam app 232290, Tool; Linux depot 232296). 32-bit (i386) srcds: init_custom installs the i386 runtime libs and links steamclient.so into .steam/sdk32 (prevents srcds_run errors). Launches ./srcds_run -game dod from the install dir; game files and cfg persist in dod/ (user volume). Default map dod_anzio, max 16 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015). VALIDATION RESULT (2026-12-26, wave re-validation): DoD:S CANNOT serve anonymously. With sv_lan 0 it hangs at 'Initializing Steam libraries for secure Internet server' (GSLT auth retry loop); with +sv_lan 1 the message changes to 'Initializing Steam libraries for LAN server' but the engine then stalls (S_API FAIL: SteamUtils010/SteamNetworkingUtils004 accessed before SteamAPI_Init succeeded), never loads the map, and A2S_INFO issues challenges that never complete. VAC-protected Valve title pattern: serving requires a Game Server Login Token (+sv_setsteamaccount); PEON does not provision GSLTs, so this game is expected-FAILED for anonymous validation. Do not re-wave without a GSLT provision path."
     },
     "volumes": {
         "~!/actions": "/actions",

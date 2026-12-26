@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "dayofdragons",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Day of Dragons.",
+        "version": "1.0.0",
+        "description": "A Day of Dragons (Unreal Engine 4) dedicated server for PEON.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.dayofdragons",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] },
+            { "QUERYPORT": ["27015", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1088320",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "Day of Dragons (Unreal Engine 4, Be Awesome Games) dedicated server. Steam app 1088320 (Dedicated Server tool, free, anonymous login, no GSLT); the public branch ships the Linux depot, so the entrypoint's plain app_update fetches the Linux server files (DragonsServer.sh at the install root, game files under Dragons/). server_start keeps a sentinel repair loop (launcher missing -> steamcmd app 1088320 with forced linux platform, max 3 attempts) just in case. Launches DragonsServer.sh with -log, -port and -SteamServerName from the env vars. Game port 7777/udp (Unreal), Steam query port 27015/udp (canonical; shift the runtime port group if held - sibling validations often grab 27015/27016). The query port is steered two ways: a -queryport launch arg and an Engine.ini override (Dragons/Saved/Config/LinuxServer/Engine.ini, section OnlineSubsystemSteam, key GameServerQueryPort - the documented mechanism per the community Docker server). Settings live in Dragons/Saved/Config/LinuxServer/Game.ini (header /game/_dev/runtime/classes/dragonsgi.dragonsgi_c); saves, config and logs in Dragons/Saved (user volume; game log at Dragons/Saved/Logs/Dragons.log). VALIDATED: serving marker is 'Server Started at' in Dragons/Saved/Logs/Dragons.log (DragonsLog line, bracketed values vary per run) plus 'LogOnlineSession: Display: OSS: Session creation completed.' Contrary to most UE4 titles, the query port DOES answer A2S after a challenge round-trip (reply1 0x41 challenge, resend -> 0x49 info with name/folder/game/players). The game process binds only the query port in-container; player traffic rides Steam relay networking (AdvancedSteamSessions), so 7777 stays unbound locally - the host mapping is kept for completeness."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/Dragons/Saved"
     }
 }

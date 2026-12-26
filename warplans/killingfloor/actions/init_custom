@@ -1,0 +1,22 @@
+#!/bin/bash
+# Killing Floor Dedicated Server (app 215360) is a 2009-era Unreal Engine 2.5
+# 32-bit (i386) server. System/ucc-bin is a wrapper that sets
+# LD_LIBRARY_PATH=. and execs ucc-bin-real; the System folder ships its own
+# 32-bit libstdc++/libgcc/steam libs, but the base image lacks the i386
+# runtime bits (libc etc.) the binaries link against. Runs as root via the
+# entrypoint's `su -c`. Same pattern as the fof/hl2dm recipes.
+set -e
+
+echo "[i] KillingFloor init_custom: installing i386 runtime libraries"
+
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends \
+    libc6:i386 \
+    libstdc++6:i386 \
+    lib32gcc-s1 \
+    zlib1g:i386
+
+ldconfig
+
+echo "[i] KillingFloor init_custom: i386 libraries ready"

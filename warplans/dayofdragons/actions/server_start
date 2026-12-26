@@ -1,15 +1,68 @@
 #!/bin/bash
 set -e
-
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### Day of Dragons Server: ${SERVER_NAME:-Day of Dragons} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
-echo "$SERVER_NAME" > /home/steam/config/server_name
+echo "$QUERYPORT" > /home/steam/config/queryport
+echo "${SERVER_NAME:-Day of Dragons}" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+# Locate the UE4 server launcher (DragonsServer.sh at the install root;
+# some layouts nest it under dayofdragons_server/).
+find_launcher() {
+    for cand in \
+        "$INSTALL_DIR/DragonsServer.sh" \
+        "$INSTALL_DIR/dayofdragons_server/DragonsServer.sh"; do
+        if [ -f "$cand" ]; then
+            echo "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+LAUNCHER=$(find_launcher)
+
+# Repair install loop (sentinel: launcher script present). The public branch
+# of app 1088320 ships the Linux depot, so the entrypoint's plain app_update
+# normally leaves DragonsServer.sh behind; a partial first install can miss
+# it, so re-run steamcmd with the linux platform forced (max 3 attempts).
+if [ -z "$LAUNCHER" ]; then
+    echo " [i] no Linux launcher found - running repair install (app 1088320)"
+    for attempt in 1 2 3; do
+        cd "$STEAMCMD_PATH" || exit 1
+        ./steamcmd.sh +@sSteamCmdForcePlatformType linux +force_install_dir "$INSTALL_DIR" \
+            +login anonymous +app_update 1088320 validate +quit
+        LAUNCHER=$(find_launcher)
+        if [ -n "$LAUNCHER" ]; then
+            break
+        fi
+        echo " [!] repair attempt $attempt incomplete"
+        sleep 5
+    done
+    cd "$INSTALL_DIR" || exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+if [ -z "$LAUNCHER" ]; then
+    echo " [x] Day of Dragons launcher missing after install attempts - cannot start"
+    exit 1
+fi
+chmod +x "$LAUNCHER" 2>/dev/null
+
+# Steam query port: UE4 reads it from Engine.ini ([OnlineSubsystemSteam]
+# GameServerQueryPort - the documented knob for multi-server hosts). Seed or
+# override it before first start so the server binds QUERYPORT in-container.
+QPORT="${QUERYPORT:-27015}"
+CFG_DIR="$INSTALL_DIR/Dragons/Saved/Config/LinuxServer"
+mkdir -p "$CFG_DIR"
+ENGINE_INI="$CFG_DIR/Engine.ini"
+if [ ! -f "$ENGINE_INI" ]; then
+    printf '[OnlineSubsystemSteam]\nGameServerQueryPort=%s\n' "$QPORT" > "$ENGINE_INI"
+elif grep -q 'GameServerQueryPort' "$ENGINE_INI"; then
+    sed -i "s/^GameServerQueryPort=.*/GameServerQueryPort=$QPORT/" "$ENGINE_INI"
+else
+    printf '\n[OnlineSubsystemSteam]\nGameServerQueryPort=%s\n' "$QPORT" >> "$ENGINE_INI"
+fi
+
+echo " [i] Starting Day of Dragons: $LAUNCHER -log -port=${PORT:-7777} -queryport=$QPORT -SteamServerName=${SERVER_NAME:-Day of Dragons}"
+exec "$LAUNCHER" -log "-port=${PORT:-7777}" "-queryport=$QPORT" "-SteamServerName=${SERVER_NAME:-Day of Dragons}"

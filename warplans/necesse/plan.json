@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "necesse",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Necesse.",
+        "version": "1.0.0",
+        "description": "Necesse dedicated server for PEON (co-op action-adventure; Steam tool app 1169370, free, anonymous login; native Linux build with bundled Java runtime).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.necesse",
         "image": "umlatt/steamcmd"
@@ -12,17 +12,18 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "14159",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1169370",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "WORLD_NAME": "world",
+        "MAX_PLAYERS": "8",
+        "NOTES": "Necesse Dedicated Server (Steam tool app 1169370, free, installs anonymously; the paid game app is not needed server-side). Java-based server with a bundled JRE; launch via the official StartServer-nogui.sh headless script. Single game port 14159 (udp, upstream default) - direct connect only, no public server browser. -localdir keeps config, saves and logs inside the server directory (the data volume), so world state persists under ~!/data. Launch flags -world/-port/-slots skip the interactive first-run prompts. Serving marker: 'Started server using port' in the container log. Ref: official Necesse wiki / dedicated server docs."
     },
     "volumes": {
         "~!/actions": "/actions",

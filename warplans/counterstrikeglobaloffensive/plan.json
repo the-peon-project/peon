@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "counterstrikeglobaloffensive",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Counter-Strike: Global Offensive.",
+        "version": "1.0.0",
+        "description": "Counter-Strike: Global Offensive (legacy) dedicated server for PEON, installed from Steam app 740 (Counter-Strike Global Offensive - Dedicated Server) and launched via srcds_run -game csgo.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.counterstrikeglobaloffensive",
         "image": "umlatt/steamcmd"
@@ -15,19 +15,25 @@
                     "27015",
                     "tcp/udp"
                 ]
+            },
+            {
+                "PORT_RCON": [
+                    "37015",
+                    "tcp/udp"
+                ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "740",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "de_dust2",
+        "MAXPLAYERS": "16",
+        "NOTES": "Counter-Strike: Global Offensive (legacy build) on srcds. Installs from Steam app 740 (the legacy CS:GO dedicated-server tool, anonymous login, ~35GB; app 730 now installs CS2, so it is NOT used here - see the csgo plan for the CS2-era recipe). Launches srcds_run -game csgo with +sv_lan 1 (LAN mode, no GSLT). VERIFIED 2026-12-26: install + start + A2S serving all work without a GSLT (A2S_INFO via legacy 0x54 variant returns name/map/folder csgo, appid 730, vac 0) - unlike counterstrikeconditionzero, sv_lan 1 IS sufficient here. Required workaround: the app 740 install ships a stale 32-bit bin/libgcc_s.so.1 lacking GCC_7.0.0, which the system /lib32/libstdc++.so.6 requires; srcds crash-loops ('Failed to open libtier0.so ... GCC_7.0.0 not found') until server_start moves the bundled copy aside. Game port 27025 tcp/udp, rcon 37025 in the runtime copy (27015/37015 held by a sibling .test at validation time); server_start honors the PORT env var."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

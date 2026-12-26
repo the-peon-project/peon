@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "killingfloor",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Killing Floor.",
+        "version": "1.0.0",
+        "description": "Killing Floor dedicated server - classic wave-based zombie co-op shooter (Tripwire Interactive, 2009, Unreal Engine 2.5), up to 6 players.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.killingfloor",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,35 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "7707",
+                    "udp"
+                ]
+            },
+            {
+                "QUERYPORT": [
+                    "7708",
+                    "udp"
+                ]
+            },
+            {
+                "GAMESPYPORT": [
+                    "7717",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "215360",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "KF-BioticsLab",
+        "MAX_PLAYERS": "6",
+        "NOTES": "Killing Floor Dedicated Server (Steam app 215360, Tool; Linux; depots 1251 ~2.2GB + 1254). 2009-era Unreal Engine 2.5 32-bit (i386) server - NOT a Source/srcds game. Installs via the PEON entrypoint's anonymous steamcmd login; Valve's Dedicated_Servers_List historically warned 215360 could reject anonymous installs ('No subscription'), so an install failure there means the app needs an authenticated Steam account (PEON does not provision credentials). Everything lives under System/: ucc-bin is a wrapper (LD_LIBRARY_PATH=. ; exec ucc-bin-real) and the package ships its own 32-bit libstdc++/libgcc/steam libs; init_custom installs the i386 runtime bits the base image lacks. server_start seeds KillingFloor.ini from Default.ini (server name + game port + GameSpy query port = game port + 10, which must track the game port or the server crashes at start) and launches: cd System && ./ucc-bin server MAP.rom?game=KFmod.KFGameType?VACSecured=true?MaxPlayers=N -nohomedir (UE2.5 URL syntax separates parameters with '?'; -nohomedir keeps ini/logs in System/, the persisted user volume). Default ports: 7707 UDP game, 7708 UDP query (game+1, derived), 7717 UDP GameSpy query, 8075 TCP WebAdmin (off by default), 20560 UDP Steam, 28852 TCP/UDP master browser, 10707 UDP LAN. Changing the game port shifts query/gamespy/steam/master by the same offset. Game files, ini, logs and mutators persist in System/ (user volume). Default map KF-BioticsLab, max 6 players. The shipped 32-bit steam libs are outdated; server-browser listing may need them replaced with symlinks to the steamcmd copies (not required for local serving). QUERY NOTE: UE2.5 does not speak A2S/Source query - serving proof is the server log plus bound ports, not an A2S_INFO probe. VALIDATION RESULT (2026-12-26): FAILED at install - anonymous steamcmd login is rejected by the app: 'ERROR! Failed to install app 215360 (No subscription)' (deterministic: initial update + metadata-recovery retry both fail identically, container exits 1). This matches Valve's Dedicated_Servers_List warning for 215350/215360: the DS app requires a logged-in Steam account (need not own the game; no Steam Guard). PEON does not provision Steam credentials, so the recipe cannot complete on a credential-less host; unblocking needs an authenticated STEAM_USER/STEAM_PASSWORD for the install, which is out of scope for the anonymous-install model. The UE2.5 engine was never reached, so the old-engine stall caveat (halflife2deathmatch pattern) was not exercised. Recipe facts (app id, ports, launch line, ini seeding, i386 init_custom) are researched and complete per Tripwire wiki + LinuxGSM + community docker guides."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/System"
     }
 }

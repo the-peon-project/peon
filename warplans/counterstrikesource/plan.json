@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "counterstrikesource",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Counter-Strike: Source.",
+        "version": "1.0.0",
+        "description": "Counter-Strike: Source dedicated server - the classic tactical shooter mod rebuilt on the Source engine.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.counterstrikesource",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "232330",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "de_dust2",
+        "STARTUP_COMMAND": "./srcds_run -game cstrike -console -toconsole +sv_lan 1 +maxplayers $$MAX_PLAYERS +map $$MAP +hostname \"$$SERVER_NAME\" -port $$PORT",
+        "NOTES": "Counter-Strike: Source Dedicated Server (Steam app 232330, Tool; Linux depot 232336, common depot 232330; client game app 2400, gamedir cstrike). Anonymous Steam login. Launches ./srcds_run -game cstrike from the install dir (force_install_dir lands files directly in the data volume). IMPORTANT: VAC-protected Valve title - starts with +sv_lan 1 to avoid the GSLT auth loop, but may still refuse anonymous A2S queries (counterstrikeconditionzero pattern); PEON does not provision GSLTs (+sv_setsteamaccount required for public internet serving). 32-bit (i386) srcds: init_custom installs the i386 runtime libs the base image lacks and symlinks tinfo/ncurses v6 -> v5; server_start links steamclient.so into .steam/sdk32 (prevents srcds_run errors) and creates the cstrike/bin/server_srv.so -> server.so alias if needed (hldms pattern). Game files and cfg persist in cstrike/ (user volume). Default map de_dust2, max 16 players. Game port 27015 tcp/udp (A2S + game traffic; RCON shares TCP 27015)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/cstrike"
     }
 }

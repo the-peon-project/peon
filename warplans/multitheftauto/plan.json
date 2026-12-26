@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "multitheftauto",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Multi Theft Auto.",
+        "version": "1.0.0",
+        "description": "Multi Theft Auto: San Andreas dedicated server for PEON (native Linux x64 build). MTA:SA is NOT distributed via Steam - no app id exists; the server package, base config, and default resources are fetched from multitheftauto.com at first run.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.multitheftauto",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,33 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "22003",
+                    "udp"
+                ]
+            },
+            {
+                "HTTP_PORT": [
+                    "22005",
+                    "tcp"
+                ]
+            },
+            {
+                "ASE_PORT": [
+                    "22126",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "32",
+        "NOTES": "MTA:SA Dedicated Server (NOT on Steam - no app id exists, so STEAM_ID is intentionally absent and 01_steam/02_game_server are skipped: actions/init_custom downloads the server tarball from linux.multitheftauto.com, the base config from the same host, and the default resources from mirror.multitheftauto.com, then touches /actions/.update). Ports per the MTA wiki: game 22003/udp, HTTP 22005/tcp, ASE/game-monitor 22126/udp (ASE is hardcoded to PORT+123 - if the port group is shifted, ASE_PORT must be shifted by the same delta). mtaserver.conf is sed'd on every start (servername/serverport/httpport/maxplayers from env; the shipped file is CRLF, seds preserve line endings). The stock steamcmd image lacks unzip, so init_custom apt-gets it (corekeeper pattern). server_start runs mta-server64 -n -u (ncurses off, unbuffered for container logs). Serving marker: 'Server started and is ready to accept connections!' - MTA does not speak A2S, so the game log + listening ports are the proof standard. Ref: https://wiki.multitheftauto.com/wiki/Linux_Installation"
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/mtasa/mods/deathmatch"
     }
 }

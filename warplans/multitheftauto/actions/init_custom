@@ -1,0 +1,83 @@
+#!/bin/bash
+# Multi Theft Auto: San Andreas first-run setup.
+#
+# MTA:SA is not distributed via Steam (no app id exists), so the stock
+# 01_steam/02_game_server steps cannot install it. This script fetches
+# everything directly instead and marks the install complete so the
+# entrypoint skips the Steam steps:
+#   1. Server tarball from linux.multitheftauto.com (mta-server64 + x64/ libs).
+#   2. Base config (mtaserver.conf, acl.xml, vehiclecolors.conf) from the same host.
+#   3. Default resources (gamemodes etc.) from mirror.multitheftauto.com.
+#
+# Layout (stable dir names, flattened like the etlegacy pattern):
+#   $INSTALL_DIR/mtasa/                     server tree (data volume)
+#   $INSTALL_DIR/mtasa/mods/deathmatch/     config + resources + state (user volume,
+#                                           nested ~!/user mount - colonysurvival pattern)
+set -e
+
+MTA_URL="https://linux.multitheftauto.com/dl/multitheftauto_linux_x64.tar.gz"
+BASECONFIG_URL="https://linux.multitheftauto.com/dl/baseconfig.tar.gz"
+RESOURCES_URL="https://mirror.multitheftauto.com/mtasa/resources/mtasa-resources-latest.zip"
+
+MTA_DIR="$INSTALL_DIR/mtasa"
+DM_DIR="$MTA_DIR/mods/deathmatch"
+
+echo " [i] MTA:SA CUSTOM INIT"
+
+# The stock steamcmd image lacks unzip; the resources package is a zip.
+if ! command -v unzip >/dev/null 2>&1; then
+    echo " [i] Installing unzip..."
+    apt-get update
+    apt-get install -y --no-install-recommends unzip
+fi
+
+mkdir -p "$MTA_DIR"
+
+# Idempotent per component: each piece installs only when missing, so a
+# partially populated tree (e.g. data volume kept, user volume reset) heals.
+if [ ! -x "$MTA_DIR/mta-server64" ]; then
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading MTA:SA server tarball..."
+    curl -fSL --retry 3 -o "$TMP_DL/mtasa.tar.gz" "$MTA_URL"
+    echo " [i] Extracting server..."
+    tar xzf "$TMP_DL/mtasa.tar.gz" -C "$TMP_DL"
+    # Tarball root is multitheftauto_linux_x64/; flatten into a stable dir.
+    cp -a "$TMP_DL/multitheftauto_linux_x64/." "$MTA_DIR/"
+    rm -rf "$TMP_DL"
+else
+    echo " [i] MTA:SA server binary already present, skipping download."
+fi
+
+if [ ! -f "$DM_DIR/mtaserver.conf" ]; then
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading base config..."
+    curl -fSL --retry 3 -o "$TMP_DL/baseconfig.tar.gz" "$BASECONFIG_URL"
+    tar xzf "$TMP_DL/baseconfig.tar.gz" -C "$TMP_DL"
+    mkdir -p "$DM_DIR"
+    cp -a "$TMP_DL/baseconfig/." "$DM_DIR/"
+    rm -rf "$TMP_DL"
+else
+    echo " [i] mtaserver.conf already present, skipping base config."
+fi
+
+if [ -z "$(ls -A "$DM_DIR/resources" 2>/dev/null)" ]; then
+    TMP_DL="$(mktemp -d)"
+    echo " [i] Downloading default resources..."
+    curl -fSL --retry 3 -o "$TMP_DL/resources.zip" "$RESOURCES_URL"
+    mkdir -p "$DM_DIR/resources"
+    echo " [i] Extracting resources..."
+    unzip -q -o "$TMP_DL/resources.zip" -d "$DM_DIR/resources"
+    rm -rf "$TMP_DL"
+else
+    echo " [i] Resources already present, skipping."
+fi
+
+# The server must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR"
+chmod +x "$MTA_DIR/mta-server64"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (MTA:SA has no Steam app id).
+touch /actions/.update
+
+echo " [i] MTA:SA custom init complete."

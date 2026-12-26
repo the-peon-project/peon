@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "ballisticoverkill",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Ballistic Overkill.",
+        "version": "1.0.0",
+        "description": "A Ballistic Overkill dedicated server for PEON (free Steam tool app, Unity engine, top-down arena shooter).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.ballisticoverkill",
         "image": "umlatt/steamcmd"
@@ -15,14 +15,22 @@
                     "27015",
                     "tcp/udp"
                 ]
+            },
+            {
+                "QUERYPORT": [
+                    "27016",
+                    "tcp/udp"
+                ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "416880",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "12",
+        "GAME_MAP": "3",
+        "GAME_MODE": "4",
+        "NOTES": "Ballistic Overkill Dedicated Server (free Steam tool app 416880, anonymous login; the paid game app 296300 is not needed server-side). Native Linux build (BODS.x86_64 or 32-bit BODS.x86, Unity headless) installing into the BODS subdirectory of the data volume. Game port 27015 and query port 27016 are the documented defaults (per the official DS tutorial and LinuxGSM boserver); shift the runtime port group if held. config.txt is overwritten by steamcmd updates, so server_start regenerates it from the environment on every start. Serving evidence: game and query ports listening; the query port speaks the Valve A2S protocol per LinuxGSM."
     },
     "volumes": {
         "~!/actions": "/actions",

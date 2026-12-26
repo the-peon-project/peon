@@ -1,0 +1,12 @@
+#!/bin/bash
+# IOSoccer's 64-bit game module (iosoccer/bin/linux64/server_srv.so) links
+# libcurl-gnutls.so.4, which the umlatt/steamcmd base image does not ship.
+# Without it the engine segfaults in a restart loop before the mod loads
+# (breakpad init, then "Segmentation fault (core dumped)"). Runs as root via
+# the entrypoint's `su -c` on first container run.
+set -e
+
+echo "[i] IOSoccer init_custom: installing libcurl-gnutls"
+apt-get update -qq
+apt-get install -y --no-install-recommends libcurl3t64-gnutls
+echo "[i] IOSoccer init_custom: libcurl-gnutls ready"
