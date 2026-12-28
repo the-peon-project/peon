@@ -61,6 +61,17 @@ Re-verified 2026-12-28 (wave 6): anonymous `app_info_print 302550` succeeds
 `app_update 302550 validate` still fails with `ERROR! Failed to install app
 '302550' (No subscription)`. Blocker confirmed current; recipe unchanged.
 
+Re-confirmed 2026-12-28 (wave 7, batch 2): fresh anonymous probes on the live
+host — `app_info_print 302550` (umlatt/steamcmd:1.3.1) returns type=Tool,
+ReleaseState=released, oslist=windows, depot 302551 public manifest
+size=29881252, and NO `freetodownload` flag; anonymous
+`app_update 302550 validate` (umlatt/steamcmd-winehq:1.3.1,
+@sSteamCmdForcePlatformType windows) failed twice in a row with
+`ERROR! Failed to install app '302550' (No subscription)` (not the transient
+'Missing configuration' variant — deterministic). No alternate free/anonymous
+AC server app exists (302550 is the only official DS tool; the Competizione
+server is a separate gated product). Wave-6 classification CONFIRMED.
+
 **To unblock:** the operator would need to supply an authenticated Steam
 account for the install (e.g. `STEAM_USER`/`STEAM_PASSWORD` env on the
 container), plus licensed game content (cars/tracks), which is out of scope

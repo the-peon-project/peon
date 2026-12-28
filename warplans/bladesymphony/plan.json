@@ -24,7 +24,7 @@
         "MAX_PLAYERS": "16",
         "MAP": "duel_winter",
         "STARTUP_COMMAND": "./bin/srcds_run.sh -game berimbau -console -toconsole +sv_lan 1 +map $$MAP +maxplayers $$MAX_PLAYERS +hostname \"$$SERVER_NAME\" -port $$PORT",
-        "NOTES": "Blade Symphony Dedicated Server (Steam DS tool app 228780, Linux depot; gamedir berimbau; shared content depot from game app 225600 - Valve lists Game Purchase Required, anonymous install unverified). Launches srcds_run -game berimbau from the install dir. sv_lan 1 for anonymous serving (no GSLT). Default map duel_winter (official guide default), max 16 players."
+        "NOTES": "Blade Symphony Dedicated Server (Steam DS tool app 228780, Linux depot; gamedir berimbau; content depot 225601 shared from game app 225600). Wave-7 re-confirm 2026-12-28: tool 228780 installs anonymously (freetodownload=1, depots 1006+228781, ~245MB) but the shared content depot 225601 (6.5GB) fails anonymous download with 'Depot download failed : missing license for depot (No subscription)' - verified twice via app_update 225600 (0 bytes, 'Timed out waiting for update to start') and once via download_depot 225600 225601 (exit 14). Game app 225600 is now F2P (isfreeapp=1, free on store) but its content depots remain license-gated for anonymous steamcmd clients. CLASS: content-gate, wave-6 classification CONFIRMED (tool free, content not). Launches srcds_run -game berimbau from the install dir. sv_lan 1 for anonymous serving (no GSLT). Default map duel_winter (official guide default), max 16 players."
     },
     "volumes": {
         "~!/actions": "/actions",
