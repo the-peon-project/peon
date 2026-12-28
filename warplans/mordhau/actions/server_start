@@ -1,15 +1,79 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+INSTALL_ROOT="$INSTALL_DIR"
+
+# Locate the UE4 Linux server binary.
+BIN=""
+for cand in \
+    "$INSTALL_ROOT/Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping" \
+    "$INSTALL_ROOT/MordhauServer/Binaries/Linux/MordhauServer-Linux-Shipping"; do
+    if [ -x "$cand" ]; then BIN="$cand"; break; fi
+done
+
+if [ -z "$BIN" ]; then
+    echo "[x] Server binary not found under $INSTALL_ROOT - install may have failed."
+    find "$INSTALL_ROOT" -maxdepth 4 -name 'MordhauServer*' 2>/dev/null | head
+    exit 1
+fi
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+if [ -n "$STARTUP_COMMAND" ]; then
+    echo "[i] Using custom STARTUP_COMMAND"
+    bash -lc "$STARTUP_COMMAND"
+    exit $?
 fi
 
-bash -lc "$STARTUP_COMMAND"
+# --- compat libs -----------------------------------------------------------
+# The Mordhau server binary links libcurl-gnutls.so.4, which the steamcmd
+# image (Debian 13, OpenSSL curl) does not ship. Fetch the runtime libs from
+# the Debian pool (non-root: download + dpkg-deb -x, cached in the persistent
+# config volume) and prepend them via LD_LIBRARY_PATH.
+COMPAT_LIBS="/home/steam/config/compat/lib"
+if ldd "$BIN" 2>/dev/null | grep -q 'libcurl-gnutls.so.4 => not found'; then
+    echo "[i] libcurl-gnutls.so.4 missing - bootstrapping compat libs"
+    mkdir -p "$COMPAT_LIBS"
+    if ! ls "$COMPAT_LIBS"/libcurl-gnutls.so.4.* >/dev/null 2>&1; then
+        DEBS_DIR="/home/steam/config/compat/debs"
+        mkdir -p "$DEBS_DIR"
+        BASE=http://deb.debian.org/debian/pool/main
+        for f in \
+            "$BASE/c/curl/libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb" \
+            "$BASE/n/ngtcp2/libngtcp2-16_1.11.0-1+deb13u1_amd64.deb" \
+            "$BASE/n/ngtcp2/libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb"; do
+            name=$(basename "$f")
+            [ -f "$DEBS_DIR/$name" ] || curl -sfLO --output-dir "$DEBS_DIR" "$f"
+            dpkg-deb -x "$DEBS_DIR/$name" /home/steam/config/compat/x
+        done
+        find /home/steam/config/compat/x/usr/lib/x86_64-linux-gnu -maxdepth 1 -name '*.so*' \
+            -exec cp -a {} "$COMPAT_LIBS/" \;
+    fi
+    export LD_LIBRARY_PATH="$COMPAT_LIBS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    if ldd "$BIN" 2>/dev/null | grep -q 'not found'; then
+        echo "[x] Compat libs did not resolve all dependencies:"
+        ldd "$BIN" 2>/dev/null | grep -i 'not found'
+        exit 1
+    fi
+    echo "[i] Compat libs OK"
+fi
+# -----------------------------------------------------------------------------
+
+QUERY_PORT="${PORT_2:-$((PORT + 1))}"
+BINDIR="$(dirname "$BIN")"
+
+# UE resolves relative config/pak paths from the CWD, so launch from the
+# binaries directory.
+cd "$BINDIR" || exit 1
+
+ARGS="-port=\"$PORT\" -queryport=\"$QUERY_PORT\" -hostname=\"$SERVER_NAME\" -log"
+if [ -n "$MAP" ]; then
+    ARGS="-map=\"$MAP\" $ARGS"
+fi
+
+echo "[i] Launching Mordhau dedicated server on port $PORT (query $QUERY_PORT)${MAP:+, map $MAP}"
+# shellcheck disable=SC2086
+./MordhauServer-Linux-Shipping $ARGS

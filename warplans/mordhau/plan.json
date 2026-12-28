@@ -2,32 +2,26 @@
     "metadata": {
         "game_uid": "mordhau",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Mordhau.",
+        "version": "1.0.0",
+        "description": "A PEON Mordhau dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.mordhau",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] },
+            { "PORT_2": ["15000", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "629800",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "Mordhau dedicated server (Steam app 629800, the free 'Tool'; the game itself is 629760, paid). Anonymous SteamCMD login installs the FULL Linux server (~5.5 GB) - verified 2026-12-28 wave-6, no license wall. Launch: Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping [-map=<MAP>] -port=<PORT> -queryport=<PORT_2> -log, run from the install root (UE resolves config paths from CWD; MordhauServer.sh wrapper honors LD_LIBRARY_PATH). MAP is optional via server config environment (e.g. FL_Grad, TDM_Camp, SKM_Grad); unset uses the server default rotation. Ports: 7777/udp game + 15000/udp beacon (Mordhau hardcodes beacon to 15000; -queryport does not move it). On the deployed orc, env values are written verbatim into docker-compose.yml, so do NOT put bare $VAR references in plan.json environment values (compose would interpolate them host-side); also do not leave null-valued optional keys in the plan environment - the deployed orc renders them as the literal string 'None'. server_start honors $PORT/$PORT_2/$MAP/$SERVER_NAME and an optional STARTUP_COMMAND full-command override (add those keys to the server config.json environment to use them). Requires a working Steam runtime (steamclient) for the server process; if SteamAPI init fails headless the server will not bind ports."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }
