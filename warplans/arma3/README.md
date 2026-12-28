@@ -12,6 +12,13 @@ PEON warplan for the ARMA 3 dedicated server.
   a logged-in Steam account licensed for the app is needed before this
   recipe can serve. Set `STEAM_USER`/`STEAM_PASSWORD` (or a cached
   interactive login) at deploy time; never commit credentials.
+  RE-PROBED 2026-12-28 (wave 7): classification CONFIRMED — anonymous
+  `app_info_print 233780` succeeds (type `Tool`, parent `107410`, no
+  `freetodownload` flag) but anonymous `+app_update 233780 validate`
+  still fails verbatim `ERROR! Failed to install app '233780' (No
+  subscription)`. No alternate/free Arma 3 server app exists (233800
+  "Arma 3 Tools" is Windows-only authoring tooling; Valve's Dedicated
+  Servers List marks 233780 "Game Purchase Required").
 
 ## How it works
 
