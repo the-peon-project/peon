@@ -2,32 +2,28 @@
     "metadata": {
         "game_uid": "insurgencysandstorm",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Insurgency: Sandstorm.",
+        "version": "1.0.0",
+        "description": "A PEON Insurgency: Sandstorm dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.insurgencysandstorm",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["27102", "udp"] },
+            { "PORT_2": ["27131", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "581330",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "Oilfield",
+        "SCENARIO": "Scenario_Refinery_Checkpoint_Security",
+        "NOTES": "Insurgency: Sandstorm dedicated server (Steam app 581330, a free 'Tool' with parent 581320; anonymous SteamCMD login installs the FULL server including map content - verified 2026-12-28 wave-6: 5.0 GB 'Success! App 581330 fully installed', LinuxServer paks mount, server boots and answers a Source A2S query on the query port with hostname/map/game). No GSLT is required for serving (A2S + direct connect verified without one; a GSLT generated for app 581320 only adds authenticated server-browser listing). Launch: Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping '<MAP>?Scenario=<SCENARIO>' -Port=$PORT -QueryPort=$PORT_2 -hostname=$SERVER_NAME -log, run from the binaries dir (UE resolves ../../../ config paths from CWD). Game port (PORT) is UDP for gameplay; query port (PORT_2) is UDP and answers A2S. A wrong SCENARIO name does not error - the server silently falls back to its default scenario on the map. Ports follow the game defaults: 27102/udp (game) + 27131/udp (query); on shared hosts re-base the runtime config.json port group if either is taken (server_start honors $PORT/$PORT_2). STARTUP_COMMAND is an optional full-command override; leave empty for the built-in launch. On the deployed orc, env values are written verbatim into docker-compose.yml, so do NOT put bare $VAR references in plan.json environment values (compose would interpolate them host-side); use MAP/SCENARIO/SERVER_NAME instead. server_start also honors an optional STARTUP_COMMAND env var (add it to the server config.json environment to use) as a full-command override; the built-in launch runs when it is unset."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

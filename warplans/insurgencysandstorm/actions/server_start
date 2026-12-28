@@ -1,15 +1,32 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+BIN_DIR="$INSTALL_DIR/Insurgency/Binaries/Linux"
+
+if [ ! -x "$BIN_DIR/InsurgencyServer-Linux-Shipping" ]; then
+    echo "[x] Server binary not found at $BIN_DIR/InsurgencyServer-Linux-Shipping - install may have failed."
+    exit 1
+fi
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+# UE resolves relative config/pak paths (../../../Insurgency/...) from the CWD,
+# so the server must be launched from its binaries directory.
+cd "$BIN_DIR" || exit 1
+
+if [ -n "$STARTUP_COMMAND" ]; then
+    echo "[i] Using custom STARTUP_COMMAND"
+    bash -lc "$STARTUP_COMMAND"
+    exit $?
 fi
 
-bash -lc "$STARTUP_COMMAND"
+QUERY_PORT="${PORT_2:-$((PORT + 1))}"
+MAP_NAME="${MAP:-Oilfield}"
+SCENARIO_NAME="${SCENARIO:-Scenario_Refinery_Checkpoint_Security}"
+
+echo "[i] Launching Insurgency: Sandstorm dedicated server on port $PORT (query $QUERY_PORT), map $MAP_NAME"
+./InsurgencyServer-Linux-Shipping "${MAP_NAME}?Scenario=${SCENARIO_NAME}" \
+    -Port="$PORT" -QueryPort="$QUERY_PORT" -hostname="$SERVER_NAME" -log
