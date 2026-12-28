@@ -22,7 +22,7 @@
         "STEAM_ID": null,
         "SERVER_NAME": null,
         "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "BLOCKED (validated 2026-12-28, wave 6): Jedi Outcast is a PAID Steam title (app 6030, is_free=false); anonymous SteamCMD fails with \"ERROR! Failed to install app '6030' (No subscription)\" - the known Steam license-wall class, not a recipe bug. The free standalone Raven Linux dedicated server (jk2ded 1.04a/1.04b, mrwonko.de mirror) was tested in umlatt/steamcmd: it runs once i386 libs are installed (dpkg --add-architecture i386; apt-get install libc6-i386 libstdc++6:i386 zlib1g:i386) AND the bundled libcxa.so.1 from the 1.04b package is placed on the library path - but it then aborts with \"Sys_Error: Couldn't load mpdefault.cfg\" because it requires the retail game paks (assets0.pk3, assets1.pk3, assets2.pk3) which are only obtainable from the paid game. The official 2002 demo is single-player only (no multiplayer maps), so no freely-available server content exists. JK2MV/LacledesLAN images also require retail assets0/1/2/5.pk3. Unblocking requires a Steam account owning app 6030 (STEAM_ID 6030 + licensed steam login) or retail paks supplied out-of-band."
     },
     "volumes": {
         "~!/actions": "/actions",
