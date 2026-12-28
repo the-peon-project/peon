@@ -56,6 +56,11 @@ the game). PEON does not provision Steam credentials, so this recipe cannot
 complete on a credential-less host. The failure is deterministic and
 install-side — the Wine/engine stage was never reached.
 
+Re-verified 2026-12-28 (wave 6): anonymous `app_info_print 302550` succeeds
+(depot 302551 has a public manifest, ~29.9MB), but anonymous
+`app_update 302550 validate` still fails with `ERROR! Failed to install app
+'302550' (No subscription)`. Blocker confirmed current; recipe unchanged.
+
 **To unblock:** the operator would need to supply an authenticated Steam
 account for the install (e.g. `STEAM_USER`/`STEAM_PASSWORD` env on the
 container), plus licensed game content (cars/tracks), which is out of scope
