@@ -2,32 +2,25 @@
     "metadata": {
         "game_uid": "justcause2",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Just Cause 2.",
+        "version": "1.0.0",
+        "description": "A PEON Just Cause 2 (JC2-MP) multiplayer dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.justcause2",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["27015", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "261140",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "Just Cause 2 multiplayer dedicated server (JC2-MP community project; Steam app 261140 is a 'Tool' with freetodownload=1, so anonymous SteamCMD installs it - the paid game app 67280 returns no anonymous depots and is NOT what gets installed). VALIDATED WORKING 2026-12-28 wave-6 on the live PEON host: installs anonymously, binds UDP 27015 (it also opens 27016 = BindPort+1 internally), logs 'Server started up successfully', loads all default Lua modules, and answers a JC2-MP GameSpy-style query (FE FD 09 challenge, then FE FD 00 + challenge + FF FF FF 02) with hostname/maxplayers/numplayers/version - the protocol gamedig's jc2m module uses. Three recipe fixes were required: (1) server_start seeds config.lua from default_config.lua (the server aborts with 'Unable to locate config.lua' without it) and scripts/ from default_scripts/; (2) the bundled 32-bit steamclient.so carries an executable-stack PT_GNU_STACK header the host kernel refuses to map ('cannot enable executable stack as shared object requires: Invalid argument'), which made SteamGameServer_Init fail and the server abort - server_start clears the PF_X bit with perl (idempotent, same effect as execstack -c); (3) the port is UDP-only (no TCP listener), so the port group is 27015/udp. NOT a Games-for-Windows-Live vendor-backend case: JC2-MP is a community mod with a standalone dedicated server that serves without any vendor online service (SteamAPI_Init fails harmlessly at boot - the server runs and serves anyway; no GSLT needed for serving or querying). Launch: ./Jcmp-Server from the install dir. SERVER_NAME is the required user setting; on the deployed orc, env values are written verbatim into docker-compose, so no bare dollar references belong in plan.json environment values."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

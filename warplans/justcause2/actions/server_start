@@ -1,15 +1,67 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+# JC2-MP dedicated server (Steam app 261140, free 'Tool' - anonymous install).
+cd "$INSTALL_DIR" || { echo "[x] cannot cd to $INSTALL_DIR"; exit 1; }
+
+if [ ! -x ./Jcmp-Server ]; then
+    echo "[x] Jcmp-Server not found in $INSTALL_DIR - install may have failed."
+    exit 1
+fi
+
+# 1) The server aborts without config.lua ('Unable to locate config.lua').
+#    Seed it from the shipped default on first run, then point it at the
+#    PEON-assigned port and server name. (The -bindport CLI flag is ignored
+#    by this build; config.lua BindPort is authoritative.)
+if [ ! -f config.lua ]; then
+    echo "[i] Seeding config.lua from default_config.lua"
+    cp default_config.lua config.lua
+fi
+sed -i "s/^\([[:space:]]*BindPort[[:space:]]*\)=.*/\1= ${PORT},/" config.lua
+sed -i "s/^\([[:space:]]*Name[[:space:]]*\)=.*/\1= \"${SERVER_NAME}\",/" config.lua
+
+# 2) Lua modules load from scripts/ - ship the defaults on first run.
+if [ ! -d scripts ]; then
+    echo "[i] Seeding scripts/ from default_scripts/"
+    cp -r default_scripts scripts
+fi
+
+# 3) The bundled 32-bit steamclient.so carries an executable-stack
+#    (PT_GNU_STACK RWX) program header. The host kernel refuses to map it
+#    ("cannot enable executable stack as shared object requires: Invalid
+#    argument"), SteamGameServer_Init() then fails and the server aborts.
+#    Clear the PF_X bit on PT_GNU_STACK (idempotent; same effect as
+#    'execstack -c').
+if command -v perl >/dev/null 2>&1; then
+    perl -e '
+        my $f = $ARGV[0];
+        open(my $fh, "+<", $f) or die "open $f: $!";
+        binmode $fh;
+        local $/; my $d = <$fh>;
+        my ($phoff) = unpack("V", substr($d, 0x1c, 4));
+        my ($phes)  = unpack("v", substr($d, 0x2a, 2));
+        my ($phnum) = unpack("v", substr($d, 0x2c, 2));
+        my $PT_GNU_STACK = 0x6474e551;
+        my $n = 0;
+        for my $i (0 .. $phnum-1) {
+            my $off = $phoff + $i*$phes;
+            next unless unpack("V", substr($d, $off, 4)) == $PT_GNU_STACK;
+            my $fl = unpack("V", substr($d, $off+0x18, 4));
+            if ($fl & 1) {
+                substr($d, $off+0x18, 4) = pack("V", $fl & ~1);
+                $n++;
+            }
+        }
+        if ($n) { seek($fh,0,0); print $fh $d; truncate($fh, length $d); }
+        close $fh;
+        print STDERR "[i] steamclient.so: cleared exec-stack on $n segment(s)\n";
+    ' ./steamclient.so
+fi
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
-fi
-
-bash -lc "$STARTUP_COMMAND"
+echo "[i] Launching JC2-MP dedicated server on port $PORT (name: $SERVER_NAME)"
+exec ./Jcmp-Server
