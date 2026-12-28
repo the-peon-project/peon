@@ -17,7 +17,6 @@ explicit rollout stage.
 | Action: Source | `actionsource` | `working` | `/create actionsource` |
 | American Truck Simulator | `americantrucksimulator` | `working` | `/create americantrucksimulator` |
 | Ark | `ark` | `working` | `/create ark` |
-| ARK: Survival Evolved | `arksurvivalevolved` | `untested` | `/create arksurvivalevolved` |
 | ARMA 3 | `arma3` | `untested` | `/create arma3` |
 | Arma Reforger | `armareforger` | `working` | `/create armareforger` |
 | Assetto Corsa | `assettocorsa` | `untested` | `/create assettocorsa` |
