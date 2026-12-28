@@ -2,32 +2,28 @@
     "metadata": {
         "game_uid": "justcause3",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Just Cause 3.",
+        "version": "1.0.0",
+        "description": "Just Cause 3 Multiplayer (JC3:MP) dedicated server - Steam app 619960, a free 'Tool' (freetodownload=1) that anonymous SteamCMD installs with no license wall. Verified 2026-12-28 wave-6: 'Success! App 619960 fully installed' (linux depot 619962). The Server binary needs libatomic.so.1, absent from the base image - server_start fetches and unpacks it locally (no root). Serving proof: 'Server successfully started up, awaiting connects...' + 'Connected to Steam successfully' in logs.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.justcause3",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["4200", "udp"] },
+            { "QUERYPORT": ["4201", "udp"] },
+            { "HTTPPORT": ["4203", "tcp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "619960",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STARTUP_COMMAND": "./Server",
+        "NOTES": "Just Cause 3 Multiplayer dedicated server (JC3:MP community mod; Steam app 619960 'Just Cause 3: Multiplayer - Dedicated Server', type Tool, freetodownload=1 - anonymous install verified 2026-12-28; game app 225540 and free client mod 619910 are NOT needed server-side). Ports: 4200/udp game, 4201/udp Steam query, 4203/tcp client package downloads (steamPort 4202 is internal to steamclient). server_start writes config.json (name/ports) on first run only, fetches libatomic1 via apt-get download + dpkg-deb -x with apt list/cache redirected to /tmp (works as non-root uid 1000) and exports LD_LIBRARY_PATH. Ready lines: '[Server] [info] Server successfully started up, awaiting connects...' then '[Server] [info] Connected to Steam successfully'. The server is self-hosted (Steam networking only) - no vendor backend dependency. On the deployed orc, env values are written verbatim into docker-compose.yml, so dollar-pre-escape any dollar-references ($$); STARTUP_COMMAND here has none."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

@@ -2,32 +2,26 @@
     "metadata": {
         "game_uid": "hyperchargeunboxed",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for HYPERCHARGE: Unboxed.",
+        "version": "1.0.0",
+        "description": "A PEON HYPERCHARGE: Unboxed dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.hyperchargeunboxed",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1045940",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STARTUP_COMMAND": "./UnboxedServer.sh -log -port=$$PORT -stdout",
+        "NOTES": "HYPERCHARGE: Unboxed dedicated server (Steam app 1045940, a free 'Tool' with parent 523660; freetodownload=1 - anonymous SteamCMD login installs the FULL server; verified 2026-12-28 wave-6: 'Success! App 1045940 fully installed', Linux depot 1045942). Launch: ./UnboxedServer.sh -log -port=$$PORT -stdout from the install dir (UE 4.26 server; binary Unboxed/Binaries/Linux/UnboxedServer-Linux-Shipping). Ready lines: 'LogNet: GameNetDriver IpNetDriver listening on port <port>' then 'LogUnboxed: --------------[REGISTER SERVER]-------------' / 'UpdatedServerPresence: Address(...) InviteCode(...)'. The server registers presence with the game backend and is joinable by direct connect; there is NO separate A2S query port in UE4.26 (-queryport is ignored; only UDP <port> is bound). Game port default 7777/udp; on shared hosts re-base the runtime config.json port group if taken (server_start honors $PORT). STARTUP_COMMAND is overridable via env. On the deployed orc, env values are written verbatim into docker-compose.yml, so $$-pre-escape $-references (e.g. $$PORT) so compose reduces them to $ for the container shell."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }
