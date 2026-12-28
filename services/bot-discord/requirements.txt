@@ -1,6 +1,10 @@
 # PEON Bot - Discord runtime dependencies (pinned for reproducible builds).
-discord.py==2.5.2
-python-dotenv==1.1.1
+# Re-pinned 2026-12-28 from the PROVEN live 2.3.1 image freeze (python 3.14.8):
+# the previous pins (aiohttp 3.11.18, discord.py 2.5.2, ...) predate Python
+# 3.14 — aiohttp 3.11.18 has no cp314 wheels and cannot install on the
+# python:3.14-slim base. All versions below are proven in the running stack.
+discord.py==2.7.1
+python-dotenv==1.2.4
 requests==2.34.2
-aiohttp==3.11.18
-pytz==2025.2
+aiohttp==3.14.5
+pytz==2026.5

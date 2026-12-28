@@ -1,5 +1,11 @@
 # PEON UI - Changelog
 
+## 0.2.12 — 2026-12-28
+
+- Re-pinned runtime deps from the proven live 0.2.11 image freeze (python 3.14.8): aiohttp 3.14.5, fastapi 0.143.5, uvicorn 0.54.0, pydantic 2.14.1, email-validator 2.3.0, PyJWT 2.15.1, bcrypt 5.0.0, python-dotenv 1.2.4, python-multipart 0.0.32, websockets 17.2. The previous 2026-10-27 pins predate Python 3.14 — the compiled ones (aiohttp 3.11.18, bcrypt 4.3.0, websockets 15.0.1) have no cp314 wheels and cannot install on the python:3.14-slim base at all.
+- Rebuilt and redeployed on UAT (was 0.2.11, ~2 months stale). Full test suite 46/46 green in a stock python:3.14-slim container against a live backend. Note for running the suite: integration tests need REACT_APP_BACKEND_URL=http://localhost:8001, and PEON_LOGIN_RATE_LIMIT must be raised — the hardening rate limiter otherwise 429s the suite from a single IP.
+- NOTE: versions 0.2.2–0.2.11 were built and deployed outside this changelog (historical gap); 0.2.12 resumes it.
+
 ## 0.2.1
 
 - Friend-group multi-tenancy (Task 1): database schema migration.

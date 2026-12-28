@@ -1,16 +1,18 @@
-# PEON Dashboard backend — direct dependencies (runtime, pinned 2026-10-27).
-# Trimmed from a 123-line pip freeze that also carried unused tooling
-# (black, mypy, flake8, pytest, isort), LLM client SDKs (litellm, openai,
-# google-generativeai, huggingface), cloud (boto3), and native extras
-# (numpy, pandas, pillow, motor, pymongo, stripe) — none of which the
-# backend imports. All MIT / Apache-2.0 / BSD (PEON license-compliant).
-aiohttp==3.11.18
-fastapi==0.141.1
-uvicorn==0.53.0
-pydantic==2.13.5
-email-validator==2.2.0
-PyJWT==2.10.1
-bcrypt==4.3.0
-python-dotenv==1.1.1
-python-multipart==0.0.20
-websockets==15.0.1
+# PEON Dashboard backend — direct dependencies (runtime, re-pinned 2026-12-28).
+# Pinned from the pip freeze of the PROVEN live 0.2.11 image (python 3.14.8).
+# The previous 2026-10-27 pins (aiohttp 3.11.18, bcrypt 4.3.0, websockets
+# 15.0.1, fastapi 0.141.1, pydantic 2.13.5, ...) predate Python 3.14: the
+# compiled ones have NO cp314 wheels and cannot install on the
+# python:3.14-slim base at all. Every version below carries cp314 manylinux
+# wheels (verified against PyPI) and is proven in the running stack.
+# All MIT / Apache-2.0 / BSD (PEON license-compliant).
+aiohttp==3.14.5
+fastapi==0.143.5
+uvicorn==0.54.0
+pydantic==2.14.1
+email-validator==2.3.0
+PyJWT==2.15.1
+bcrypt==5.0.0
+python-dotenv==1.2.4
+python-multipart==0.0.32
+websockets==17.2
