@@ -3,7 +3,7 @@
         "game_uid": "callofdutyworldatwar",
         "warcamp": "default",
         "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Call of Duty: World at War.",
+        "description": "UNTESTED/FAILED scaffold for Call of Duty: World at War - no Steam dedicated-server tool app exists and the game app (10090) cannot be installed anonymously.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.callofdutyworldatwar",
         "image": "umlatt/steamcmd"
@@ -22,7 +22,7 @@
         "STEAM_ID": null,
         "SERVER_NAME": null,
         "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "NOTES": "FAILED - install-auth/license blocker (validated 2026-12-28, wave 6 probe). Call of Duty: World at War has NO Steam dedicated-server tool app (unlike MW3 app 42750 / BO3 app 545990); the only Steam app is the game itself, 10090 (paid, ~$19.99; anonymous app_info_print confirms type:game, no freetodownload flag, Windows-only depots 10091-10097, NO Linux depot). Anonymous steamcmd '+login anonymous +app_update 10090' returns \"ERROR! Failed to install app '10090' (No subscription)\" - verified empirically 2026-12-28. Community Linux DS routes (codwaw_lnxded / LinuxGSM codwawserver / docker-codwaw, UDP 28960) still require the game paks (iw_*.iwd + localized_*.iwd) copied from an owned/installed copy of app 10090, which needs a licensed Steam account - credentials/ownership are out of scope for PEON. Same class as callofduty2 (2630) and callofduty4 (7940): license wall, not fixable anonymously. Recipe left as untested scaffold with this failure documented. Canonical game port is 28960/udp (CoD family default); scaffold placeholder 27015 left as-is."
     },
     "volumes": {
         "~!/actions": "/actions",
