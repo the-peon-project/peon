@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "chivalrymedievalwarfare",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Chivalry: Medieval Warfare.",
+        "version": "1.0.0",
+        "description": "A PEON Chivalry: Medieval Warfare dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.chivalrymedievalwarfare",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7780", "udp"] },
+            { "PORT_2": ["27080", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "220070",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "AOCTO-Battlegrounds_v3_P",
+        "NOTES": "Chivalry: Medieval Warfare dedicated server (Steam app 220070, a free 'Tool' with freetodownload=1; parent game is paid app 219640). Anonymous SteamCMD login installs the FULL Linux server from app 220070 (depots: Binaries/Linux/UDKGameServer-Linux, ~1.3 GB). IMPORTANT quirks (validated via the LANCommander container + this recipe): (1) the depot does NOT ship steam_appid.txt - server_start writes '219640' into Binaries/Linux/steam_appid.txt on every start; without it the server never opens the query port. (2) The launch URL must include ?steamsockets or only the game port opens. (3) The server must run from Binaries/Linux with that dir's lib/ on LD_LIBRARY_PATH. (4) The server reads its config from ~/.local/share/TornBanner/Chivalry/UDKGame/Config/PCServer-UDKGame.ini, not the install dir - server_start writes ServerName there from the SERVER_NAME env. (5) '[S_API FAIL] SteamAPI_Init() failed' lines in the log are NORMAL for a dedicated server (it uses the Steam server API via steam_appid.txt, not a client session) - do not treat them as a startup failure. (6) The server prints almost nothing to console; proof of serving is an A2S_INFO reply on the query port (PORT_2) or the 'Starting: UDKGameServer-Linux' log line - first map load takes ~1 minute and the query port opens ~20s after the Starting line. Map prefix selects mode: AOCTO- (Team Objective), AOCTD- (TDM), AOCLTS- (LTS), AOCFFA- (FFA), AOCKOTH- (Koth), AOCDuel-, AOCCTF-. Ports: game default is 7777/udp + query 27015/udp (server-browser/A2S); this recipe re-bases to 7780/udp + 27080/udp because the deployed orc's port-group picker is a no-op stub and 7777/27015 were taken on the validation host - server_start honors $PORT/$PORT_2 so re-basing again is trivial. On the deployed orc, env values are written verbatim into docker-compose.yml, so do NOT put bare $VAR references in plan.json environment values; server_start honors $PORT/$PORT_2/$MAP/$SERVER_NAME from the shell env. STARTUP_COMMAND is an optional full-command override; leave unset for the built-in launch."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }
