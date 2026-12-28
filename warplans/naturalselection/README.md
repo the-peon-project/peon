@@ -1,16 +1,22 @@
 # Natural Selection
 
-This is an **untested** PEON warplan scaffold for Natural Selection.
+PEON warplan for Natural Selection (NS1, GoldSrc mod).
 
 ## Stage
 
-- `untested`
+- `working` (validated 2026-12-28 via `naturalselection.w6` deploy)
 
-## Required before promotion to working
+## Validation evidence
 
-1. Set dedicated server app id (`STEAM_ID`).
-2. Set startup command (`STARTUP_COMMAND`).
-3. Validate ports, persistence volumes, and health checks.
+- App id 90 (HLDS engine) installs anonymously; the `ns` gamedir comes from
+  the LinuxGSM dedicated-server archive fetched by `init_custom` (md5-verified).
+- Server started clean: `Connection to Steam servers successful.` /
+  `VAC secure mode is activated.` in logs.
+- A2S_INFO query reply on the game UDP port:
+  `Natural Selection v3.2`, map `ns_eclipse`, folder `ns`, `NS v3.2.0`.
+- Note: `couldn't exec maps/ns_eclipse_load.cfg` is benign (map loads fine;
+  the load-cfg file simply does not ship with the mod archive).
+- No recipe changes were required; recipe worked as written on first attempt.
 
 ## Paths
 
