@@ -11,7 +11,7 @@ dedicated server (Steam app 740, the legacy CS:GO dedicated-server tool).
 ## Notes
 
 - App 730 now installs CS2 — this recipe intentionally uses app 740. See the
-  `csgo` / `cs2` plans for the CS2-era recipes.
+  `cs2` plan for the CS2-era recipe.
 - The app 740 install ships a stale 32-bit `bin/libgcc_s.so.1` that lacks
   `GCC_7.0.0`; `actions/server_start` moves it aside when the system 32-bit
   libgcc provides the required version, otherwise srcds crash-loops with

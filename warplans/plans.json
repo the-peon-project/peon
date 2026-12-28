@@ -5,11 +5,6 @@
         "plan_url": "https://github.com/the-peon-project/peon/tree/main/warplans/ark"
     },
     {
-        "title": "Counterstrike Global Offensive (CS:GO)",
-        "game_uid": "csgo",
-        "plan_url": "https://github.com/the-peon-project/peon/tree/main/warplans/csgo"
-    },
-    {
         "title": "Counter Strike 2",
         "game_uid": "cs2",
         "plan_url": "https://github.com/the-peon-project/peon/tree/main/warplans/cs2"
@@ -148,11 +143,6 @@
         "title": "The Isle",
         "game_uid": "theisle",
         "plan_url": "https://github.com/the-peon-project/peon/tree/main/warplans/theisle"
-    },
-    {
-        "title": "ARK: Survival Evolved",
-        "game_uid": "arksurvivalevolved",
-        "plan_url": "https://github.com/the-peon-project/peon/tree/main/warplans/arksurvivalevolved"
     },
     {
         "title": "ARMA 3",
