@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "left4dead",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Left 4 Dead.",
+        "version": "1.0.0",
+        "description": "A PEON Left 4 Dead dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.left4dead",
         "image": "umlatt/steamcmd"
@@ -19,15 +19,17 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "222840",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "l4d_hospital01_apartment",
+        "MAXPLAYERS": "8",
+        "STARTUP_COMMAND": "./srcds_run -game left4dead -console -toconsole +sv_lan 1 +maxplayers $$MAXPLAYERS +map $$MAP -port $$PORT",
+        "NOTES": "Left 4 Dead Dedicated Server = Steam app 222840 (Tool, parent 500, freetodownload=1, oslist windows,linux; Linux depot 222843; main depot 222841 ~8.6 GB). Anonymous SteamCMD install works via the image's +@sSteamCmdForcePlatformType linux (plain app_update on Linux first fails 'Missing configuration' because the app only declares a Windows launch config). 32-bit (i386) srcds: init_custom installs the i386 runtime libs and links steamclient.so into .steam/sdk32 (same approach as dayofdefeatsource). Launches ./srcds_run -game left4dead from the install dir; game files and cfg persist in left4dead/ (user volume). Default map l4d_hospital01_apartment (No Mercy c1m1). Game port 27015 tcp/udp. VALIDATION RESULT (2026-12-28, wave 7): WORKING. Full deploy as left4dead.w7: 'Success! App 222840 fully installed', '#Game.dll loaded for \"L4D - Co-op - Normal\"', 'Network: IP 172.31.0.2, mode MP, dedicated Yes, ports 27015 SV / 0 CL', 'Host_NewGame on map l4d_hospital01_apartment', and A2S_INFO on UDP 27015 replied: name/map 'l4d_hospital01_apartment', game 'L4D - Co-op - Normal'. The wave-6 'license wall (app 500 No subscription)' classification was WRONG — it probed the game app, not the free DS tool. Players need their own licensed copy of L4D1 to join; the server itself installs and serves anonymously."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
         "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/user": "/home/steam/steamcmd/data/left4dead"
     }
 }

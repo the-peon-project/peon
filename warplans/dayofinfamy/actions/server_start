@@ -19,16 +19,23 @@ if [ -f "./srcds_run" ]; then
     chmod +x ./srcds_run
 fi
 
-# The DOI engine is 32-bit and looks for steamclient.so under .steam/sdk32;
-# the install dir ships a 32-bit copy at its root. Link it (idempotent) so
+# The DOI engine is 32-bit and looks for steamclient.so under .steam/sdk32
+# (relative to the install dir / cwd). Link a usable 32-bit copy (idempotent) so
 # SteamAPI_Init can locate it. Ref: counterstrikesource/dayofdefeatsource.
 mkdir -p "$INSTALL_DIR/.steam/sdk32"
-for candidate in "$INSTALL_DIR/bin/steamclient.so" "$INSTALL_DIR/steamclient.so"; do
-    if [ -f "$candidate" ] && [ ! -e "$INSTALL_DIR/.steam/sdk32/steamclient.so" ]; then
-        ln -s "$candidate" "$INSTALL_DIR/.steam/sdk32/steamclient.so"
-        break
-    fi
-done
+if [ ! -e "$INSTALL_DIR/.steam/sdk32/steamclient.so" ]; then
+    # wave-7: the DS tool ships a 32-bit steamclient.so at the install root;
+    # fall back to the umlatt/steamcmd image runtime copies if it is ever absent.
+    for candidate in "$INSTALL_DIR/bin/steamclient.so" "$INSTALL_DIR/steamclient.so" \
+                     "/home/steam/steamcmd/linux32/steamclient.so" \
+                     "/home/steam/.steam/sdk32/steamclient.so"; do
+        if [ -f "$candidate" ]; then
+            ln -s "$candidate" "$INSTALL_DIR/.steam/sdk32/steamclient.so"
+            echo "[i] Linked steamclient.so from $candidate"
+            break
+        fi
+    done
+fi
 
 # Minimal server.cfg: hostname + logging. srcds execs doi/cfg/server.cfg
 # automatically on startup and on every map change; a +hostname launch arg

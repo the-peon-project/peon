@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "insurgency",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Insurgency.",
+        "version": "1.0.0",
+        "description": "A PEON Insurgency (2013/2014 original) dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.insurgency",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,21 @@
         [
             {
                 "PORT": [
-                    "27015",
+                    "27045",
                     "tcp/udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "237410",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "embassy",
+        "NOTES": "Insurgency (2013 original, NOT Sandstorm) dedicated server. Steam app 237410 is a free 'Tool' (app_info_print: type=Tool, freetodownload=1, oslist windows/macos/linux, public buildid 20000984); anonymous SteamCMD login installs the FULL Linux server (~9.4GB depot 237411, 42 maps) - the same free-DS-tool pattern as the sibling insurgencysandstorm (581330). The retail GAME app is 222880 (paid); only the DS tool 237410 is used. Install verified 2026-12-28 wave-7: anonymous app_update 237410 installs srcds_run + insurgency/ game dir. Launch: srcds_run -game insurgency -strictportbind -ip 0.0.0.0 -port $$PORT +sv_lan 1 +map $$MAP -maxplayers 16 -norestart. NOTE: srcds_run ships with CRLF line endings so its '#!/bin/sh' shebang fails to exec - server_start normalizes it with sed before launching. srcds_linux is 32-bit (i386) but the umlatt/steamcmd image already carries the /lib32 runtime, so no extra i386 libs are needed. sv_lan 1 runs the server in anonymous LAN mode (no GSLT required; the game's own Steamworks wrapper prints benign '[S_API FAIL] SteamAPI_Init()' lines). Port re-based 27015->27045 (27015 held by another server on this host); server_start honors $$PORT/$$MAP. STARTUP_COMMAND is an optional full-command override; leave unset for the built-in launch."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

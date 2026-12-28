@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### Server ${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port

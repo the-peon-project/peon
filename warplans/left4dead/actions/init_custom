@@ -1,0 +1,40 @@
+#!/bin/bash
+# Left 4 Dead Dedicated Server (app 222840) is a 32-bit (i386) Source engine
+# server (same generation as DoD:S / CS:S). The umlatt/steamcmd base image only
+# carries the i386 runtime bits steamcmd itself needs, so install the libraries
+# the game module links against before first start. Runs as root via the
+# entrypoint's `su -c`. Ref: warplans/dayofdefeatsource/actions/init_custom.
+set -e
+
+echo "[i] left4dead init_custom: installing i386 runtime libraries"
+
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends \
+    libc6:i386 \
+    libstdc++6:i386 \
+    lib32gcc-s1 \
+    libcurl3t64-gnutls:i386 \
+    libtcmalloc-minimal4t64:i386 \
+    libncurses6:i386 \
+    libtinfo6:i386 \
+    libsdl2-2.0-0:i386
+
+# The server console wants the ncurses5/tinfo5 sonames; Debian trixie only
+# ships v6. Symlink v6 -> v5 (same trick as the dystopia recipe).
+for lib in tinfo ncurses; do
+    if [ ! -e "/usr/lib/i386-linux-gnu/lib${lib}.so.5" ] && [ -e "/usr/lib/i386-linux-gnu/lib${lib}.so.6" ]; then
+        ln -s "/usr/lib/i386-linux-gnu/lib${lib}.so.6" "/usr/lib/i386-linux-gnu/lib${lib}.so.5"
+    fi
+done
+ldconfig
+
+# srcds_run errors out if steamclient.so is not visible under .steam/sdk32.
+# Link the one shipped in the install dir's bin/ when present.
+INSTALL_DIR="${INSTALL_DIR:-/home/steam/steamcmd/data}"
+mkdir -p "$INSTALL_DIR/.steam/sdk32"
+if [ -f "$INSTALL_DIR/bin/steamclient.so" ] && [ ! -e "$INSTALL_DIR/.steam/sdk32/steamclient.so" ]; then
+    ln -s "$INSTALL_DIR/bin/steamclient.so" "$INSTALL_DIR/.steam/sdk32/steamclient.so"
+fi
+
+echo "[i] left4dead init_custom: i386 libraries ready"

@@ -2,7 +2,7 @@
     "metadata": {
         "game_uid": "nomoreroominhell",
         "warcamp": "default",
-        "version": "0.2.0",
+        "version": "1.0.0",
         "description": "No More Room in Hell dedicated server - free zombie co-op FPS on the Source engine (app 317670 DS tool).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.nomoreroominhell",
@@ -24,7 +24,7 @@
         "MAX_PLAYERS": "8",
         "MAP": "nmo_broadway",
         "STARTUP_COMMAND": "./srcds_run -game nmrih -console -toconsole +sv_lan 1 +maxplayers $$MAX_PLAYERS +map $$MAP +hostname \"$$SERVER_NAME\" -port $$PORT",
-        "NOTES": "No More Room in Hell Dedicated Server (Steam app 317670, free Tool; base game app 224260 free-to-play, gamedir nmrih). Anonymous SteamCMD download works (6GB, no license wall). VALIDATION RESULT (2026-12-28, wave 6): BLOCKED at engine start - identical signature to the dayofdefeatsource failure class. Install, srcds_run launch, and UDP bind all succeed (Network: ... ports 27015 SV / 27005 CL; 'Initializing Steam libraries for LAN server'), but the engine then stalls: log file stays 0 bytes, no map load, no A2S reply (both 0x54 'TSource Engine Query' and 0x56 'V' variants), process idle in nanosleep retry loop for 25+ minutes across first run, restart, and a proxy-free manual test. '[S_API FAIL] Tried to access Steam interface SteamUtils010/SteamNetworkingUtils004 before SteamAPI_Init succeeded' precedes the stall. Not a license wall (free title, anonymous download fine) and not i386 (64-bit srcds_linux runs). Suspected anonymous-Steam-auth stall in the game module's Steam library init; do not re-wave without a fix (e.g. GSLT provision path or engine flag) - the 6GB download makes retries expensive. Launch command, cfg generation, and volumes are otherwise correct. Game port 27015 tcp/udp (A2S + game traffic)."
+        "NOTES": "No More Room in Hell Dedicated Server (Steam app 317670, free Tool; base game app 224260 free-to-play, gamedir nmrih). Anonymous SteamCMD download works (6GB, no license wall). VALIDATION RESULT (2026-12-28, wave 7 re-examination): WORKING - serves anonymously with +sv_lan 1, NO GSLT required. The wave-6 'runtime Steam-auth stall' classification was RETRACTED: the engine is simply SLOW to finish startup after the 'Initializing Steam libraries for LAN server' / '[S_API FAIL] SteamUtils010/SteamNetworkingUtils004' lines (those S_API FAIL lines are BENIGN); the 0-byte log file and the main thread sitting in hrtimer_nanosleep are NORMAL for this engine while it loads, NOT a stall. Poll patiently (several minutes) before judging. Proof (2026-12-28): full A2S_INFO challenge-reply on UDP 27015 - proto=17 name='W7 NMRiH Test' map='nmo_broadway' folder='nmrih' game='NMRiH: Classic' version 1.1.5.0 players=0/8; strace also captured a 132-byte A2S_INFO sendto to an external querier. CAVEAT: sv_lan 1 is LAN mode - exposing to the public internet properly would want a Steam login token (GSLT), but anonymous LAN serving + A2S is proven. Game port 27015 tcp/udp (A2S + game traffic). Launch command, cfg generation, and volumes are correct."
     },
     "volumes": {
         "~!/actions": "/actions",

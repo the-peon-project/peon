@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
 
+# Normalize SERVER_NAME: the plan default is null, and the orchestrator may
+# render an unset value as the literal string "None".
+if [ -z "$SERVER_NAME" ] || [ "$SERVER_NAME" = "None" ]; then
+    SERVER_NAME="BlackMesaDeathmatch"
+fi
+export SERVER_NAME
+
 echo "###### Black Mesa: Deathmatch Server: ${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
