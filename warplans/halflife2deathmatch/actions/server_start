@@ -52,6 +52,18 @@ if [ ! -d hl2mp ]; then
 fi
 
 echo "[i] Starting Half-Life 2: Deathmatch server (game: hl2mp)..."
+# Guard: HL2:DM ships ONLY dm_* maps (dm_lockdown, dm_overwatch, dm_powerhouse,
+# dm_resistance, dm_runoff, dm_steamlab, dm_underpass, halls3). A MAP value with
+# no matching .bsp makes the 2004-era engine loop forever on map searches
+# (openat de_dust.bsp ENOENT across every search path) and never enter the game
+# loop - the server binds its sockets, prints nothing further, and answers no
+# A2S queries. Fall back to dm_lockdown instead of stalling.
+GAME_MAP="${MAP:-dm_lockdown}"
+if [ ! -f "hl2mp/maps/${GAME_MAP}.bsp" ] && [ ! -f "hl2/maps/${GAME_MAP}.bsp" ]; then
+    echo "[w] MAP '${GAME_MAP}' not found in hl2mp/hl2 maps - falling back to dm_lockdown"
+    GAME_MAP="dm_lockdown"
+fi
+export GAME_MAP
 # sv_lan 1: HL2DM is VAC-secure; without a GSLT a secure server stalls at
 # 'Initializing Steam libraries for secure Internet server' and never serves.
 #
@@ -73,5 +85,5 @@ echo "[i] Launcher: $LAUNCHER"
     -port "$PORT" \
     +sv_lan 1 \
     +maxplayers "${MAX_PLAYERS:-16}" \
-    +map "${MAP:-de_dust}" \
+    +map "${GAME_MAP}" \
     +exec server.cfg
