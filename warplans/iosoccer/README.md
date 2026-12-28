@@ -5,9 +5,12 @@ Tool; the client game is app 673560).
 
 ## Stage
 
-- `untested` — recipe completed 2026-12-26, but validation found the current
-  public-branch engine build hangs at Steam-library init and never serves
-  (see plan.json NOTES). Serving would need a GSLT or an older engine branch.
+- `working` — re-confirmed 2026-12-28 (wave 7): installs anonymously and
+  SERVES. A2S challenge-resend INFO reply: `IOSoccer Dedicated Server`,
+  map `8v8_vienna`, folder `iosoccer`. The earlier 2026-12-26 "hangs at
+  Steam-library init" verdict was a false negative from probing too soon;
+  allow ~4-5 min after `Initializing Steam libraries for LAN server`.
+  No license wall (app 673990 is a free Tool, `freetodownload=1`).
 
 ## How it works
 
