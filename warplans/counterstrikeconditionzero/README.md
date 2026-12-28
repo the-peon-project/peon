@@ -4,7 +4,7 @@ This is an **untested** PEON warplan scaffold for Counter-Strike: Condition Zero
 
 ## Stage
 
-- `untested`
+- `working` (verified 2026-12-28, wave 6: anonymous app-90 install + czero repair loop + hlds_run -game czero; A2S challenge/A2S_INFO replies confirmed on a live deploy)
 
 ## Required before promotion to working
 
