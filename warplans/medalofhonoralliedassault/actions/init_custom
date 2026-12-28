@@ -1,0 +1,74 @@
+#!/bin/bash
+# Medal of Honor: Allied Assault first-run setup (non-Steam install).
+#
+# MOHAA (2002) has no Steam app id: the Linux dedicated server ships as the
+# LinuxGSM-hosted Reborn Patch package (mohaa-1.12-rc3.5.1-linux-i386,
+# ~2.7 GB). This script fetches it, adds the legacy i386 runtime libraries
+# the 2004-era 32-bit binary needs, provides the libstdc++.so.5 soname
+# (Debian only ships libstdc++.so.6), and marks the install complete so the
+# entrypoint skips the Steam steps.
+# Pattern: battlefield1942 (non-Steam install). Runs as root via the
+# entrypoint's `su -c` on first container start only.
+set -e
+
+MOHAA_URL="https://linuxgsm.download/MedalofHonorAlliedAssault/mohaa-1.12-rc3.5.1-linux-i386-linuxgsm-20261102.tar.xz"
+LIBSTDCXX5_URL="https://linuxgsm.download/libraries/libstdc++5-i386-3.3.6-34.tar.xz"
+
+SRV_DIR="$INSTALL_DIR/mohaa"
+
+echo " [i] MOHAA CUSTOM INIT"
+
+# tar -xJf needs the xz binary, which the base image does not carry.
+if ! command -v xz >/dev/null 2>&1; then
+    echo " [i] Installing xz-utils..."
+    apt-get update -qq
+    apt-get install -y -qq --no-install-recommends xz-utils
+fi
+
+# The server binary is a 32-bit (i386) ELF (Q3A 1.11 engine, 2004). The base
+# image only carries the i386 bits steamcmd itself needs; add the C runtime
+# and the GCC support library the binary links against (ldd: libdl, libm,
+# libc from libc6:i386; libgcc_s from libgcc-s1:i386). libstdc++.so.5 comes
+# from the library package below, not from apt.
+if [ ! -e /lib/i386-linux-gnu/libgcc_s.so.1 ]; then
+    echo " [i] Installing i386 runtime libraries..."
+    dpkg --add-architecture i386
+    apt-get update -qq
+    apt-get install -y -qq --no-install-recommends \
+        libc6:i386 \
+        libgcc-s1:i386
+    ldconfig
+fi
+
+# Idempotent: skip download when the server binary is already in place.
+if [ ! -f "$SRV_DIR/mohaa_lnxded" ]; then
+    mkdir -p "$SRV_DIR"
+    # Keep the ~2.7 GB tarball on the bind-mounted data volume, not in the
+    # container's writable layer (mktemp -d would use /tmp inside it).
+    TMP_DL="$INSTALL_DIR/.tmp-dl"
+    mkdir -p "$TMP_DL"
+    echo " [i] Downloading Medal of Honor: Allied Assault dedicated server (~2.7 GB)..."
+    curl -fSL --retry 3 -o "$TMP_DL/mohaa.tar.xz" "$MOHAA_URL"
+    echo " [i] Downloading libstdc++5 (i386)..."
+    curl -fSL --retry 3 -o "$TMP_DL/libstdc++5.tar.xz" "$LIBSTDCXX5_URL"
+    echo " [i] Extracting server files..."
+    # The MOHAA tarball is flat (no top-level directory); the library
+    # tarball is flat too (libstdc++.so.5 -> libstdc++.so.5.0.7).
+    tar -xJf "$TMP_DL/mohaa.tar.xz" -C "$SRV_DIR"
+    tar -xJf "$TMP_DL/libstdc++5.tar.xz" -C "$SRV_DIR"
+    rm -rf "$TMP_DL"
+fi
+
+# A stale temp dir from an interrupted first run must not mask the install.
+rm -rf "$INSTALL_DIR/.tmp-dl" 2>/dev/null || true
+
+chmod +x "$SRV_DIR/mohaa_lnxded" "$SRV_DIR/spearhead_lnxded" "$SRV_DIR/mohaa_lnx" 2>/dev/null || true
+
+# The engine must run as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$INSTALL_DIR"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (MOHAA has no Steam app id).
+touch /actions/.update
+
+echo " [i] Medal of Honor: Allied Assault custom init complete."

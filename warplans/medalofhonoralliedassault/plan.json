@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "medalofhonoralliedassault",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Medal of Honor: Allied Assault.",
+        "version": "0.2.0",
+        "description": "Medal of Honor: Allied Assault dedicated server (Reborn Patch 1.12, non-Steam install).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.medalofhonoralliedassault",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,21 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "12203",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "MAP": "dm/mohdm1",
+        "NOTES": "MOHAA (2002, Activision) has NO Steam app id - the dedicated server ships as the LinuxGSM-hosted Reborn Patch package (mohaa-1.12-rc3.5.1-linux-i386). init_custom downloads the tarball plus the libstdc++5-i386 library package into the data volume, installs the i386 runtime libs the 2004-era 32-bit binary needs, then touches /actions/.update so the Steam install steps are skipped (battlefield1942 pattern). server_start launches ./mohaa_lnxded from the server tree with LD_LIBRARY_PATH pointing at the bundled libstdc++.so.5. Game port 12203/udp (default net_port). Serving proof is the engine ready-log line '------ Server Initialization Complete ------'; the retail engine answers malformed UDP with an OOB disconnect packet but does not answer Q3-style OOB getstatus queries, and the Reborn GameSpy query port does not reliably bind, so do not gate on a query reply. All server state lives inside the server tree in the data volume."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

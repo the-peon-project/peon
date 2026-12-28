@@ -1,15 +1,37 @@
 #!/bin/bash
+# Medal of Honor: Allied Assault dedicated server launch
+# (Reborn Patch 1.12 Linux, non-Steam install).
+#
+# The engine is a 32-bit (i386) ELF from 2004. It links libstdc++.so.5
+# (GCC 3.3 era), which Debian no longer ships; the server tree carries it
+# beside the executable, so LD_LIBRARY_PATH must point there. init_custom
+# (first run only) installed the game files and the i386 runtime libs.
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+SRV_DIR="$INSTALL_DIR/mohaa"
+
+if [ ! -f "$SRV_DIR/mohaa_lnxded" ]; then
+    echo "[x] MOHAA server binary not found at $SRV_DIR/mohaa_lnxded - first-run init_custom should have installed it."
+    exit 1
+fi
+
+cd "$SRV_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
-fi
+# libstdc++.so.5 ships in the server tree (libstdc++5-i386 library package).
+export LD_LIBRARY_PATH="$SRV_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-bash -lc "$STARTUP_COMMAND"
+# dedicated 2 = internet server; net_ip 0.0.0.0 binds all container
+# interfaces. The engine logs '------ Server Initialization Complete ------'
+# once the map is loaded and it is ready to serve.
+exec ./mohaa_lnxded \
+    +set dedicated 2 \
+    +set net_ip 0.0.0.0 \
+    +set net_port "${PORT}" \
+    +set sv_hostname "${SERVER_NAME}" \
+    +set sv_maxclients "${MAX_PLAYERS:-16}" \
+    +map "${MAP:-dm/mohdm1}"
