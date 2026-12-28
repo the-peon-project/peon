@@ -1,15 +1,41 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
+echo "###### Server ${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
+JAVA="$INSTALL_DIR/jre/bin/java"
+if [ ! -x "$JAVA" ]; then
+    echo "[x] JRE not found at $JAVA - first-run init_custom should have installed it."
+    exit 1
+fi
+if [ ! -s "$INSTALL_DIR/server.jar" ]; then
+    echo "[x] server.jar not found in $INSTALL_DIR - first-run init_custom should have downloaded it."
     exit 1
 fi
 
-bash -lc "$STARTUP_COMMAND"
+# EULA: the dedicated server refuses to run unless eula.txt says true.
+# Deploying with EULA=true means agreeing to https://www.minecraft.net/eula
+echo "eula=${EULA:-true}" > eula.txt
+
+# Bind the PEON-assigned port (the orc maps host:port 1:1, so the server must
+# listen on $PORT). Preserve any other settings the server/user has in
+# server.properties; only manage the keys we own.
+PROPS="server.properties"
+[ -f "$PROPS" ] || : > "$PROPS"
+set_prop() {
+    local key="$1" val="$2"
+    if grep -q "^${key}=" "$PROPS"; then
+        sed -i "s|^${key}=.*|${key}=${val}|" "$PROPS"
+    else
+        echo "${key}=${val}" >> "$PROPS"
+    fi
+}
+set_prop server-port "$PORT"
+set_prop max-players "${MAX_PLAYERS:-20}"
+
+# World saves, logs and server.properties persist in the data dir (data volume).
+exec "$JAVA" -Xms"${MIN_RAM:-1G}" -Xmx"${MAX_RAM:-2G}" -jar server.jar nogui

@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "minecraftjavaedition",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Minecraft: Java Edition.",
+        "version": "1.0.0",
+        "description": "A Minecraft: Java Edition dedicated server for PEON. Not distributed via Steam: the server jar is fetched from Mojang's version manifest at first run and a matching Temurin JRE is installed into the data volume. Deploying with EULA=true means you agree to the Mojang EULA (https://www.minecraft.net/eula).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.minecraftjavaedition",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,24 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "25565",
+                    "tcp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MC_VERSION": "latest",
+        "EULA": "true",
+        "MAX_PLAYERS": "20",
+        "MIN_RAM": "1G",
+        "MAX_RAM": "2G",
+        "NOTES": "Completed 2026-12-28: validated end-to-end. Minecraft Java Edition is NOT on Steam (no app id exists), so STEAM_ID is intentionally absent and 01_steam/02_game_server are skipped: actions/init_custom resolves the server jar from Mojang's version manifest (MC_VERSION=latest or a pinned version id), downloads it into the data dir, installs a matching Temurin JRE (javaVersion.majorVersion from the version json) into the data dir, and touches /actions/.update. Port 25565/tcp is the Java Edition server port. World saves, server.jar, the JRE and server.properties persist in the data volume."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

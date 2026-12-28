@@ -1,0 +1,87 @@
+#!/bin/bash
+# Minecraft: Java Edition first-run setup.
+#
+# Minecraft Java Edition is NOT distributed via Steam (no app id exists), so
+# the stock 01_steam/02_game_server steps cannot install it. This script
+# fetches everything directly instead and marks the install complete so the
+# entrypoint skips the Steam steps:
+#   1. The dedicated server jar from Mojang's version manifest
+#      (piston-meta.mojang.com) - MC_VERSION=latest resolves the newest
+#      release, or set MC_VERSION to a pinned version id (e.g. 26.4.1).
+#   2. A matching Temurin JRE (Adoptium API) for the javaVersion.majorVersion
+#      the version json declares, installed into the data dir so it persists.
+set -e
+
+MC_DIR="$INSTALL_DIR"
+MANIFEST_URL="https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
+WANT="${MC_VERSION:-latest}"
+
+echo " [i] MINECRAFT JAVA EDITION CUSTOM INIT"
+
+# Idempotent: skip downloads when the server jar and JRE are already in place.
+if [ -s "$MC_DIR/server.jar" ] && [ -x "$MC_DIR/jre/bin/java" ]; then
+    echo " [i] Minecraft server files already present, skipping download."
+else
+    mkdir -p "$MC_DIR"
+
+    echo " [i] Resolving Minecraft version [$WANT] from Mojang manifest..."
+    curl -fsSL --retry 3 --max-time 60 "$MANIFEST_URL" -o /tmp/mc_manifest.json
+    # The image has no jq/python: normalize whitespace, then grep/sed.
+    FLAT=$(tr -d ' \n' < /tmp/mc_manifest.json)
+    if [ "$WANT" = "latest" ]; then
+        REL=$(printf '%s' "$FLAT" | grep -o '"latest":{"release":"[^"]*"' | sed 's/.*"release":"\([^"]*\)"/\1/')
+    else
+        REL="$WANT"
+    fi
+    if [ -z "$REL" ]; then
+        echo " [x] Could not resolve Minecraft version from manifest."
+        exit 1
+    fi
+    VERURL=$(printf '%s' "$FLAT" | grep -o "{\"id\":\"$REL\",\"type\":\"[^\"]*\",\"url\":\"[^\"]*\"" | sed 's/.*"url":"\([^"]*\)".*/\1/')
+    if [ -z "$VERURL" ]; then
+        echo " [x] Version [$REL] not found in manifest (check MC_VERSION)."
+        exit 1
+    fi
+    echo " [i] Resolved version [$REL]: $VERURL"
+
+    curl -fsSL --retry 3 --max-time 60 "$VERURL" -o /tmp/mc_version.json
+    FLATV=$(tr -d ' \n' < /tmp/mc_version.json)
+    JARURL=$(printf '%s' "$FLATV" | grep -o '"server":{"sha1":"[^"]*","size":[0-9]*,"url":"[^"]*"' | sed 's/.*"url":"\([^"]*\)".*/\1/')
+    JAVAMAJ=$(printf '%s' "$FLATV" | grep -o '"majorVersion":[0-9]*' | head -1 | sed 's/.*://')
+    if [ -z "$JARURL" ]; then
+        echo " [x] Could not parse server jar URL from version json."
+        exit 1
+    fi
+    echo " [i] Downloading server.jar [$JARURL]..."
+    curl -fsSL --retry 3 --max-time 600 -o "$MC_DIR/server.jar" "$JARURL"
+    echo " [i] Verifying jar size..."
+    JARSIZE=$(stat -c %s "$MC_DIR/server.jar")
+    if [ "$JARSIZE" -lt 1000000 ]; then
+        echo " [x] server.jar download looks truncated ($JARSIZE bytes)."
+        exit 1
+    fi
+
+    # Install a matching Temurin JRE into the data dir (persists across restarts).
+    if [ ! -x "$MC_DIR/jre/bin/java" ]; then
+        JAVAMAJ="${JAVAMAJ:-21}"
+        echo " [i] Downloading Temurin JRE $JAVAMAJ (Adoptium)..."
+        curl -fsSL --retry 3 --max-time 600 \
+            -o /tmp/mc_jre.tar.gz \
+            "https://api.adoptium.net/v3/binary/latest/${JAVAMAJ}/ga/linux/x64/jre/hotspot/normal/eclipse"
+        mkdir -p "$MC_DIR/jre"
+        tar xzf /tmp/mc_jre.tar.gz -C "$MC_DIR/jre" --strip-components=1
+        rm -f /tmp/mc_jre.tar.gz
+    fi
+
+    echo " [i] Recording resolved version [$REL]..."
+    echo "$REL" > "$MC_DIR/.peon_mc_version"
+fi
+
+# The server runs as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$MC_DIR"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (Minecraft Java Edition has no Steam app id).
+touch /actions/.update
+
+echo " [i] Minecraft Java Edition custom init complete."
