@@ -1,15 +1,39 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED SCAFFOLD]"
+echo "###### Server ${SERVER_NAME} [STARTING]"
 cd "$INSTALL_DIR" || exit 1
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+# The Isle Dedicated Server (app 412680): the DEFAULT Steam branch downloads
+# 0 bytes; the real Evrima server content lives on the 'evrima' beta branch.
+# The image's 02_game_server step cannot pass -beta, so re-run steamcmd here
+# when the shipping binary is missing.
+if [ ! -x "TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping" ]; then
+    echo " [i] Evrima binary missing - fetching app 412680 -beta evrima"
+    (cd /home/steam/steamcmd \
+        && ./steamcmd.sh +force_install_dir "$INSTALL_DIR" +login anonymous \
+           +app_update 412680 -beta evrima validate +quit) \
+        || { echo " [x] steamcmd evrima download failed"; exit 1; }
 fi
 
+if [ -z "$STARTUP_COMMAND" ]; then
+    # Shared PUBLIC EOS dedicated-server credentials - the same pair LinuxGSM
+    # hardcodes in its The Isle script for every Evrima server; without them
+    # the server exits at once ("ClientCredentials.ClientId must be an ANSI
+    # string"). Not user secrets.
+    EOS_ID='xyza7891gk5PRo3J7G9puCJGFJjmEguW'
+    EOS_SECRET='pKWl6t5i9NJK8gTpVlAxzENZ65P8hYzodV8Dqe5Rlc8'
+    MAP_PATH="${MAP:-Gateway}"
+    set -- ./TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping TheIsle \
+        "/Game/TheIsle/Maps/Game/Gateway/${MAP_PATH}" \
+        -log -Port="$PORT" -QueryPort="${PORT_2:-27015}" \
+        "-ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=${EOS_ID}" \
+        "-ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=${EOS_SECRET}"
+    exec "$@"
+fi
+
+echo "$STARTUP_COMMAND" > /home/steam/config/startup_command
 bash -lc "$STARTUP_COMMAND"

@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "hurtworld",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Hurtworld.",
+        "version": "1.0.0",
+        "description": "A PEON Hurtworld dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.hurtworld",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["12871", "udp"] },
+            { "PORT_2": ["13871", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "405100",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAX_PLAYERS": "16",
+        "NOTES": "Hurtworld dedicated server (Steam app 405100, a free 'Tool' - freetodownload=1, native Linux depot; anonymous SteamCMD login installs the full server). verified 2026-12-28 wave-6: 'Success! App 405100 fully installed', native Hurtworld.x86_64 binds UDP game port 12871 + query port 13871, logs 'Steam GameServer initialized' / 'SteamServerConnected', and answers a Source A2S_INFO query on the query port with hostname/map/folder/game 'Hurtworld' and protocol 191. Launch: ./Hurtworld.x86_64 -batchmode -nographics -exec \"host <gameport>;queryport <queryport>;maxplayers N;servername NAME\" -logfile output.txt from the install dir (Unity engine; -exec consumes the remaining args as console commands). PORT is the UDP game port (default 12871); PORT_2 is the UDP query port (default 13871) and is the port that answers A2S. MAX_PLAYERS is optional (default 16). No GSLT/Steam login is required for serving. On the deployed orc, env values are written verbatim into docker-compose.yml, so do NOT put bare $VAR references in plan.json environment values; all launch logic lives in actions/server_start (a shell script)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

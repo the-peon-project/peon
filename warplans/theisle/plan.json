@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "theisle",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for The Isle.",
+        "version": "1.0.0",
+        "description": "A PEON The Isle (Evrima) dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.theisle",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["7777", "udp"] },
+            { "PORT_2": ["27035", "udp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": "376210",
+        "STEAM_ID": "412680",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - adjust dedicated-server app id and command as needed."
+        "MAP": "Gateway",
+        "NOTES": "The Isle Evrima dedicated server (Steam app 412680, 'The Isle Dedicated Server', a free Tool with freetodownload=1; anonymous SteamCMD installs ~1.5 GB - verified 2026-12-28 wave-6). IMPORTANT: the app's DEFAULT branch downloads 0 bytes; the real server lives on the 'evrima' beta branch, so server_start re-runs steamcmd with '+app_update 412680 -beta evrima' when the shipping binary is missing. Evrima servers authenticate to Epic Online Services and exit immediately without DedicatedServerClientId/Secret; server_start passes the shared PUBLIC EOS pair that LinuxGSM's The Isle script hardcodes for every server (not user secrets). Launch: TheIsle/Binaries/Linux/TheIsleServer-Linux-Shipping TheIsle '/Game/TheIsle/Maps/Game/Gateway/<MAP>' -log -Port=$PORT -QueryPort=$PORT_2 plus the two -ini:Engine:[EpicOnlineServices] args. Serving proof: log lines 'LogNet: ... IpNetDriver listening on port 7777' and 'LoadMap complete /Game/TheIsle/Maps/Game/Gateway/Gateway'; the engine also loads local steamclient.so OK (no Steam runtime wall). Evrima servers have no join-by-IP: players find the server by name in the in-game browser (Unofficial session filter). Ports: 7777/udp game + 27015/udp query/beacon (game defaults). On the deployed orc, env values are written verbatim into docker-compose.yml, so do NOT put bare $VAR references in plan.json environment values; launch logic lives in actions/server_start. server_start honors an optional STARTUP_COMMAND env var as a full-command override."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

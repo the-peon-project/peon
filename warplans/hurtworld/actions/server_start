@@ -1,15 +1,52 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+# Locate the Hurtworld dedicated server binary. The umlatt steamcmd image
+# installs with force_install_dir into $INSTALL_DIR, but the installdir may
+# appear either directly in $INSTALL_DIR or under a "Hurtworld Dedicated
+# Server" subdirectory (and, if the install dir was not writable, steamcmd
+# falls back to its default Steam path). Check all known locations.
+CANDIDATES=(
+    "$INSTALL_DIR/Hurtworld.x86_64"
+    "$INSTALL_DIR/Hurtworld Dedicated Server/Hurtworld.x86_64"
+    "/home/steam/Steam/steamapps/common/Hurtworld Dedicated Server/Hurtworld.x86_64"
+)
+SRV_DIR=""
+for c in "${CANDIDATES[@]}"; do
+    if [ -f "$c" ]; then
+        SRV_DIR="$(dirname "$c")"
+        break
+    fi
+done
+
+if [ -z "$SRV_DIR" ]; then
+    echo "[x] Hurtworld server binary (Hurtworld.x86_64) not found in any known install location - install may have failed."
+    exit 1
+fi
+echo "[i] Server files at $SRV_DIR"
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+cd "$SRV_DIR" || exit 1
+
+if [ -n "${STARTUP_COMMAND:-}" ]; then
+    echo "[i] Using custom STARTUP_COMMAND"
+    bash -lc "$STARTUP_COMMAND"
+    exit $?
 fi
 
-bash -lc "$STARTUP_COMMAND"
+# Unity engine dedicated server. The -exec string is consumed as console
+# commands: host <gameport> starts the server, queryport <udp port> is the
+# port that answers Source A2S queries, servername sets the listed name.
+# The server logs 'Steam GameServer initialized' / 'SteamServerConnected'
+# once ready and binds UDP on both ports. No GSLT / Steam login needed.
+QUERY_PORT="${PORT_2:-$((PORT + 1000))}"
+MAXP="${MAX_PLAYERS:-16}"
+
+echo "[i] Launching Hurtworld dedicated server: game port $PORT, query port $QUERY_PORT, maxplayers $MAXP"
+exec ./Hurtworld.x86_64 -batchmode -nographics \
+    -exec "host ${PORT};queryport ${QUERY_PORT};maxplayers ${MAXP};servername ${SERVER_NAME}" \
+    -logfile output.txt
