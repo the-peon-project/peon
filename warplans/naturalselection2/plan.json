@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "naturalselection2",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Natural Selection 2.",
+        "version": "1.0.0",
+        "description": "A Natural Selection 2 dedicated server for PEON. NS2 (UWE Studio) ships its Linux dedicated server as Steam app 4940 (the client app is 4920) and it installs with anonymous SteamCMD - no GSLT or Steam account needed. server_start launches x64/server_linux directly.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.naturalselection2",
         "image": "umlatt/steamcmd"
@@ -19,10 +19,11 @@
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "4940",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "ns2_tram",
+        "MAXPLAYERS": "16",
+        "NOTES": "Natural Selection 2 dedicated server (Steam app 4940, anonymous login works - verified 2026-12-28). First boot downloads workshop hotfix mods and hashes consistency data, then loads the map; takes a few minutes. server_start must export LD_LIBRARY_PATH including INSTALL_DIR/x64 so libSpark_Network.so resolves SteamInternal_GameServer_Init_V2 from the bundled x64/libsteam_api.so (without it the server dies with a symbol lookup error). NS2 also binds UDP on PORT+1 internally; expose it too if clients report connection issues. NS2 does not answer A2S_INFO queries - it lists via the Steam server browser; serving proof is the log line 'Finished loading maps/<map>.level' plus 'Connected to Steam servers'. Default map ns2_tram, max 16 players (ranking needs >=12 slots). Default port 27015 tcp/udp; on shared hosts re-base the server config.json port group if 27015 is taken (server_start honors the PORT env var)."
     },
     "volumes": {
         "~!/actions": "/actions",
