@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "killingfloor2",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Killing Floor 2.",
+        "version": "1.0.0",
+        "description": "Killing Floor 2 dedicated server (Steam app 232130; the game itself is 232090 and is NOT needed). Anonymous SteamCMD login installs the full server (~32 GB) with no license wall - verified 2026-12-28. The Linux server binary ships under Binaries/Win64/ as KFGameSteamServer.bin.x86_64 despite the directory name.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.killingfloor2",
         "image": "umlatt/steamcmd"
@@ -12,17 +12,18 @@
         [
             {
                 "PORT": [
-                    "27015",
+                    "7777",
                     "tcp/udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "232130",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "MAP": "kf-bioticslab",
+        "STARTUP_COMMAND": "./Binaries/Win64/KFGameSteamServer.bin.x86_64 $$MAP -log -port=$$PORT",
+        "NOTES": "Killing Floor 2 dedicated server (Steam app 232130, anonymous install verified 2026-12-28; game app 232090 not required). First install downloads ~32 GB (8.7 GB compressed) and takes several minutes. The Linux server binary is Binaries/Win64/KFGameSteamServer.bin.x86_64 (UE3 layout - the Win64 dir also carries the Linux ELF). server_start exports LD_LIBRARY_PATH for the bundled steamclient/libsteamwebrtc. Game port defaults to 7777 tcp/udp; the server auto-derives a Steam query port (PORT-10 style) and Steam port - expose PORT only, clients connect on PORT. Steam Game Server API initializes fine anonymously ('Steam Client API is unavailable (not required for servers)' is normal for DS). Serving proof: 'TcpNetDriver listening on port' + 'DevOnline: Advertising' log lines, or a UDP reply on the game port. Default map kf-bioticslab (Survival); other maps: kf-westfall, kf-motivator, etc."
     },
     "volumes": {
         "~!/actions": "/actions",

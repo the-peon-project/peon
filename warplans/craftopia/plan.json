@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "craftopia",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Craftopia.",
+        "version": "1.0.0",
+        "description": "A Craftopia dedicated server for PEON (Steam app 1670340, anonymous install).",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.craftopia",
         "image": "umlatt/steamcmd"
@@ -12,17 +12,18 @@
         [
             {
                 "PORT": [
-                    "27015",
+                    "6587",
                     "tcp/udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "1670340",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "WORLD_NAME": null,
+        "STARTUP_COMMAND": "./Craftopia.x86_64",
+        "NOTES": "Server reads settings from ServerSetting.ini (seeded on first start). Players join via Multiplayer -> Join via IP -> <host>:6587."
     },
     "volumes": {
         "~!/actions": "/actions",
