@@ -14,7 +14,7 @@ you drive from Discord, a web dashboard, the command line or the REST API.
 
 - Docker Compose setup
 - Discord integration with slash commands and interactive panels
-- A catalog of 100 self-hostable games, 28 confirmed working — see the
+- A catalog of 98 self-hostable games, 76 confirmed working — see the
   [game catalog](../games.md)
 - Resource-efficient container architecture
 

@@ -3,10 +3,10 @@
 PEON supports self-hostable game servers only; each plan is tracked at an
 explicit rollout stage.
 
-- Working: **30**
-- Untested: **70**
+- Working: **76**
+- Untested: **22**
 - Planned: **0**
-- Total listed: **100**
+- Total listed: **98**
 
 ## Catalog
 
@@ -36,18 +36,18 @@ explicit rollout stage.
 | Call of Duty: United Offensive | `callofdutyunitedoffensive` | `untested` | `/create callofdutyunitedoffensive` |
 | Call of Duty: World at War | `callofdutyworldatwar` | `untested` | `/create callofdutyworldatwar` |
 | Call of Duty® | `callofduty` | `untested` | `/create callofduty` |
-| Chivalry: Medieval Warfare | `chivalrymedievalwarfare` | `untested` | `/create chivalrymedievalwarfare` |
+| Chivalry: Medieval Warfare | `chivalrymedievalwarfare` | `working` | `/create chivalrymedievalwarfare` |
 | Codename CURE | `codenamecure` | `working` | `/create codenamecure` |
 | Colony Survival | `colonysurvival` | `working` | `/create colonysurvival` |
 | Core Keeper | `corekeeper` | `working` | `/create corekeeper` |
 | Counter Strike 2 | `cs2` | `working` | `/create cs2` |
 | Counter-Strike | `counterstrike` | `working` | `/create counterstrike` |
-| Counter-Strike: Condition Zero | `counterstrikeconditionzero` | `untested` | `/create counterstrikeconditionzero` |
+| Counter-Strike: Condition Zero | `counterstrikeconditionzero` | `working` | `/create counterstrikeconditionzero` |
 | Counter-Strike: Global Offensive (legacy) | `counterstrikeglobaloffensive` | `working` | `/create counterstrikeglobaloffensive` |
 | Counter-Strike: Source | `counterstrikesource` | `working` | `/create counterstrikesource` |
-| Craftopia | `craftopia` | `untested` | `/create craftopia` |
+| Craftopia | `craftopia` | `working` | `/create craftopia` |
 | Day of Defeat | `dayofdefeat` | `working` | `/create dayofdefeat` |
-| Day of Defeat: Source | `dayofdefeatsource` | `untested` | `/create dayofdefeatsource` |
+| Day of Defeat: Source | `dayofdefeatsource` | `working` | `/create dayofdefeatsource` |
 | Day of Dragons | `dayofdragons` | `working` | `/create dayofdragons` |
 | Day of Infamy | `dayofinfamy` | `untested` | `/create dayofinfamy` |
 | DayZ | `dayz` | `working` | `/create dayz` |
@@ -56,7 +56,7 @@ explicit rollout stage.
 | Double Action: Boogaloo | `doubleactionboogaloo` | `working` | `/create doubleactionboogaloo` |
 | Duke Nukem 3D | `dukenukem` | `working` | `/create dukenukem` |
 | Dystopia | `dystopia` | `working` | `/create dystopia` |
-| Eco | `eco` | `untested` | `/create eco` |
+| Eco | `eco` | `working` | `/create eco` |
 | Empires Mod | `empiresmod` | `working` | `/create empiresmod` |
 | Enshrouded | `enshrouded` | `working` | `/create enshrouded` |
 | ET: Legacy | `etlegacy` | `working` | `/create etlegacy` |
@@ -66,31 +66,31 @@ explicit rollout stage.
 | Garry's Mod | `gmod` | `working` | `/create gmod` |
 | Half-Life 2: Deathmatch | `halflife2deathmatch` | `untested` | `/create halflife2deathmatch` |
 | Half-Life Deathmatch: Source | `halflifedeathmatchsource` | `working` | `/create halflifedeathmatchsource` |
-| Half-Life: Deathmatch | `halflifedeathmatch` | `untested` | `/create halflifedeathmatch` |
-| Humanitz | `humanitz` | `untested` | `/create humanitz` |
-| Hurtworld | `hurtworld` | `untested` | `/create hurtworld` |
-| HYPERCHARGE: Unboxed | `hyperchargeunboxed` | `untested` | `/create hyperchargeunboxed` |
+| Half-Life: Deathmatch | `halflifedeathmatch` | `working` | `/create halflifedeathmatch` |
+| Humanitz | `humanitz` | `working` | `/create humanitz` |
+| Hurtworld | `hurtworld` | `working` | `/create hurtworld` |
+| HYPERCHARGE: Unboxed | `hyperchargeunboxed` | `working` | `/create hyperchargeunboxed` |
 | Insurgency | `insurgency` | `untested` | `/create insurgency` |
-| Insurgency: Sandstorm | `insurgencysandstorm` | `untested` | `/create insurgencysandstorm` |
+| Insurgency: Sandstorm | `insurgencysandstorm` | `working` | `/create insurgencysandstorm` |
 | IOSoccer | `iosoccer` | `untested` | `/create iosoccer` |
 | Jabroni Brawl: Episode 3 | `jabronibrawlepisode3` | `untested` | `/create jabronibrawlepisode3` |
 | Jedi Knight II: Jedi Outcast | `jediknightiijedioutcast` | `untested` | `/create jediknightiijedioutcast` |
-| Just Cause 2 | `justcause2` | `untested` | `/create justcause2` |
-| Just Cause 3 | `justcause3` | `untested` | `/create justcause3` |
+| Just Cause 2 | `justcause2` | `working` | `/create justcause2` |
+| Just Cause 3 | `justcause3` | `working` | `/create justcause3` |
 | Killing Floor | `killingfloor` | `untested` | `/create killingfloor` |
-| Killing Floor 2 | `killingfloor2` | `untested` | `/create killingfloor2` |
+| Killing Floor 2 | `killingfloor2` | `working` | `/create killingfloor2` |
 | Left 4 Dead | `left4dead` | `untested` | `/create left4dead` |
 | Left 4 Dead 2 | `l4d2` | `working` | `/create l4d2` |
-| Medal of Honor: Allied Assault | `medalofhonoralliedassault` | `untested` | `/create medalofhonoralliedassault` |
+| Medal of Honor: Allied Assault | `medalofhonoralliedassault` | `working` | `/create medalofhonoralliedassault` |
 | Memories of Mars | `memoriesofmars` | `untested` | `/create memoriesofmars` |
 | Military Conflict: Vietnam | `militaryconflictvietnam` | `untested` | `/create militaryconflictvietnam` |
-| Minecraft: Bedrock Edition | `minecraftbedrockedition` | `untested` | `/create minecraftbedrockedition` |
-| Minecraft: Java Edition | `minecraftjavaedition` | `untested` | `/create minecraftjavaedition` |
-| Mordhau | `mordhau` | `untested` | `/create mordhau` |
+| Minecraft: Bedrock Edition | `minecraftbedrockedition` | `working` | `/create minecraftbedrockedition` |
+| Minecraft: Java Edition | `minecraftjavaedition` | `working` | `/create minecraftjavaedition` |
+| Mordhau | `mordhau` | `working` | `/create mordhau` |
 | Multi Theft Auto | `multitheftauto` | `working` | `/create multitheftauto` |
 | Mumble | `mumble` | `working` | `/create mumble` |
-| Natural Selection | `naturalselection` | `untested` | `/create naturalselection` |
-| Natural Selection 2 | `naturalselection2` | `untested` | `/create naturalselection2` |
+| Natural Selection | `naturalselection` | `working` | `/create naturalselection` |
+| Natural Selection 2 | `naturalselection2` | `working` | `/create naturalselection2` |
 | Necesse | `necesse` | `working` | `/create necesse` |
 | No More Room in Hell | `nomoreroominhell` | `untested` | `/create nomoreroominhell` |
 | NS2: Combat | `ns2combat` | `working` | `/create ns2combat` |
@@ -105,7 +105,7 @@ explicit rollout stage.
 | Starbound | `starbound` | `working` | `/create starbound` |
 | Team Fortress 2 | `tf2` | `working` | `/create tf2` |
 | Terraria | `terraria` | `working` | `/create terraria` |
-| The Isle | `theisle` | `untested` | `/create theisle` |
+| The Isle | `theisle` | `working` | `/create theisle` |
 | Unturned | `unturned` | `working` | `/create unturned` |
 | V Rising | `vrising` | `working` | `/create vrising` |
 | Valheim | `valheim` | `working` | `/create valheim` |
