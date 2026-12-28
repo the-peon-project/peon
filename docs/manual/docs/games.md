@@ -3,8 +3,8 @@
 PEON supports self-hostable game servers only; each plan is tracked at an
 explicit rollout stage.
 
-- Working: **76**
-- Untested: **22**
+- Working: **83**
+- Untested: **15**
 - Planned: **0**
 - Total listed: **98**
 
@@ -27,7 +27,7 @@ explicit rollout stage.
 | BATTALION: Legacy | `battalionlegacy` | `untested` | `/create battalionlegacy` |
 | Battlefield 1942 | `battlefield1942` | `working` | `/create battlefield1942` |
 | Battlefield: Vietnam | `battlefieldvietnam` | `working` | `/create battlefieldvietnam` |
-| Black Mesa: Deathmatch | `blackmesadeathmatch` | `untested` | `/create blackmesadeathmatch` |
+| Black Mesa: Deathmatch | `blackmesadeathmatch` | `working` | `/create blackmesadeathmatch` |
 | Blade Symphony | `bladesymphony` | `untested` | `/create bladesymphony` |
 | Brainbread | `brainbread` | `working` | `/create brainbread` |
 | BrainBread 2 | `brainbread2` | `working` | `/create brainbread2` |
@@ -49,7 +49,7 @@ explicit rollout stage.
 | Day of Defeat | `dayofdefeat` | `working` | `/create dayofdefeat` |
 | Day of Defeat: Source | `dayofdefeatsource` | `working` | `/create dayofdefeatsource` |
 | Day of Dragons | `dayofdragons` | `working` | `/create dayofdragons` |
-| Day of Infamy | `dayofinfamy` | `untested` | `/create dayofinfamy` |
+| Day of Infamy | `dayofinfamy` | `working` | `/create dayofinfamy` |
 | DayZ | `dayz` | `working` | `/create dayz` |
 | Deathmatch Classic | `deathmatchclassic` | `working` | `/create deathmatchclassic` |
 | Don't Starve Together | `dst` | `working` | `/create dst` |
@@ -64,22 +64,22 @@ explicit rollout stage.
 | Factorio | `factorio` | `working` | `/create factorio` |
 | Fistful of Frags | `fistfuloffrags` | `working` | `/create fistfuloffrags` |
 | Garry's Mod | `gmod` | `working` | `/create gmod` |
-| Half-Life 2: Deathmatch | `halflife2deathmatch` | `untested` | `/create halflife2deathmatch` |
+| Half-Life 2: Deathmatch | `halflife2deathmatch` | `working` | `/create halflife2deathmatch` |
 | Half-Life Deathmatch: Source | `halflifedeathmatchsource` | `working` | `/create halflifedeathmatchsource` |
 | Half-Life: Deathmatch | `halflifedeathmatch` | `working` | `/create halflifedeathmatch` |
 | Humanitz | `humanitz` | `working` | `/create humanitz` |
 | Hurtworld | `hurtworld` | `working` | `/create hurtworld` |
 | HYPERCHARGE: Unboxed | `hyperchargeunboxed` | `working` | `/create hyperchargeunboxed` |
-| Insurgency | `insurgency` | `untested` | `/create insurgency` |
+| Insurgency | `insurgency` | `working` | `/create insurgency` |
 | Insurgency: Sandstorm | `insurgencysandstorm` | `working` | `/create insurgencysandstorm` |
-| IOSoccer | `iosoccer` | `untested` | `/create iosoccer` |
+| IOSoccer | `iosoccer` | `working` | `/create iosoccer` |
 | Jabroni Brawl: Episode 3 | `jabronibrawlepisode3` | `untested` | `/create jabronibrawlepisode3` |
 | Jedi Knight II: Jedi Outcast | `jediknightiijedioutcast` | `untested` | `/create jediknightiijedioutcast` |
 | Just Cause 2 | `justcause2` | `working` | `/create justcause2` |
 | Just Cause 3 | `justcause3` | `working` | `/create justcause3` |
 | Killing Floor | `killingfloor` | `untested` | `/create killingfloor` |
 | Killing Floor 2 | `killingfloor2` | `working` | `/create killingfloor2` |
-| Left 4 Dead | `left4dead` | `untested` | `/create left4dead` |
+| Left 4 Dead | `left4dead` | `working` | `/create left4dead` |
 | Left 4 Dead 2 | `l4d2` | `working` | `/create l4d2` |
 | Medal of Honor: Allied Assault | `medalofhonoralliedassault` | `working` | `/create medalofhonoralliedassault` |
 | Memories of Mars | `memoriesofmars` | `untested` | `/create memoriesofmars` |
@@ -92,7 +92,7 @@ explicit rollout stage.
 | Natural Selection | `naturalselection` | `working` | `/create naturalselection` |
 | Natural Selection 2 | `naturalselection2` | `working` | `/create naturalselection2` |
 | Necesse | `necesse` | `working` | `/create necesse` |
-| No More Room in Hell | `nomoreroominhell` | `untested` | `/create nomoreroominhell` |
+| No More Room in Hell | `nomoreroominhell` | `working` | `/create nomoreroominhell` |
 | NS2: Combat | `ns2combat` | `working` | `/create ns2combat` |
 | Nuclear Dawn | `nucleardawn` | `untested` | `/create nucleardawn` |
 | Palworld | `palworld` | `working` | `/create palworld` |
