@@ -1,0 +1,18 @@
+#!/bin/bash
+# Eco dedicated server (Steam app 739590) runtime dependencies.
+#
+# EcoServer is a native Linux .NET build with two documented runtime needs
+# (ref: https://wiki.play.eco/en/Server_on_Linux):
+#   - libgdiplus: without it the server aborts with "Unable to load shared
+#     library 'libgdiplus'" (wiki troubleshooting section).
+#   - libicu: .NET FailFast "Couldn't find a valid ICU package installed"
+#     on startup unless libicu is present (or invariant globalization).
+# The umlatt/steamcmd base image carries neither. Runs as root via the
+# entrypoint's first-run `su -c`.
+set -e
+
+echo "[i] Eco init_custom: installing libgdiplus + libicu"
+apt-get update -qq
+apt-get install -y --no-install-recommends libgdiplus libicu76
+
+echo "[i] Eco init_custom: dependencies ready"

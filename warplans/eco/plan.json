@@ -2,32 +2,27 @@
     "metadata": {
         "game_uid": "eco",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Eco.",
+        "version": "1.0.0",
+        "description": "A PEON Eco dedicated server.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.eco",
         "image": "umlatt/steamcmd"
     },
     "ports": [
         [
-            {
-                "PORT": [
-                    "27015",
-                    "tcp/udp"
-                ]
-            }
+            { "PORT": ["3000", "udp"] },
+            { "PORT_2": ["3001", "tcp"] }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
+        "STEAM_ID": "739590",
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "STARTUP_COMMAND": "./EcoServer -offline",
+        "NOTES": "Eco dedicated server (Steam app 739590, anonymous download works). Game port 3000/udp, web UI/API 3001/tcp. -offline skips Strange Cloud auth (no SLG account needed)."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

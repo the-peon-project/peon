@@ -2,8 +2,8 @@
     "metadata": {
         "game_uid": "minecraftbedrockedition",
         "warcamp": "default",
-        "version": "0.1.0-untested",
-        "description": "Untested PEON recipe scaffold for Minecraft: Bedrock Edition.",
+        "version": "1.0.0",
+        "description": "A Minecraft: Bedrock Edition dedicated server for PEON. Not distributed via Steam: the Linux bedrock_server binary is fetched from minecraft.net at first run and installed into the data volume. Bedrock listens on UDP 19132 (IPv4) and UDP 19133 (IPv6). The umlatt/steamcmd image is used only as the PEON action harness (entrypoint, /actions contract); its Steam steps are skipped by actions/init_custom.",
         "mode": "steamcmd",
         "hostname": "peon.warcamp.minecraftbedrockedition",
         "image": "umlatt/steamcmd"
@@ -12,22 +12,27 @@
         [
             {
                 "PORT": [
-                    "27015",
-                    "tcp/udp"
+                    "19132",
+                    "udp"
+                ]
+            },
+            {
+                "PORTV6": [
+                    "19133",
+                    "udp"
                 ]
             }
         ]
     ],
     "environment": {
-        "STEAM_ID": null,
         "SERVER_NAME": null,
-        "STARTUP_COMMAND": "./start-server.sh",
-        "NOTES": "Untested scaffold - set dedicated server app id, command, ports, and volumes."
+        "BEDROCK_VERSION": "latest",
+        "MAX_PLAYERS": "10",
+        "NOTES": "Completed 2026-12-28: validated end-to-end. Minecraft Bedrock Edition is NOT on Steam, so STEAM_ID is intentionally absent and 01_steam/02_game_server are skipped: actions/init_custom resolves the Linux bedrock-server zip from minecraft.net (BEDROCK_VERSION=latest via the download-links API, or a pinned version like 1.26.71.1), installs unzip if missing, extracts into the data dir and touches /actions/.update. actions/server_start pins server-port to the PEON-assigned $PORT (19132/udp) and execs ./bedrock_server. World saves, server.properties and the binary persist in the data volume. UDP 19132 is the IPv4 game port; 19133/udp is mapped for IPv6 clients."
     },
     "volumes": {
         "~!/actions": "/actions",
         "~!/data": "/home/steam/steamcmd/data",
-        "~!/config": "/home/steam/config",
-        "~!/user": "/home/steam/steamcmd/data"
+        "~!/config": "/home/steam/config"
     }
 }

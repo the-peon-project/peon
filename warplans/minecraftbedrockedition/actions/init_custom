@@ -1,0 +1,72 @@
+#!/bin/bash
+# Minecraft: Bedrock Edition first-run setup.
+#
+# Minecraft Bedrock Edition is NOT distributed via Steam (no app id exists),
+# so the stock 01_steam/02_game_server steps cannot install it. This script
+# fetches everything directly instead and marks the install complete so the
+# entrypoint skips the Steam steps:
+#   1. The Linux bedrock_server zip from minecraft.net - BEDROCK_VERSION=latest
+#      resolves via the download-links API, or set BEDROCK_VERSION to a pinned
+#      version (e.g. 1.26.71.1).
+#   2. unzip, which the base image lacks (this script runs as root).
+set -e
+
+BR_DIR="$INSTALL_DIR"
+WANT="${BEDROCK_VERSION:-latest}"
+API_URL="https://net-secondary.web.minecraft-services.net/api/v1.0/download/links"
+
+echo " [i] MINECRAFT BEDROCK EDITION CUSTOM INIT"
+
+# Idempotent: skip the download when the server binary is already in place.
+if [ -x "$BR_DIR/bedrock_server" ]; then
+    echo " [i] Bedrock server files already present, skipping download."
+else
+    mkdir -p "$BR_DIR"
+
+    # The base image has no unzip; install it (running as root here).
+    if ! command -v unzip >/dev/null 2>&1; then
+        echo " [i] Installing unzip..."
+        apt-get update -qq
+        apt-get install -y -qq unzip
+    fi
+
+    echo " [i] Resolving Bedrock server version [$WANT]..."
+    # NOTE: Akamai in front of www.minecraft.net drops requests that carry
+    # curl's default User-Agent (HTTP/2 INTERNAL_ERROR / reset). A browser UA
+    # is required for the download to succeed, through the cache proxy or not.
+    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    if [ "$WANT" = "latest" ]; then
+        # Match the stable Linux entry only (not the -preview channel).
+        ZIPURL=$(curl -fsSL -A "$UA" --retry 3 --max-time 60 "$API_URL" \
+            | grep -o '"downloadType":"serverBedrockLinux","downloadUrl":"[^"]*"' \
+            | sed 's/.*"downloadUrl":"\([^"]*\)".*/\1/')
+    else
+        ZIPURL="https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-${WANT}.zip"
+    fi
+    if [ -z "$ZIPURL" ]; then
+        echo " [x] Could not resolve Bedrock server download URL (check BEDROCK_VERSION)."
+        exit 1
+    fi
+
+    echo " [i] Downloading [$ZIPURL]..."
+    curl -fsSL -A "$UA" --retry 3 --max-time 900 -o /tmp/bedrock-server.zip "$ZIPURL"
+    ZIPSIZE=$(stat -c %s /tmp/bedrock-server.zip)
+    if [ "$ZIPSIZE" -lt 1000000 ]; then
+        echo " [x] Bedrock zip download looks truncated ($ZIPSIZE bytes)."
+        exit 1
+    fi
+
+    echo " [i] Extracting into $BR_DIR..."
+    unzip -o -q /tmp/bedrock-server.zip -d "$BR_DIR"
+    rm -f /tmp/bedrock-server.zip
+    chmod u+x "$BR_DIR/bedrock_server"
+fi
+
+# The server runs as the steam user (uid 1000) but this script runs as root.
+chown -R 1000:1000 "$BR_DIR"
+
+# Tell the entrypoint the server files are installed so it skips
+# 01_steam/02_game_server (Minecraft Bedrock Edition has no Steam app id).
+touch /actions/.update
+
+echo " [i] Minecraft Bedrock Edition custom init complete."
