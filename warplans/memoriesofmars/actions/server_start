@@ -1,15 +1,45 @@
 #!/bin/bash
 set -e
 
-echo "###### Server ${SERVER_NAME} [STARTING - UNTESTED]"
-cd "$INSTALL_DIR" || exit 1
+echo "###### Server ${SERVER_NAME} [STARTING]"
+
+INSTALL_ROOT="$INSTALL_DIR"
+
+# Locate the UE4 Linux server binary (install root contains Game/ directly).
+BIN=""
+for cand in \
+    "$INSTALL_ROOT/Game/Binaries/Linux/MemoriesOfMarsServer" \
+    "$INSTALL_ROOT/MemoriesofMars/Game/Binaries/Linux/MemoriesOfMarsServer"; do
+    if [ -x "$cand" ]; then BIN="$cand"; break; fi
+done
+
+if [ -z "$BIN" ]; then
+    echo "[x] Server binary not found under $INSTALL_ROOT - install may have failed."
+    find "$INSTALL_ROOT" -maxdepth 4 -name 'MemoriesOfMarsServer*' 2>/dev/null | head
+    exit 1
+fi
 
 echo "$PORT" > /home/steam/config/port
 echo "$SERVER_NAME" > /home/steam/config/server_name
 
-if [ -z "$STARTUP_COMMAND" ]; then
-    echo "[x] STARTUP_COMMAND is not set. Configure this recipe before use."
-    exit 1
+if [ -n "$STARTUP_COMMAND" ]; then
+    echo "[i] Using custom STARTUP_COMMAND"
+    bash -lc "$STARTUP_COMMAND"
+    exit $?
 fi
 
-bash -lc "$STARTUP_COMMAND"
+BEACON_PORT="${PORT_2:-15000}"
+
+# UE resolves relative config/pak paths from the CWD, so launch from the
+# binaries directory. The server refuses to run as root; the steamcmd image
+# runs as the steam user (uid 1000), which is fine.
+cd "$(dirname "$BIN")" || exit 1
+chmod +x ./MemoriesOfMarsServer
+
+echo "[i] Launching Memories of Mars dedicated server on port $PORT (beacon $BEACON_PORT)"
+./MemoriesOfMarsServer Game \
+    -port="$PORT" \
+    -beaconport="$BEACON_PORT" \
+    -MULTIHOME=0.0.0.0 \
+    -maxplayers="${MAX_PLAYERS:-16}" \
+    -log
